@@ -1,0 +1,25 @@
+{
+  "build": "f26552b02e035a62",
+  "base": "481ff8b",
+  "benchmark": "fe6a56bb37727e19def44122b5dae9691858725a",
+  "monitor": "scene-contact-v3",
+  "monitor_sha256": "49de4763804ed20a0a70babdddcb8d2b29e51803468584ed5eb8a94f038e8785",
+  "gpu_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "development_exclusion": {
+    "path": "dev_with_coordinate_examples",
+    "reason": "Prompt example included a paired task coordinate. All six processes terminated before any episode summary existed.",
+    "summaries_at_stop": 0
+  },
+  "default_revised": {
+    "commit": "7cff033",
+    "build": "ed4cb6bc5a21a91a",
+    "comparison": "All six matched cases, same inputs, budgets, monitor, effort, service tier and protocol. Independent complete repeat after fixed-action T00 and T04 diagnostic experiments."
+  }
+}

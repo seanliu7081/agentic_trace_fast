@@ -1,0 +1,8 @@
+benchmark fe6a56bb37727e19def44122b5dae9691858725a observer_sha256 affebb923eb122edf53cee5f88b804739c87b4ea9eb1992987810195664a6ef7
+('t00', 4) physical GPU 0 PID 206905
+('t01', 1) physical GPU 1 PID 207140
+('t05', 0) physical GPU 3 PID 207370
+('t06', 1) physical GPU 4 PID 207607
+('t09', 1) physical GPU 5 PID 207830
+('t04', 4) physical GPU 2 PID 208069
+exit codes [0, 0, 0, 0, 0, 0]

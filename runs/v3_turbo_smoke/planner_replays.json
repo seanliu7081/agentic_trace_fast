@@ -1,0 +1,441 @@
+{
+  "method": "Replayed frozen-v1 model outputs by call index, running the same robot and full online geometry/ArmClear. Model outputs are fixed, execution paths may change. T00 baseline excludes diagnostic shadow runs using only base-request and seed timings. These are engineering replays without a live model call. T04 candidate was an earlier revision and not the final build.",
+  "t00": {
+    "fixed_baseline": {
+      "build": "f26552b02e035a62",
+      "status": "finished",
+      "success": false,
+      "sim_steps": 663,
+      "scene_collision_free": false,
+      "calls": 5,
+      "plan_s": 9.065968006849289
+    },
+    "final_candidate": {
+      "build": "ed4cb6bc5a21a91a",
+      "status": "finished",
+      "success": false,
+      "sim_steps": 622,
+      "scene_collision_free": true,
+      "calls": 5,
+      "plan_s": 4.722
+    },
+    "same_request_shadows": [
+      {
+        "mode": "base",
+        "id": "0001_v3_transit",
+        "input_sha": "a88dcb46404b6445a153a0e85eceb53625cefcd89edc85365d41d80a69fe0b02",
+        "seconds": 0.710635834839195,
+        "result": "no_path",
+        "stage": "fast_path"
+      },
+      {
+        "mode": "lazy",
+        "id": "0001_v3_transit",
+        "input_sha": "a88dcb46404b6445a153a0e85eceb53625cefcd89edc85365d41d80a69fe0b02",
+        "seconds": 0.5285412599332631,
+        "result": "no_path",
+        "stage": "fast_path"
+      },
+      {
+        "mode": "seed",
+        "id": "0001_v3_transit",
+        "input_sha": "a88dcb46404b6445a153a0e85eceb53625cefcd89edc85365d41d80a69fe0b02",
+        "seconds": 0.5193791361525655,
+        "result": "no_path",
+        "stage": "fast_path"
+      },
+      {
+        "mode": "base",
+        "id": "0002_v3_transit",
+        "input_sha": "c0747c028e37f1b3814db8e21b60bbec55836376fe15aca1c4336644be948952",
+        "seconds": 2.1005894211120903,
+        "result": "certified",
+        "stage": "search"
+      },
+      {
+        "mode": "seed",
+        "id": "0002_v3_transit",
+        "input_sha": "c0747c028e37f1b3814db8e21b60bbec55836376fe15aca1c4336644be948952",
+        "seconds": 0.6998164001852274,
+        "result": "certified",
+        "stage": "seed"
+      },
+      {
+        "mode": "lazy",
+        "id": "0002_v3_transit",
+        "input_sha": "c0747c028e37f1b3814db8e21b60bbec55836376fe15aca1c4336644be948952",
+        "seconds": 1.6270727589726448,
+        "result": "certified",
+        "stage": "search"
+      },
+      {
+        "mode": "base",
+        "id": "0003_v3_transit",
+        "input_sha": "d6bb1bd614e87f43937a76376d156292cda854bed009856cec675acff1eec933",
+        "seconds": 0.71410759864375,
+        "result": "no_path",
+        "stage": "fast_path"
+      },
+      {
+        "mode": "lazy",
+        "id": "0003_v3_transit",
+        "input_sha": "d6bb1bd614e87f43937a76376d156292cda854bed009856cec675acff1eec933",
+        "seconds": 0.4614536901935935,
+        "result": "no_path",
+        "stage": "fast_path"
+      },
+      {
+        "mode": "seed",
+        "id": "0003_v3_transit",
+        "input_sha": "d6bb1bd614e87f43937a76376d156292cda854bed009856cec675acff1eec933",
+        "seconds": 0.4368653101846576,
+        "result": "no_path",
+        "stage": "fast_path"
+      },
+      {
+        "mode": "base",
+        "id": "0004_v3_transit",
+        "input_sha": "4ed417d2240acfcbd28b7cedc1b7b80645cda2f5dce5b8c071a1230e9cbba654",
+        "seconds": 1.8257234180346131,
+        "result": "certified",
+        "stage": "search"
+      },
+      {
+        "mode": "seed",
+        "id": "0004_v3_transit",
+        "input_sha": "4ed417d2240acfcbd28b7cedc1b7b80645cda2f5dce5b8c071a1230e9cbba654",
+        "seconds": 0.611715467646718,
+        "result": "certified",
+        "stage": "seed"
+      },
+      {
+        "mode": "lazy",
+        "id": "0004_v3_transit",
+        "input_sha": "4ed417d2240acfcbd28b7cedc1b7b80645cda2f5dce5b8c071a1230e9cbba654",
+        "seconds": 1.7387593630701303,
+        "result": "certified",
+        "stage": "search"
+      },
+      {
+        "mode": "base",
+        "id": "0005_v3_transit",
+        "input_sha": "4000edd61b7d44d815726c47b724973c26f890c8950b046ef11c755a9a0a8347",
+        "seconds": 0.6090502869337797,
+        "result": "certified",
+        "stage": "fast_path"
+      },
+      {
+        "mode": "lazy",
+        "id": "0005_v3_transit",
+        "input_sha": "4000edd61b7d44d815726c47b724973c26f890c8950b046ef11c755a9a0a8347",
+        "seconds": 0.25155918998643756,
+        "result": "certified",
+        "stage": "fast_path"
+      },
+      {
+        "mode": "seed",
+        "id": "0005_v3_transit",
+        "input_sha": "4000edd61b7d44d815726c47b724973c26f890c8950b046ef11c755a9a0a8347",
+        "seconds": 0.42355624306946993,
+        "result": "certified",
+        "stage": "fast_path"
+      },
+      {
+        "mode": "base",
+        "id": "0006_v3_transit",
+        "input_sha": "07c974b0488e5af9e482a74081cbc8ce48e726c5edc75935683bd29c85bb989a",
+        "seconds": 0.5984377251006663,
+        "result": "no_path",
+        "stage": "fast_path"
+      },
+      {
+        "mode": "seed",
+        "id": "0006_v3_transit",
+        "input_sha": "07c974b0488e5af9e482a74081cbc8ce48e726c5edc75935683bd29c85bb989a",
+        "seconds": 0.3139578611589968,
+        "result": "no_path",
+        "stage": "fast_path"
+      },
+      {
+        "mode": "lazy",
+        "id": "0006_v3_transit",
+        "input_sha": "07c974b0488e5af9e482a74081cbc8ce48e726c5edc75935683bd29c85bb989a",
+        "seconds": 0.32411930710077286,
+        "result": "no_path",
+        "stage": "fast_path"
+      },
+      {
+        "mode": "base",
+        "id": "0007_v3_transit",
+        "input_sha": "e3a1d97f0ef6a389089b1f9c43db5ccc766f6f9923b322932af05304d267f7bd",
+        "seconds": 1.6055416432209313,
+        "result": "certified",
+        "stage": "search"
+      },
+      {
+        "mode": "lazy",
+        "id": "0007_v3_transit",
+        "input_sha": "e3a1d97f0ef6a389089b1f9c43db5ccc766f6f9923b322932af05304d267f7bd",
+        "seconds": 1.4646704490296543,
+        "result": "certified",
+        "stage": "search"
+      },
+      {
+        "mode": "seed",
+        "id": "0007_v3_transit",
+        "input_sha": "e3a1d97f0ef6a389089b1f9c43db5ccc766f6f9923b322932af05304d267f7bd",
+        "seconds": 0.5190669889561832,
+        "result": "certified",
+        "stage": "seed"
+      }
+    ]
+  },
+  "t04": {
+    "fixed_baseline": {
+      "build": "f26552b02e035a62",
+      "status": "finished",
+      "success": true,
+      "sim_steps": 893,
+      "scene_collision_free": false,
+      "calls": 9,
+      "plan_s": 19.222
+    },
+    "intermediate_candidate": {
+      "build": "852ece13772b08f6",
+      "status": "finished",
+      "success": true,
+      "sim_steps": 936,
+      "scene_collision_free": false,
+      "calls": 9,
+      "plan_s": 15.747
+    },
+    "exact_near_abba": [
+      {
+        "configuration": "hot",
+        "records": [
+          {
+            "request": "0001_v3_transit",
+            "position": 0,
+            "enabled": false,
+            "total_s": 0.445,
+            "near_s": 0.055,
+            "large_batches": 0,
+            "result": "certified"
+          },
+          {
+            "request": "0001_v3_transit",
+            "position": 1,
+            "enabled": true,
+            "total_s": 0.275,
+            "near_s": 0.006,
+            "large_batches": 0,
+            "result": "certified"
+          },
+          {
+            "request": "0001_v3_transit",
+            "position": 2,
+            "enabled": true,
+            "total_s": 0.271,
+            "near_s": 0.006,
+            "large_batches": 0,
+            "result": "certified"
+          },
+          {
+            "request": "0001_v3_transit",
+            "position": 3,
+            "enabled": false,
+            "total_s": 0.272,
+            "near_s": 0.006,
+            "large_batches": 0,
+            "result": "certified"
+          },
+          {
+            "request": "0002_v3_transit",
+            "position": 0,
+            "enabled": false,
+            "total_s": 0.524,
+            "near_s": 0.163,
+            "large_batches": 0,
+            "result": "no_path"
+          },
+          {
+            "request": "0002_v3_transit",
+            "position": 1,
+            "enabled": true,
+            "total_s": 0.219,
+            "near_s": 0.059,
+            "large_batches": 4,
+            "result": "no_path"
+          },
+          {
+            "request": "0002_v3_transit",
+            "position": 2,
+            "enabled": true,
+            "total_s": 0.199,
+            "near_s": 0.04,
+            "large_batches": 4,
+            "result": "no_path"
+          },
+          {
+            "request": "0002_v3_transit",
+            "position": 3,
+            "enabled": false,
+            "total_s": 0.258,
+            "near_s": 0.103,
+            "large_batches": 0,
+            "result": "no_path"
+          },
+          {
+            "request": "0003_v3_transit",
+            "position": 0,
+            "enabled": false,
+            "total_s": 1.678,
+            "near_s": 0.173,
+            "large_batches": 0,
+            "result": "certified"
+          },
+          {
+            "request": "0003_v3_transit",
+            "position": 1,
+            "enabled": true,
+            "total_s": 1.353,
+            "near_s": 0.077,
+            "large_batches": 7,
+            "result": "certified"
+          },
+          {
+            "request": "0003_v3_transit",
+            "position": 2,
+            "enabled": true,
+            "total_s": 1.371,
+            "near_s": 0.067,
+            "large_batches": 7,
+            "result": "certified"
+          },
+          {
+            "request": "0003_v3_transit",
+            "position": 3,
+            "enabled": false,
+            "total_s": 1.615,
+            "near_s": 0.185,
+            "large_batches": 0,
+            "result": "certified"
+          }
+        ]
+      },
+      {
+        "configuration": "process_with_disk_cache",
+        "records": [
+          {
+            "request": "0001_v3_transit",
+            "position": 0,
+            "enabled": false,
+            "total_s": 0.453,
+            "near_s": 0.06,
+            "large_batches": 0,
+            "result": "certified"
+          },
+          {
+            "request": "0001_v3_transit",
+            "position": 1,
+            "enabled": true,
+            "total_s": 0.264,
+            "near_s": 0.006,
+            "large_batches": 0,
+            "result": "certified"
+          },
+          {
+            "request": "0001_v3_transit",
+            "position": 2,
+            "enabled": true,
+            "total_s": 0.271,
+            "near_s": 0.006,
+            "large_batches": 0,
+            "result": "certified"
+          },
+          {
+            "request": "0001_v3_transit",
+            "position": 3,
+            "enabled": false,
+            "total_s": 0.275,
+            "near_s": 0.006,
+            "large_batches": 0,
+            "result": "certified"
+          },
+          {
+            "request": "0002_v3_transit",
+            "position": 0,
+            "enabled": false,
+            "total_s": 0.53,
+            "near_s": 0.168,
+            "large_batches": 0,
+            "result": "no_path"
+          },
+          {
+            "request": "0002_v3_transit",
+            "position": 1,
+            "enabled": true,
+            "total_s": 0.225,
+            "near_s": 0.067,
+            "large_batches": 4,
+            "result": "no_path"
+          },
+          {
+            "request": "0002_v3_transit",
+            "position": 2,
+            "enabled": true,
+            "total_s": 0.186,
+            "near_s": 0.039,
+            "large_batches": 4,
+            "result": "no_path"
+          },
+          {
+            "request": "0002_v3_transit",
+            "position": 3,
+            "enabled": false,
+            "total_s": 0.25,
+            "near_s": 0.103,
+            "large_batches": 0,
+            "result": "no_path"
+          },
+          {
+            "request": "0003_v3_transit",
+            "position": 0,
+            "enabled": false,
+            "total_s": 1.686,
+            "near_s": 0.18,
+            "large_batches": 0,
+            "result": "certified"
+          },
+          {
+            "request": "0003_v3_transit",
+            "position": 1,
+            "enabled": true,
+            "total_s": 1.401,
+            "near_s": 0.071,
+            "large_batches": 7,
+            "result": "certified"
+          },
+          {
+            "request": "0003_v3_transit",
+            "position": 2,
+            "enabled": true,
+            "total_s": 1.369,
+            "near_s": 0.063,
+            "large_batches": 7,
+            "result": "certified"
+          },
+          {
+            "request": "0003_v3_transit",
+            "position": 3,
+            "enabled": false,
+            "total_s": 1.556,
+            "near_s": 0.176,
+            "large_batches": 0,
+            "result": "certified"
+          }
+        ]
+      }
+    ]
+  }
+}

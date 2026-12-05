@@ -1,0 +1,40 @@
+{
+ "model": "gpt-6.2-astra",
+ "service_tier": "priority",
+ "store": false,
+ "stream": true,
+ "instructions": "Return the requested single boolean.",
+ "input": [
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "input_text",
+     "text": "Set ready to true."
+    }
+   ]
+  }
+ ],
+ "text": {
+  "format": {
+   "type": "json_schema",
+   "name": "turbo_service_probe",
+   "strict": true,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "ready": {
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "ready"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "reasoning": {
+  "effort": "high"
+ }
+}

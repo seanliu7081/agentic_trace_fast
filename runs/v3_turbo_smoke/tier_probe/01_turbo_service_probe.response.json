@@ -1,0 +1,92 @@
+{
+ "output": {
+  "ready": true
+ },
+ "usage": {
+  "input_tokens": 54,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 44,
+  "output_tokens_details": {
+   "reasoning_tokens": 27
+  },
+  "total_tokens": 98,
+  "attribution": {
+   "items": {
+    "msg_029b8f272aebc3bc016b146a3db87487d1ad0f60590d0458c2": {
+     "input_tokens": 9,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 9,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_029b8f272aebc3bc016b146a3f711087d1b4e093016e228513": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 17,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 17
+      }
+     ]
+    },
+    "rs_029b8f272aebc3bc016b146a3eea3c87d1925146b67bfd9aeb": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 27
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 10,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    },
+    "text.format": {
+     "input_tokens": 33,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "model": "gpt-6.2-astra",
+ "record": {
+  "n": 1,
+  "kind": "turbo_service_probe",
+  "effort": "high",
+  "t_start": 1796500028.4563308,
+  "requested_service_tier": "fast",
+  "sent_service_tier": "priority",
+  "effective_service_tier": "default",
+  "response_service_tier": "default",
+  "status": "ok",
+  "attempts": 1,
+  "latency_s": 3.1,
+  "first_text_s": 1.544623851776123,
+  "request_ttft_s": 3.0368270874023438,
+  "input_tokens": 54,
+  "output_tokens": 44,
+  "reasoning_tokens": 27
+ }
+}

@@ -1,0 +1,241 @@
+{
+  "experiment": "Paired deterministic MuJoCo controller probes from independently reset LIBERO t00/ep004",
+  "gpu_physical": 1,
+  "method": "Same original initial state and legal synchronized cameras; V3Motion versus V3TurboMotion(contact_fast,fast_grip), CPU TRACE device, no model or SAM calls. Fixed hand orientation. Use measured start pose p immediately before open (so the programs after open start from slightly different settled states).",
+  "open_lift_lower_close": {
+    "program": "Open at p, lift 64 mm in world Z, descend to p, close.",
+    "geometry": "The monitor samples the sent OSC positional command relative to the measured pre-step grip_site. Near means remaining goal distance <=18 mm or queried surface clearance <=22 mm. Surface clearance is queried only when other acceleration gates pass; baseline does not run this query.",
+    "baseline_motion_steps": 105,
+    "turbo_motion_steps": 74,
+    "motion_step_reduction_pct": 29.52,
+    "turbo_above_5mm_fraction": 0.32432,
+    "turbo_above_5mm_steps": 24,
+    "results": [
+      {
+        "turbo": false,
+        "op": "open",
+        "steps": 8,
+        "ok": true,
+        "reason": "stable_gap",
+        "detail": {},
+        "gap_m": 0.07733350273243784,
+        "above_5mm_steps": 0,
+        "peak_command_mm": 0.3776,
+        "near_steps": 8,
+        "near_peak_command_mm": 0.3776,
+        "sampled_surface_near_steps": 0,
+        "min_surface_m_on_accelerated_steps": null
+      },
+      {
+        "turbo": false,
+        "op": "up",
+        "steps": 53,
+        "ok": true,
+        "reason": "arrived",
+        "detail": {
+          "position_error_m": 0.0009493758716358399,
+          "orientation_error_rad": 0.0011403906318151705
+        },
+        "gap_m": 0.07883678244590937,
+        "above_5mm_steps": 0,
+        "peak_command_mm": 5.0,
+        "near_steps": 15,
+        "near_peak_command_mm": 5.0,
+        "sampled_surface_near_steps": 0,
+        "min_surface_m_on_accelerated_steps": null
+      },
+      {
+        "turbo": false,
+        "op": "down",
+        "steps": 52,
+        "ok": true,
+        "reason": "arrived",
+        "detail": {
+          "position_error_m": 0.0012955317997826773,
+          "orientation_error_rad": 0.0013400444560386494
+        },
+        "gap_m": 0.07898329805594236,
+        "above_5mm_steps": 0,
+        "peak_command_mm": 5.0,
+        "near_steps": 14,
+        "near_peak_command_mm": 5.0,
+        "sampled_surface_near_steps": 0,
+        "min_surface_m_on_accelerated_steps": null
+      },
+      {
+        "turbo": false,
+        "op": "close",
+        "steps": 19,
+        "ok": true,
+        "reason": "stable_gap",
+        "detail": {},
+        "gap_m": 0.0009180660753181969,
+        "above_5mm_steps": 0,
+        "peak_command_mm": 1.2955,
+        "near_steps": 19,
+        "near_peak_command_mm": 1.2955,
+        "sampled_surface_near_steps": 0,
+        "min_surface_m_on_accelerated_steps": null
+      },
+      {
+        "turbo": true,
+        "op": "open",
+        "steps": 4,
+        "ok": true,
+        "reason": "stable_gap",
+        "detail": {
+          "fast_grip": true
+        },
+        "gap_m": 0.07701409582043735,
+        "above_5mm_steps": 0,
+        "peak_command_mm": 0.3683,
+        "near_steps": 4,
+        "near_peak_command_mm": 0.3683,
+        "sampled_surface_near_steps": 0,
+        "min_surface_m_on_accelerated_steps": null
+      },
+      {
+        "turbo": true,
+        "op": "up",
+        "steps": 43,
+        "ok": true,
+        "reason": "arrived",
+        "detail": {
+          "position_error_m": 0.0011901246457077244,
+          "orientation_error_rad": 0.000872031222833565
+        },
+        "gap_m": 0.0786984874796148,
+        "above_5mm_steps": 11,
+        "peak_command_mm": 13.0668,
+        "near_steps": 31,
+        "near_peak_command_mm": 5.0,
+        "sampled_surface_near_steps": 19,
+        "min_surface_m_on_accelerated_steps": 0.02397524188271409
+      },
+      {
+        "turbo": true,
+        "op": "down",
+        "steps": 31,
+        "ok": true,
+        "reason": "arrived",
+        "detail": {
+          "position_error_m": 0.0011820203589838982,
+          "orientation_error_rad": 0.001004149984203921
+        },
+        "gap_m": 0.07892253359298922,
+        "above_5mm_steps": 13,
+        "peak_command_mm": 18.0,
+        "near_steps": 17,
+        "near_peak_command_mm": 5.0,
+        "sampled_surface_near_steps": 3,
+        "min_surface_m_on_accelerated_steps": 0.024565774786641063
+      },
+      {
+        "turbo": true,
+        "op": "close",
+        "steps": 18,
+        "ok": true,
+        "reason": "stable_gap",
+        "detail": {
+          "fast_grip": true
+        },
+        "gap_m": 0.00100401396670125,
+        "above_5mm_steps": 0,
+        "peak_command_mm": 1.182,
+        "near_steps": 18,
+        "near_peak_command_mm": 1.182,
+        "sampled_surface_near_steps": 0,
+        "min_surface_m_on_accelerated_steps": null
+      }
+    ]
+  },
+  "palm_obstacle": {
+    "program": "Open at p, descend 64 mm in world Z; stop on the first failed primitive.",
+    "results": [
+      {
+        "turbo": false,
+        "op": "open",
+        "steps": 8,
+        "ok": true,
+        "reason": "stable_gap",
+        "detail": {},
+        "gap_m": 0.07733350273243784
+      },
+      {
+        "turbo": false,
+        "op": "down",
+        "steps": 110,
+        "ok": false,
+        "reason": "obstacle_clearance",
+        "detail": {
+          "body": "palm",
+          "clearance_m": 0.003,
+          "body_point_xyz_m": [
+            -0.0431,
+            0.0247,
+            0.6795
+          ],
+          "obstacle_xyz_m": [
+            -0.0451,
+            0.0256,
+            0.6751
+          ],
+          "actual_xyz_m": [
+            -0.0361,
+            0.0093,
+            0.6485
+          ],
+          "escape_unit_xyz": [
+            0.408,
+            -0.162,
+            0.899
+          ]
+        },
+        "gap_m": 0.07903073178443533
+      },
+      {
+        "turbo": true,
+        "op": "open",
+        "steps": 4,
+        "ok": true,
+        "reason": "stable_gap",
+        "detail": {
+          "fast_grip": true
+        },
+        "gap_m": 0.07701409582043735
+      },
+      {
+        "turbo": true,
+        "op": "down",
+        "steps": 108,
+        "ok": false,
+        "reason": "obstacle_clearance",
+        "detail": {
+          "body": "palm",
+          "clearance_m": 0.003,
+          "body_point_xyz_m": [
+            -0.0431,
+            0.0248,
+            0.6796
+          ],
+          "obstacle_xyz_m": [
+            -0.0451,
+            0.0256,
+            0.6751
+          ],
+          "actual_xyz_m": [
+            -0.0361,
+            0.0093,
+            0.6485
+          ],
+          "escape_unit_xyz": [
+            0.394,
+            -0.158,
+            0.905
+          ]
+        },
+        "gap_m": 0.07902864809287356
+      }
+    ]
+  }
+}
