@@ -56,7 +56,10 @@ def test_new_preset_advertises_tilt_and_preserves_legacy_prompt():
     adapter.parts = protocol.parse_turbo_parts()
     assert "tiltAz" not in adapter._instructions()
     adapter.parts = protocol.parse_turbo_parts(protocol.GPU_TURBO_PARTS)
-    assert "tiltAz,El,Yaw" in adapter._instructions()
+    instructions = adapter._instructions()
+    assert "prefer down/tilt" not in instructions
+    assert "Use vertical downYaw by default" in instructions
+    assert "tiltAz,El,Yaw" in instructions
     assert {"gpu_trace", "dsl", "tilt_dsl"} <= adapter.parts
     with pytest.raises(protocol.ProtocolRepairError, match="unknown rotation"):
         pose("tilt90,45", parts="anchors")
