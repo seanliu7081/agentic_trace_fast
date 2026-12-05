@@ -176,6 +176,8 @@ class ObjectModel:
 
 
 class SceneMap:
+    device_esdf = None
+
     def __init__(self, lo, hi, res=0.01, table_z=None):
         self.lo = np.asarray(lo, float)
         self.res = float(res)
@@ -569,6 +571,8 @@ class SceneMap:
             self.shadow[zone] = 0
         self.inferred[self.state != UNKNOWN] = False
         self._touch()
+        if self.device_esdf is not None:
+            self.device_esdf.field(self, (), include_unknown=False)
 
     # ------------------------------------------------------------ queries
     def obstacles(self, exclude=(), include_unknown=True):
@@ -611,6 +615,8 @@ class SceneMap:
     def clearance(self, pts, exclude=(), dist=None, include_unknown=True):
         """Conservative distance from points (...,3) to the nearest obstacle voxel surface (unobserved space counts
         unless include_unknown is False)."""
+        if dist is None and self.device_esdf is not None:
+            return self.device_esdf.lookup(self, pts, exclude, include_unknown)
         dist = self.esdf(exclude, include_unknown) if dist is None else dist
         shp = pts.shape[:-1]
         p = pts.reshape(-1, 3)
@@ -845,12 +851,15 @@ class NearField:
         ins = scene.inside(idx)
         within = np.zeros(len(P), bool)
         within[ins] = full[idx[ins, 0], idx[ins, 1], idx[ins, 2]]
+        # Each exact KD query is independent. Amortize worker startup only
+        # for large batches when an episode opts into parallel queries.
+        workers = getattr(self, "query_workers", 1) if len(P) >= 2048 else 1
         if ct is not None:
-            dc, _ = ct.query(P, k=1, distance_upper_bound=horizon)
+            dc, _ = ct.query(P, k=1, distance_upper_bound=horizon, workers=workers)
             d = np.minimum(d, dc - self.SAMPLING)
         if ut is not None:
             k = min(6, len(centers))
-            du, iu = ut.query(P, k=k, distance_upper_bound=horizon + res)
+            du, iu = ut.query(P, k=k, distance_upper_bound=horizon + res, workers=workers)
             if k == 1:
                 du, iu = du[:, None], iu[:, None]
             valid = iu < len(centers)

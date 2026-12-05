@@ -10,6 +10,7 @@ surface point samples of every moving collision geom for clearance checks.
 from __future__ import annotations
 
 from dataclasses import dataclass
+from time import perf_counter
 
 import mujoco
 import numpy as np
@@ -289,7 +290,7 @@ class RobotModel:
 
     # --------------------------------------------------------------------- IK
     def ik(self, R_target, p_target, seeds, q_rest=None, iters=120, tol_p=1e-3, tol_r=1e-2,
-           limit_margin=0.04, null_gain=0.1, finger=0.04):
+           limit_margin=0.04, null_gain=0.1, finger=0.04, deadline=None):
         """Batched DLS IK for the grip site. Returns (q (S,7), ok (S,), err_p, err_r)."""
         q = np.array(np.atleast_2d(seeds)[:, :7], dtype=float)
         lo = self.limits[:7, 0] + limit_margin
@@ -301,6 +302,8 @@ class RobotModel:
         p_target = np.asarray(p_target, dtype=float)
         lam = 0.03
         for it in range(iters):
+            if deadline is not None and perf_counter() >= deadline:
+                break
             qf = self.full_q(q, finger)
             R, P = self.fk(qf)
             Rs, ps = self.site_pose(qf, R, P)
@@ -328,7 +331,7 @@ class RobotModel:
         ok = (err_p < tol_p * 2) & (err_r < tol_r * 2)
         return q, ok, err_p, err_r
 
-    def solve_ik(self, R_target, p_target, q_ref, n_random=24, rng=None, q_rest=None, finger=0.04):
+    def solve_ik(self, R_target, p_target, q_ref, n_random=24, rng=None, q_rest=None, finger=0.04, deadline=None):
         """IK with the reference config plus random seeds; returns list of solutions sorted by distance to q_ref."""
         rng = rng or np.random.default_rng(0)
         lo = self.limits[:7, 0] + 0.05
@@ -338,8 +341,9 @@ class RobotModel:
         noise = rng.normal(0, 0.35, (n_random // 2, 7))
         seeds += list(np.clip(q_ref + noise, lo, hi))
         seeds += list(rng.uniform(lo, hi, (n_random - n_random // 2, 7)))
+        options = {} if deadline is None else {"deadline": deadline}
         q, ok, ep, er = self.ik(R_target, p_target, np.array(seeds), q_rest=q_ref if q_rest is None else q_rest,
-                                finger=finger)
+                                finger=finger, **options)
         sols = q[ok]
         if len(sols) == 0:
             return np.zeros((0, 7))

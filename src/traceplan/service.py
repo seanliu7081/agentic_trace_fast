@@ -21,7 +21,7 @@ from .contract import GROUPS, TraceResponse, to_jsonable
 from .diagnose import auto_standoff, conflict, end_window_term, look_rule, window_flag
 from .objective import LEVELS, Objective
 from .program import Program, fuse, lint, run_program_tests
-from .scene import field_distance
+from .scene import PlanExactCache, field_distance
 from .search import CFG as SEARCH
 from .search import Cand, continuation, end_test, free_end_candidates, path_seeds, score_candidates
 from .spline import SE3Spline
@@ -39,7 +39,11 @@ class TraceService:
 
     def plan(self, request, snapshot, arm_check, ik_check=None):
         t0 = time.perf_counter()
-        resp = _Plan(self, request, snapshot, arm_check, ik_check, t0).run()
+        exact = PlanExactCache(snapshot) if self.cfg.get("cache_exact_queries") else None
+        local_snapshot = exact.snapshot() if exact is not None else snapshot
+        resp = _Plan(self, request, local_snapshot, arm_check, ik_check, t0).run()
+        if exact is not None:
+            resp.stats.update(exact_cache_hits=exact.hits, exact_cache_misses=exact.misses)
         resp.stats["solve_ms"] = (time.perf_counter() - t0) * 1e3
         self._log(request, snapshot, resp)
         return resp
@@ -47,10 +51,13 @@ class TraceService:
     def _log(self, req, snap, resp):
         if self.log_dir is None:
             return
-        (self.log_dir / "snapshots").mkdir(parents=True, exist_ok=True)
-        f = self.log_dir / "snapshots" / f"v{snap.version}.npz"
-        if not f.exists():
-            snap.save(f)
+        self.log_dir.mkdir(parents=True, exist_ok=True)
+        dump_replay = self.cfg.get("dump_replay", True)
+        if dump_replay:
+            (self.log_dir / "snapshots").mkdir(exist_ok=True)
+            f = self.log_dir / "snapshots" / f"v{snap.version}.npz"
+            if not f.exists():
+                snap.save(f)
         rec = {"time": time.time(),
                "request": {"request_id": req.request_id, "scene_version": req.scene_version, "seed": req.seed,
                            "mode": req.mode, "budget_ms": req.budget_ms, "n_ends": len(req.ends),
@@ -61,8 +68,9 @@ class TraceService:
                             "look_at": resp.look_at, "findings": resp.findings, "stats": resp.stats}}
         with open(self.log_dir / "trace.jsonl", "a") as fh:
             fh.write(json.dumps(to_jsonable(rec)) + "\n")
-        with open(self.log_dir / f"req_{req.request_id}.pkl", "wb") as fh:
-            pickle.dump((replace(req, meta={k: v for k, v in req.meta.items() if not callable(v)}), resp), fh)
+        if dump_replay:
+            with open(self.log_dir / f"req_{req.request_id}.pkl", "wb") as fh:
+                pickle.dump((replace(req, meta={k: v for k, v in req.meta.items() if not callable(v)}), resp), fh)
 
 
 def _clean(rows):

@@ -130,7 +130,7 @@ def main():
     ap.add_argument("--no-render", action="store_true", help="with --video: record but skip the post-episode videos")
     ap.add_argument("--motion", choices=["trace", "v0", "cp5"], default="trace",
                     help="contact-free segments: TRACE search | TRACE contract with CP-5 seeds only | CP-5 planner")
-    ap.add_argument("--placement", choices=["ladder", "v1", "v2", "unified", "lrl", "ucs", "ucs_r1", "portal", "v3_trace", "v3_fast"], default="ladder",
+    ap.add_argument("--placement", choices=["ladder", "v1", "v2", "unified", "lrl", "ucs", "ucs_r1", "portal", "v3_trace", "v3_fast", "v3_turbo"], default="ladder",
                     help="putting the held object down: careful planner with the margin ladder | the same planner "
                          "ranking instead of rejecting (tier 3) | no planner: System 1 points, contact ends the "
                          "descent, System 1 judges the result (r1's mechanism) | unified: System 1 points, geometry "
@@ -142,6 +142,13 @@ def main():
                          "travel and gripper segments | v3_trace: native world-frame batches, RGB-D and TRACE | v3_fast: optional anchors, backoff and aligned depth")
     ap.add_argument("--fast-parts", default="anchors,backoff,depth_vis",
                     help="v3_fast features: comma-separated anchors,backoff,depth_vis; none disables all")
+    ap.add_argument("--turbo-parts", default=None,
+                    help="v3_turbo features as a comma-separated list; none disables them all. Default: "
+                         "dsl,anchors,local_grasp,dedup_ends,seed_cap,no_trace_io,gpu_esdf,contact_fast,fast_grip. "
+                         "Optional: depth_vis,backoff")
+    ap.add_argument("--trace-dump-snapshots", action="store_true",
+                    help="with v3_turbo, write full TRACE request and map dumps for replay")
+    ap.add_argument("--service-tier", choices=["default", "fast"], default="default")
     ap.add_argument("--ucs-weights", default=None,
                     help="with --placement ucs: directory containing detector_ucs.pt (and optional ckpt_best.pt); "
                          "defaults to runs/ucs_g1_20261127/g1_exec_run2")
@@ -175,7 +182,7 @@ def main():
                     help="evaluator: stop the episode as a failure when the policy asks for a model call beyond "
                          "this many")
     args = ap.parse_args()
-    native_v3 = args.placement in ("v3_trace", "v3_fast")
+    native_v3 = args.placement in ("v3_trace", "v3_fast", "v3_turbo")
     if native_v3:
         args.model = args.model or "gpt-6.2-astra"
         args.effort = args.effort or "high"
@@ -208,6 +215,14 @@ def main():
         minor = GPU_MINOR[args.gpu]
         os.environ["MUJOCO_EGL_DEVICE_ID"] = str(minor)
         os.environ["CUDA_VISIBLE_DEVICES"] = f"{args.gpu},{minor}" if args.gpu != minor else str(args.gpu)
+    if args.placement == "v3_turbo":
+        from atrace.v3_turbo_protocol import DEFAULT_TURBO_PARTS, parse_turbo_parts
+        if args.turbo_parts is None:
+            args.turbo_parts = DEFAULT_TURBO_PARTS
+        try:
+            parse_turbo_parts(args.turbo_parts)
+        except ValueError as exc:
+            ap.error(str(exc))
     if args.placement == "v3_fast":
         from atrace.v3_fast_protocol import parse_fast_parts
         try:
@@ -251,7 +266,7 @@ def main():
     seg = Sam3Segmenter(device="cuda:0")
     seg.load()
     astra = AstraClient(out / "model", effort=args.effort, max_calls=args.max_calls,
-                        **({"model": args.model} if args.model else {}))
+                        service_tier=args.service_tier, **({"model": args.model} if args.model else {}))
     frames = []
 
     # Test limits (evaluator-side, the harness itself stays as it is): a timer thread or the call counter sends
@@ -340,7 +355,8 @@ def main():
             h = Harness(robot, language, out, astra, seg, max_wall_s=args.max_wall,
                         verify=not args.no_verify, prompt_note=args.hint, motion=args.motion,
                         trace_device=args.trace_device, trace_budget_ms=args.trace_budget_ms, compiles=args.compiles,
-                        placement=args.placement, fast_parts=args.fast_parts, lrl_parts=lrl["parts"] if lrl else (),
+                        placement=args.placement, fast_parts=args.fast_parts, turbo_parts=args.turbo_parts,
+                        trace_dump_snapshots=args.trace_dump_snapshots, lrl_parts=lrl["parts"] if lrl else (),
                         lrl_weights=weights, ucs_bundle=ucs_bundle,
                         in_release=None if args.in_release == "program" else args.in_release)
             if args.true_scene and h.tm is not None:
@@ -381,6 +397,8 @@ def main():
         **({"frozen_snapshot": ROOT.name} if native_v3 and ROOT.parent.name == "builds" else {}),
         "motion": args.motion, "placement": args.placement, "safety": args.safety, "safety_cfg": safety_cfg, "lrl": lrl, "in_release": args.in_release,
         **({"fast_parts": sorted(h.fast_parts)} if args.placement == "v3_fast" else {}),
+        **({"turbo_parts": sorted(h.turbo_parts), "service_tier": args.service_tier,
+            "trace_dump_snapshots": args.trace_dump_snapshots} if args.placement == "v3_turbo" else {}),
         "status": status,
         "policy_finished": h.finished,
         "success": success, "success_step": success_step,

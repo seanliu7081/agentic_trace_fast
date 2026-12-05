@@ -82,7 +82,7 @@ class Harness(ContactMixin, LrlMixin, UCSMixin):
     def __init__(self, robot, instruction, run_dir, astra, segmenter, max_wall_s=900.0, max_repairs=2,
                  verify=True, log_images=True, prompt_note=None, motion="trace", trace_device="cuda:0",
                  trace_budget_ms=2000.0, compiles=1, placement="ladder", in_release=None, lrl_parts=(),
-                 lrl_weights=None, ucs_bundle=None, fast_parts=None):
+                 lrl_weights=None, ucs_bundle=None, fast_parts=None, turbo_parts=None, trace_dump_snapshots=False):
         # in_release: None = each "in" transfer releases as the program says ("place" | "drop"); "drop" / "place":
         #   every "in" transfer uses that release, whatever the program says (a run-wide setting, all destinations).
         # placement: how a held object is put down.
@@ -96,9 +96,13 @@ class Harness(ContactMixin, LrlMixin, UCSMixin):
         #             (contact.py); System 1 judges the result.
         #   "lrl":    v2, with the learned contact layer of LRL_PLAN.md (lrl.py): each part named in lrl_parts takes
         #             the place of v2's code for its step; with no part it is v2.
-        assert placement in ("ladder", "v1", "v2", "unified", "lrl", "ucs", "ucs_r1", "portal", "v3_trace", "v3_fast"), placement
+        assert placement in ("ladder", "v1", "v2", "unified", "lrl", "ucs", "ucs_r1", "portal", "v3_trace", "v3_fast", "v3_turbo"), placement
         assert in_release in (None, "drop", "place"), in_release
         self.placement = placement
+        if placement == "v3_turbo":
+            from .v3_turbo_protocol import parse_turbo_parts
+            self.turbo_parts = parse_turbo_parts(turbo_parts)
+            self.trace_dump_snapshots = trace_dump_snapshots
         if placement == "v3_fast":
             from .v3_fast_protocol import parse_fast_parts
             self.fast_parts = parse_fast_parts(fast_parts)
@@ -4898,6 +4902,9 @@ class Harness(ContactMixin, LrlMixin, UCSMixin):
         self.save_img("head0", head.rgb)
         self.build_scene(head)
         self.frames = [head, wrist]
+        if self.placement == "v3_turbo":
+            from .v3_turbo_trace import run_v3_turbo
+            return run_v3_turbo(self, head, wrist)
         if self.placement == "v3_fast":
             from .v3_fast_trace import run_v3_fast
             return run_v3_fast(self, head, wrist)

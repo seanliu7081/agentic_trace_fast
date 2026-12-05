@@ -5,6 +5,9 @@ arguments, so one snapshot version is processed once.
 """
 from __future__ import annotations
 
+from collections import OrderedDict
+from copy import copy
+
 import numpy as np
 import torch
 import torch.nn.functional as F
@@ -136,6 +139,46 @@ def exact_distance(snap, pts, exclude=(), unknown=False):
     if unknown:
         d = np.minimum(d, trilinear_np(snap, sdf_grid(snap, tuple(exclude), unknown=True), pts))
     return d
+
+
+class PlanExactCache:
+    """Bit-identical exact queries during one synchronous solve on one geometry."""
+
+    def __init__(self, snap, max_bytes=16 << 20, max_entries=96):
+        self.source = snap
+        self.max_bytes, self.max_entries = max_bytes, max_entries
+        self.cache = OrderedDict()
+        self.bytes = self.hits = self.misses = 0
+
+    def snapshot(self):
+        # Preserve derived grid reuse across plans. Only exact point answers are
+        # plan-local because the original callback closes over the live checker.
+        view = copy(self.source)
+        view._trace_cache = _cache(self.source)
+        view.exact = self
+        return view
+
+    def __call__(self, points, exclude, unknown):
+        pts = np.asarray(points, float).reshape(-1, 3)
+        # Each output is one float64 per point; limit both big grids and tiny
+        # compiler queries. Coordinates are never rounded for certification.
+        size = pts.nbytes + len(pts) * np.dtype(float).itemsize
+        if size > self.max_bytes:
+            self.misses += 1
+            return exact_distance(self.source, pts, exclude, unknown)
+        key = (tuple(exclude), bool(unknown), pts.tobytes())
+        if key in self.cache:
+            self.hits += 1
+            self.cache.move_to_end(key)
+            return self.cache[key].copy()
+        self.misses += 1
+        value = exact_distance(self.source, pts, exclude, unknown)
+        while self.cache and (self.bytes + size > self.max_bytes or len(self.cache) >= self.max_entries):
+            (_, _, old_points), old_value = self.cache.popitem(last=False)
+            self.bytes -= len(old_points) + old_value.nbytes
+        self.cache[key] = value.copy()
+        self.bytes += size
+        return value
 
 
 def field_distance(snap, spec, pts):

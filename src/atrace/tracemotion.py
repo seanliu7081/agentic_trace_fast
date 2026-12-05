@@ -219,6 +219,8 @@ class TraceMotion:
         h.log("trace_request", id=req.request_id, tag=req.meta["tag"], n_ends=len(req.ends), mode=req.mode,
               scene_version=req.scene_version, n_terms=len(req.terms))
         arm, ik = make_arm_check(h, LADDER, ZONE, finger), make_ik_check(h, finger)
+        if hasattr(self, "adapt_ik_check"):
+            ik = self.adapt_ik_check(ik, h.rm, finger)
         calls = req.meta.setdefault("callbacks", [])    # the harness's answers, logged with the request for replay
 
         def arm_rec(R, p, s, q_ref):

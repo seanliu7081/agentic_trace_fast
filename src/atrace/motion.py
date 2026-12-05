@@ -161,6 +161,9 @@ class Planner:
 
     def path_ok(self, path, margins, exclude=(), finger=0.04, max_step=0.03):
         d = densify(path, max_step)
+        return self._check_dense(d, margins, exclude, finger)
+
+    def _check_dense(self, d, margins, exclude, finger):
         good, c = self.ck.ok(d, margins, exclude, finger)
         if self.relax is not None and not good.all():
             # configs near the start config may keep the (lower) clearance they already have
@@ -296,17 +299,18 @@ class Planner:
         path = self.shortcut(path, margins, exclude, finger)
         return path, "rrt"
 
-    def lift_route(self, q0, g, lift_z, margins, exclude, finger):
+    def lift_route(self, q0, g, lift_z, margins, exclude, finger, *, deadline=None):
         """Up-over-down route: raise EEF to lift_z, move above the goal, descend."""
         R0, p0 = self.rm.site_pose(self.rm.full_q(q0[None], finger))
         Rg, pg = self.rm.site_pose(self.rm.full_q(g[None], finger))
         R0, p0, Rg, pg = R0[0], p0[0], Rg[0], pg[0]
         za = max(lift_z, p0[2])
         zb = max(lift_z, pg[2])
-        a = self.rm.solve_ik(R0, np.array([p0[0], p0[1], za]), q0, n_random=8, finger=finger)
-        if len(a) == 0:
+        options = {} if deadline is None else {"deadline": deadline}
+        a = self.rm.solve_ik(R0, np.array([p0[0], p0[1], za]), q0, n_random=8, finger=finger, **options)
+        if len(a) == 0 or (deadline is not None and time.perf_counter() >= deadline):
             return None
-        b = self.rm.solve_ik(Rg, np.array([pg[0], pg[1], zb]), g, n_random=8, finger=finger)
+        b = self.rm.solve_ik(Rg, np.array([pg[0], pg[1], zb]), g, n_random=8, finger=finger, **options)
         if len(b) == 0:
             return None
         path = [q0, a[0], b[0], g]

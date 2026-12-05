@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import base64
 import concurrent.futures as cf
+from contextlib import nullcontext
 import hashlib
 import json
 import threading
@@ -20,6 +21,7 @@ import cv2
 import numpy as np
 
 from .chatgpt_auth import SubscriptionCredentials
+from .service_tier import TierCache, unsupported_tier
 
 ENDPOINT = "https://api.openai.com/v1/responses"
 MODEL = "gpt-6-astra"
@@ -68,7 +70,7 @@ def _sse_events(resp):
         raise AstraError("stream ended inside an event", code="stream_truncated", retryable=True)
 
 
-def _read_stream(resp):
+def _read_stream(resp, request_start=None):
     done_items = {}
     first_out = None
     t0 = time.time()
@@ -92,6 +94,8 @@ def _read_stream(resp):
             out = r.get("output") or [done_items[k] for k in sorted(done_items)]
             r["output"] = out
             r["_first_text_s"] = first_out
+            r["_request_ttft_s"] = ((t0 - request_start) + first_out
+                                    if request_start is not None and first_out is not None else None)
             return r
     raise AstraError("stream ended without response.completed", code="stream_incomplete", retryable=True)
 
@@ -112,8 +116,15 @@ def _extract_text(response):
 
 class AstraClient:
     def __init__(self, log_dir, store_dir=None, effort="medium", max_calls=12, timeout_s=300,
-                 model=MODEL, retries=2):
+                 model=MODEL, retries=2, service_tier="default"):
         self.creds = SubscriptionCredentials(store_dir)
+        if service_tier not in ("default", "fast"):
+            raise ValueError(f"unknown service tier: {service_tier}")
+        self.service_tier = service_tier
+        self.tier_cache = None
+        if service_tier == "fast":
+            selected = self.creds.status()["selected_profile"]
+            self.tier_cache = TierCache(f"{ENDPOINT}|{model}|{selected}")
         self.log_dir = Path(log_dir)
         self.log_dir.mkdir(parents=True, exist_ok=True)
         self.effort = effort
@@ -156,37 +167,60 @@ class AstraClient:
                    "reasoning": {"effort": effort or self.effort}}
         if kind == "foundation_vision_harness_V3_contract":
             payload["include"] = ["reasoning.encrypted_content"]
-        (self.log_dir / f"{tag}.request.json").write_text(json.dumps(
-            {**payload, "input": [*history, {"role": "user", "content": self._strip_images(content, tag)}]}, indent=1))
+        logged = {**payload, "input": [*history, {"role": "user", "content": self._strip_images(content, tag)}]}
+        log_path = self.log_dir / f"{tag}.request.json"
+        log_path.write_text(json.dumps(logged, indent=1))
         body = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()
+        rec["requested_service_tier"] = self.service_tier
         attempt = 0
         while True:
             attempt += 1
             t0 = time.time()
             try:
                 token = self.creds.access_token()
-                req = Request(ENDPOINT, data=body, method="POST", headers={
-                    "Authorization": f"Bearer {token}", "Content-Type": "application/json",
-                    "Accept": "text/event-stream"})
-                try:
-                    resp = build_opener(_NoRedirect()).open(req, timeout=self.timeout_s)
-                except HTTPError as e:
-                    code = None
-                    try:
-                        code = (json.loads(e.read().decode()).get("error") or {}).get("code")
-                    except Exception:
-                        pass
-                    raise AstraError(f"HTTP {e.code} {code}", status=e.code, code=code,
-                                     retryable=e.code in (408, 409, 429, 500, 502, 503, 504)) from None
-                except (URLError, TimeoutError, OSError) as e:
-                    raise AstraError(f"network {type(e).__name__}", code="network", retryable=True) from None
-                with resp:
-                    response = _read_stream(resp)
+                tiers = self.tier_cache.candidates() if self.tier_cache else nullcontext(("default",))
+                with tiers as candidates:
+                    for tier in candidates:
+                        if tier != payload["service_tier"]:
+                            payload["service_tier"] = logged["service_tier"] = tier
+                            log_path.write_text(json.dumps(logged, indent=1))
+                            body = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).encode()
+                        req = Request(ENDPOINT, data=body, method="POST", headers={
+                            "Authorization": f"Bearer {token}", "Content-Type": "application/json",
+                            "Accept": "text/event-stream"})
+                        try:
+                            resp = build_opener(_NoRedirect()).open(req, timeout=self.timeout_s)
+                        except HTTPError as exc:
+                            try:
+                                error = (json.loads(exc.read().decode()).get("error") or {})
+                            except (ValueError, UnicodeError):
+                                error = {}
+                            if tier != "default" and unsupported_tier(exc.code, error):
+                                rec.setdefault("tier_rejections", []).append({"tier": tier, "http_status": exc.code})
+                                continue
+                            code = error.get("code") if isinstance(error, dict) else None
+                            raise AstraError(f"HTTP {exc.code} {code}", status=exc.code, code=code,
+                                             retryable=exc.code in (408, 409, 429, 500, 502, 503, 504)) from None
+                        except (URLError, TimeoutError, OSError) as exc:
+                            raise AstraError(f"network {type(exc).__name__}", code="network", retryable=True) from None
+                        with resp:
+                            response = _read_stream(resp, request_start=rec["t_start"])
+                        reported = response.get("service_tier")
+                        effective = reported if reported in ("default", "priority", "fast", "flex", "scale") else tier
+                        rec.update(sent_service_tier=tier, effective_service_tier=effective,
+                                   response_service_tier=reported)
+                        if self.tier_cache:
+                            self.tier_cache.save(effective)
+                        break
+                    else:
+                        # The previously accepted tier may have become unavailable.
+                        self.tier_cache.invalidate()
+                        continue
                 text = _extract_text(response)
                 data = json.loads(text)
                 usage = response.get("usage") or {}
                 rec.update({"status": "ok", "attempts": attempt, "latency_s": round(time.time() - t0, 2),
-                            "first_text_s": response.get("_first_text_s"),
+                            "first_text_s": response.get("_first_text_s"), "request_ttft_s": response.get("_request_ttft_s"),
                             "input_tokens": usage.get("input_tokens"), "output_tokens": usage.get("output_tokens"),
                             "reasoning_tokens": (usage.get("output_tokens_details") or {}).get("reasoning_tokens")})
                 (self.log_dir / f"{tag}.response.json").write_text(json.dumps(
