@@ -3,21 +3,23 @@ from collections import deque
 from copy import deepcopy
 from itertools import combinations
 import json
+from time import perf_counter
 from types import SimpleNamespace
+
 import cv2
 import numpy as np
 import pytest
+
+from atrace import v3_fast_trace as fast_trace
 from atrace import v3_protocol as base_protocol
+from atrace.geometry import rotvec_to_mat
 from atrace.llm import AstraClient
+from atrace.sim_iface import Frame, HEAD_CAMERA, WRIST_CAMERA
 from atrace.v3_fast_depth import render_aligned_depth_validity
 from atrace.v3_fast_protocol import (
     DEFAULT_FAST_PARTS, INSTRUCTIONS, ProtocolRepairError, V3FastProtocol,
     harness_schema, parse_fast_parts, validate_contract,
 )
-from time import perf_counter
-from atrace import v3_fast_trace as fast_trace
-from atrace.sim_iface import Frame, HEAD_CAMERA, WRIST_CAMERA
-from atrace.geometry import rotvec_to_mat
 from atrace.v3_fast_trace import V3FastMotion, _FastTransit
 from atrace.v3_trace import V3Motion, _V3Transit
 
@@ -113,11 +115,11 @@ def test_depth_alignment_only_needs_observable_arrays():
     assert np.array_equal(np.all(image == 0, axis=2), ~valid & ~mask)
     assert stats["valid_px_pct"] == pytest.approx(100 * valid.mean())
     assert [stats["d_min_m"], stats["d_max_m"]] == pytest.approx(np.percentile(depth[valid], [2, 98]))
-    for constant in (.024, 1.99, 2.7, np.nan):
+    for constant in (.024, .7, 1.99, 2.7, np.nan):
         depth[:] = constant
         _, info = render_aligned_depth_validity(frame)
-        assert .05 - 1e-9 <= info["d_min_m"] < info["d_max_m"] <= 2. + 1e-9
-        assert info["d_max_m"] - info["d_min_m"] >= .15 - 1e-9
+        assert .05 <= info["d_min_m"] < info["d_max_m"] <= 2.
+        assert info["d_max_m"] - info["d_min_m"] >= .15
 
 
 _PART_COMBINATIONS = [parts for n in range(4) for parts in combinations(DEFAULT_FAST_PARTS.split(","), n)]
@@ -235,6 +237,23 @@ def test_adjust_one_pixel_at_robot_edge_and_exclude_held_pixels():
     result = fast_trace.measure_and_register((head, wrist), [_anchor_request()], 0, None, table)
     assert result["results"][0]["reason"] == "selected_pixel_held_occluded"
     assert not table
+
+
+@pytest.mark.parametrize("neighbor_depth", [.5, .85])
+def test_three_visible_samples_on_robot_edge_only_adjust_on_same_surface(neighbor_depth):
+    head, wrist = _anchor_frames()
+    head.robot_mask[:, :258] = True
+    head.robot_mask[255, 255:258] = False
+    head.depth[:, 256:] = neighbor_depth
+    wrist.depth[:] = .25
+    table = {}
+    output = fast_trace.measure_and_register((head, wrist), [_anchor_request()], 0, None, table)
+    item = output["results"][0]
+    if neighbor_depth == .5:
+        assert item["status"] == "ok" and item["pixel_adjusted_from"] == [255, 255]
+        assert table["surface"]["pixel"] == [256, 255]
+    else:
+        assert item["status"] == "unavailable" and not table
 
 
 @pytest.mark.parametrize("cause", ["black", "conflict", "sparse"])

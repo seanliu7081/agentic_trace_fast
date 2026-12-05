@@ -33,8 +33,11 @@ def render_aligned_depth_validity(frame: Frame) -> tuple[np.ndarray, dict]:
     if depths.size:
         lo, hi = np.clip(np.percentile(depths, [2, 98]), .05, 2.)
         if hi - lo < .15:
-            center = np.clip((lo + hi) * .5, .125, 1.925)
-            lo, hi = center - .075, center + .075
+            # Leave a sub-nanometre margin so subtracting the float endpoints
+            # still yields at least 0.15 m, including at either scale limit.
+            span = .15 + 1e-12
+            lo = np.clip((lo + hi - span) * .5, .05, 2. - span)
+            hi = min(2., lo + span)
         normalized = np.clip((depths - lo) / (hi - lo), 0., 1.)
         image[valid] = _PLASMA[np.rint(normalized * 255).astype(np.uint8)]
     return image, {"valid_px_pct": 100. * depths.size / depth.size,

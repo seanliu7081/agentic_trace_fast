@@ -117,6 +117,10 @@ def _center_rejection(frame, u, v):
         return "selected_pixel_depth_unavailable"
 
 
+def _surface_tolerance(frame, depth):
+    return .003 + 4 * depth / frame.K[0, 0]
+
+
 def _point_rejection(frame, request, item):
     u, v = np.floor(np.asarray(request["pixel"]) + .5).astype(int)
     reason = _center_rejection(frame, u, v)
@@ -140,7 +144,7 @@ def _point_rejection(frame, request, item):
     depths = frame.depth[patch]
     center = frame.depth[v, u]
     scene = ((depths > .02) & (depths < 5.) &
-             (np.abs(depths - center) <= .003 + 4 * center / frame.K[0, 0]) & ~frame.robot_mask[patch])
+             (np.abs(depths - center) <= _surface_tolerance(frame, center)) & ~frame.robot_mask[patch])
     held = frame.meta.get("held_mask")
     if held is not None:
         scene &= ~held[patch]
@@ -161,18 +165,26 @@ def _point_result(frames, frame, request, item, frame_id, segmenter, captured):
         failure["observed_samples"] = item["observed_samples"]
     # Never relocate a valid conflicting direct observation, a held-object
     # selection, or a query tied to a particular material mask.
-    if request["query"] is not None or reason not in ("selected_pixel_robot_occluded", "selected_pixel_depth_unavailable"):
-        return failure
     u, v = np.floor(np.asarray(pixel) + .5).astype(int)
     h, w = frame.depth.shape
+    xs = range(max(u - 2, 0), min(u + 3, w))
+    ys = range(max(v - 2, 0), min(v + 3, h))
+    clipped_support = (reason in ("insufficient_local_surface_samples", "insufficient_local_scene_samples")
+                       and frame.robot_mask[ys.start:ys.stop, xs.start:xs.stop].any())
+    if request["query"] is not None or not (
+            clipped_support or reason in ("selected_pixel_robot_occluded", "selected_pixel_depth_unavailable")):
+        return failure
     region = request["region"]
-    candidates = sorted(((x, y) for y in range(max(v-2, 0), min(v+3, h))
-                         for x in range(max(u-2, 0), min(u+3, w)) if (x, y) != (u, v)),
+    center = frame.depth[v, u]
+    tolerance = _surface_tolerance(frame, center) if clipped_support else None
+    candidates = sorted(((x, y) for y in ys for x in xs if (x, y) != (u, v)),
                         key=lambda xy: ((xy[0] - pixel[0])**2 + (xy[1] - pixel[1])**2, xy[1], xy[0]))
     for x, y in candidates:
         if region is not None and not (region[0] <= x < region[2] and region[1] <= y < region[3]):
             continue
         if _center_rejection(frame, x, y):
+            continue
+        if tolerance is not None and abs(frame.depth[y, x] - center) > tolerance:
             continue
         alt = dict(request, pixel=[x, y])
         result = v3_measure.measure(frames, [alt], frame_id, segmenter, captured_at_s=captured)["results"][0]
