@@ -1,0 +1,21 @@
+{"file": "map_0000.npz", "step": 0, "t": 0.802, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0001.npz", "step": 36, "t": 14.564, "reason": "move:v3_transit", "objects": {}}
+{"file": "map_0002.npz", "step": 148, "t": 21.542, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0003.npz", "step": 223, "t": 26.304, "reason": "move:v3_transit", "objects": {"1": {"name": "cream_cheese", "role": "payload", "held": true, "part_of": null, "virtual": false}}}
+{"file": "map_0004.npz", "step": 311, "t": 31.668, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0005.npz", "step": 351, "t": 53.206, "reason": "move:v3_transit", "objects": {}}
+{"file": "map_0006.npz", "step": 351, "t": 53.665, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0007.npz", "step": 369, "t": 60.94, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0008.npz", "step": 443, "t": 87.137, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0009.npz", "step": 491, "t": 102.819, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0010.npz", "step": 582, "t": 113.581, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0011.npz", "step": 602, "t": 125.364, "reason": "move:v3_transit", "objects": {}}
+{"file": "map_0012.npz", "step": 602, "t": 125.785, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0013.npz", "step": 622, "t": 134.845, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0014.npz", "step": 670, "t": 146.506, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0015.npz", "step": 713, "t": 161.758, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0016.npz", "step": 719, "t": 162.624, "reason": "move:v3_transit", "objects": {}}
+{"file": "map_0017.npz", "step": 719, "t": 163.08, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0018.npz", "step": 857, "t": 194.579, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0019.npz", "step": 957, "t": 200.942, "reason": "move:v3_transit", "objects": {"1": {"name": "butter", "role": "payload", "held": true, "part_of": null, "virtual": false}}}
+{"file": "map_0020.npz", "step": 1071, "t": 208.407, "reason": "v3_rgbd", "objects": {}}

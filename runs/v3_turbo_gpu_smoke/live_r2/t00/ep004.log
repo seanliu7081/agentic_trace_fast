@@ -1,0 +1,32 @@
+v3_turbo_gpu physical GPU 0 (GPU-077fe526-441e-9de0-1a7f-7ebe0955ceb9), local CUDA 0, EGL 0
+/workspace/astra_harness_v5_cp5/third_party/sam3/sam3/model_builder.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 1 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+/workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 2 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+/workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 6 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+[robosuite WARNING] No private macro file found! (macros.py:53)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+WARNING:robosuite_logs:To setup, run: python /workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 34 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+/workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 22 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+/workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 50 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+/workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 30 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+{"task": "t00", "episode": 4, "status": "finished", "success": true, "success_step": 629, "scene_collision_free": true, "wall_s_policy": 98.7, "sim_steps": 662}
+model: {'name': 'gpt-6.2-astra', 'effort': 'high', 'calls': 7, 'ok': 7, 'latency_s': [9.1, 4.18, 4.17, 15.61, 4.09, 3.56, 3.42], 'kinds': ['foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract'], 'output_tokens': 1058, 'reasoning_tokens': 298}
+out: /workspace/agentic_trace_fast/runs/v3_turbo_gpu_smoke/live_r2/t00/ep004

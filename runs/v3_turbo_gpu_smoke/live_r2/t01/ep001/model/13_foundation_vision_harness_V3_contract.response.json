@@ -1,0 +1,207 @@
+{
+ "output": {
+  "s": "exec",
+  "why": "Approach exposed butter end, grasp, and release inside basket.",
+  "meas": [],
+  "ops": [
+   "C @end+0.022,-0.010,0.037 obj=butter",
+   "C @end+0.002,-0.001,-0.008 obj=butter",
+   "close gap>2 obj=butter",
+   "C d 0.014,-0.006,0.075 obj=butter",
+   "T @rim+-0.073,-0.018,0.070 downYaw-25 obj=basket",
+   "C @rim+-0.073,-0.018,-0.005 obj=basket",
+   "open obj=butter",
+   "C d 0,0,0.075 @rel"
+  ],
+  "boxes": null
+ },
+ "usage": {
+  "input_tokens": 5784,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 174,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 5958,
+  "attribution": {
+   "items": {
+    "msg_0ed60d2f8cfde50d016b1494fbecd887d18ccdac0867b18be2": {
+     "input_tokens": 31,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 31,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0ed60d2f8cfde50d016b1494fbecd887d19513a1f7b825bc44": {
+     "input_tokens": 30,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 30,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0ed60d2f8cfde50d016b1494fbecd887d1967e6d3c6a5b9394": {
+     "input_tokens": 28,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 28,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0ed60d2f8cfde50d016b1494fbecd887d197b7ea47ae70655a": {
+     "input_tokens": 31,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 31,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0ed60d2f8cfde50d016b1494fbecd887d1a808fa91aa0f3ef0": {
+     "input_tokens": 30,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 30,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0ed60d2f8cfde50d016b1494fbecd887d1aacddb5e0cc1a0b9": {
+     "input_tokens": 4528,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 3886,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 12,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 308,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 13,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 309,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0ed60d2f8cfde50d016b1494fbecd887d1b88e39f0686c9502": {
+     "input_tokens": 31,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 31,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0ed60d2f8cfde50d016b1494fea49887d18c9d5c172e8888f0": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 174,
+     "content": [
+      {
+       "input_tokens": 2,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 174
+      }
+     ]
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 872,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    },
+    "text.format": {
+     "input_tokens": 201,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "model": "gpt-6.2-astra",
+ "record": {
+  "n": 13,
+  "kind": "foundation_vision_harness_V3_contract",
+  "effort": "high",
+  "t_start": 1796510971.4697022,
+  "requested_service_tier": "default",
+  "sent_service_tier": "default",
+  "effective_service_tier": "default",
+  "response_service_tier": "default",
+  "status": "ok",
+  "attempts": 1,
+  "latency_s": 5.93,
+  "first_text_s": 2.255248546600342,
+  "request_ttft_s": 3.2319588661193848,
+  "input_tokens": 5784,
+  "output_tokens": 174,
+  "reasoning_tokens": 0
+ }
+}

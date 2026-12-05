@@ -1,0 +1,145 @@
+{
+ "output": {
+  "s": "exec",
+  "why": "Cream cheese is inside. Grasp butter across its width and release beside it.",
+  "meas": [
+   "bt: ext 134,390"
+  ],
+  "ops": [
+   "T @bt+0,0,0.060 down-25 obj=butter",
+   "C @bt+0,0,-0.011 obj=butter",
+   "close gap>2 obj=butter",
+   "C d 0,0,0.078 obj=butter",
+   "T @rim+-0.065,0.034,0.057 down0 obj=basket",
+   "C @rim+-0.065,0.034,-0.019 obj=basket",
+   "open obj=butter",
+   "C d 0,0,0.078 obj=basket @rel"
+  ],
+  "boxes": null
+ },
+ "usage": {
+  "input_tokens": 4840,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 394,
+  "output_tokens_details": {
+   "reasoning_tokens": 215
+  },
+  "total_tokens": 5234,
+  "attribution": {
+   "items": {
+    "msg_07a31821ce56ef91016b14946e1c5487d186096951cc8b1e92": {
+     "input_tokens": 31,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 31,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_07a31821ce56ef91016b14946e1c5487d19ddcdd5e1f0b530a": {
+     "input_tokens": 3734,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 3092,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 12,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 308,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 13,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 309,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_07a31821ce56ef91016b14947aa6a487d19ed1d3c08c1e8749": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 179,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 179
+      }
+     ]
+    },
+    "rs_07a31821ce56ef91016b149479b7fc87d18adaef8ad7769aac": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 215
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 872,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    },
+    "text.format": {
+     "input_tokens": 201,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "model": "gpt-6.2-astra",
+ "record": {
+  "n": 2,
+  "kind": "foundation_vision_harness_V3_contract",
+  "effort": "high",
+  "t_start": 1796510828.9211185,
+  "requested_service_tier": "default",
+  "sent_service_tier": "default",
+  "effective_service_tier": "default",
+  "response_service_tier": "default",
+  "status": "ok",
+  "attempts": 1,
+  "latency_s": 16.21,
+  "first_text_s": 12.2112398147583,
+  "request_ttft_s": 13.76596212387085,
+  "input_tokens": 4840,
+  "output_tokens": 394,
+  "reasoning_tokens": 215
+ }
+}

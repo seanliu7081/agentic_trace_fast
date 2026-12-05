@@ -1,0 +1,212 @@
+{
+ "output": {
+  "s": "exec",
+  "why": "Pinch the reachable near-right rim, then transfer upright.",
+  "meas": [],
+  "ops": [
+   "C -0.250,-0.037,0.535 obj=white_mug",
+   "close gap>2 obj=white_mug",
+   "C d 0,0,0.072",
+   "T @left+0.034,0.026,0.163 down0",
+   "C @left+0.034,0.026,0.094 obj=left_plate",
+   "open",
+   "C d 0,0,0.075 @rel"
+  ],
+  "boxes": null
+ },
+ "usage": {
+  "input_tokens": 5755,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 314,
+  "output_tokens_details": {
+   "reasoning_tokens": 175
+  },
+  "total_tokens": 6069,
+  "attribution": {
+   "items": {
+    "msg_0a0fd6fc0d7337e1016b1494b5374487d182378adcca7d28f8": {
+     "input_tokens": 27,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 27,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0a0fd6fc0d7337e1016b1494b5374487d18527257c86643e01": {
+     "input_tokens": 27,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 27,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0a0fd6fc0d7337e1016b1494b5374487d1886e607357ed0fdf": {
+     "input_tokens": 26,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 26,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0a0fd6fc0d7337e1016b1494b5374487d1a5bf6c2f7a453d8a": {
+     "input_tokens": 4508,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 3866,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 12,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 308,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 13,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 309,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0a0fd6fc0d7337e1016b1494b5374487d1ac6aafd2a9ca8f0c": {
+     "input_tokens": 35,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 35,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0a0fd6fc0d7337e1016b1494b5374487d1b1cc7951970672e8": {
+     "input_tokens": 28,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 28,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0a0fd6fc0d7337e1016b1494b5374487d1b6f090f54d54ccd9": {
+     "input_tokens": 29,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 29,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0a0fd6fc0d7337e1016b1494bf49a487d1ab65ef982ee3c268": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 139,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 139
+      }
+     ]
+    },
+    "rs_0a0fd6fc0d7337e1016b1494be51a487d1a786a0f1875add00": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 175
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 872,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    },
+    "text.format": {
+     "input_tokens": 201,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "model": "gpt-6.2-astra",
+ "record": {
+  "n": 8,
+  "kind": "foundation_vision_harness_V3_contract",
+  "effort": "high",
+  "t_start": 1796510900.7892992,
+  "requested_service_tier": "default",
+  "sent_service_tier": "default",
+  "effective_service_tier": "default",
+  "response_service_tier": "default",
+  "status": "ok",
+  "attempts": 1,
+  "latency_s": 12.26,
+  "first_text_s": 9.662326097488403,
+  "request_ttft_s": 10.529268741607666,
+  "input_tokens": 5755,
+  "output_tokens": 314,
+  "reasoning_tokens": 175
+ }
+}

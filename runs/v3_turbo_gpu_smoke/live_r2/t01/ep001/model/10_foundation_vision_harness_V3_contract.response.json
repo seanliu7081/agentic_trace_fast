@@ -1,0 +1,215 @@
+{
+ "output": {
+  "s": "exec",
+  "why": "Grasp the far end to increase arm clearance from the sauce bottle.",
+  "meas": [
+   "end: wrist 251,309"
+  ],
+  "ops": [
+   "C @end+0,0,0.060 obj=butter",
+   "C @end+0,0,-0.009 obj=butter",
+   "close gap>2 obj=butter",
+   "C d 0,0,0.078 obj=butter",
+   "T @rim+-0.073,-0.018,0.070 obj=basket",
+   "C @rim+-0.073,-0.018,-0.006 obj=basket",
+   "open obj=butter",
+   "C d 0,0,0.075 @rel"
+  ],
+  "boxes": null
+ },
+ "usage": {
+  "input_tokens": 5714,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 229,
+  "output_tokens_details": {
+   "reasoning_tokens": 60
+  },
+  "total_tokens": 5943,
+  "attribution": {
+   "items": {
+    "msg_0fb190bb241c2c78016b1494d4919c87d18f4f2536da944d98": {
+     "input_tokens": 31,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 31,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0fb190bb241c2c78016b1494d4919c87d19576cc11488483ef": {
+     "input_tokens": 30,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 30,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0fb190bb241c2c78016b1494d4919c87d19ea73ef484f1923d": {
+     "input_tokens": 26,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 26,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0fb190bb241c2c78016b1494d4919c87d1b36b8a96fd6e40d7": {
+     "input_tokens": 32,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 32,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0fb190bb241c2c78016b1494d491a087d192cf9d12fe33949b": {
+     "input_tokens": 28,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 28,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0fb190bb241c2c78016b1494d491a087d1992ca3e2a146d582": {
+     "input_tokens": 30,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 30,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0fb190bb241c2c78016b1494d491a087d1a71dac643cb18d0e": {
+     "input_tokens": 4462,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 3820,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 12,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 308,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 13,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 309,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0fb190bb241c2c78016b1494da1cc887d1b17812b5a5ba38b7": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 169,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 169
+      }
+     ]
+    },
+    "rs_0fb190bb241c2c78016b1494d94d5887d1b450747846809824": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 60
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 872,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    },
+    "text.format": {
+     "input_tokens": 201,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "model": "gpt-6.2-astra",
+ "record": {
+  "n": 10,
+  "kind": "foundation_vision_harness_V3_contract",
+  "effort": "high",
+  "t_start": 1796510932.156422,
+  "requested_service_tier": "default",
+  "sent_service_tier": "default",
+  "effective_service_tier": "default",
+  "response_service_tier": "default",
+  "status": "ok",
+  "attempts": 1,
+  "latency_s": 8.41,
+  "first_text_s": 5.205692291259766,
+  "request_ttft_s": 6.103710412979126,
+  "input_tokens": 5714,
+  "output_tokens": 229,
+  "reasoning_tokens": 60
+ }
+}

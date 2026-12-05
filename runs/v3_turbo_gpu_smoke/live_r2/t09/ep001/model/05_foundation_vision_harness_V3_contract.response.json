@@ -1,0 +1,180 @@
+{
+ "output": {
+  "s": "exec",
+  "why": "Set mug on sill; withdraw before a lower side push.",
+  "meas": [],
+  "ops": [
+   "C d 0,0,-0.01 obj=mug",
+   "open obj=mug",
+   "C d 0,-0.065,0.015 obj=mug @rel"
+  ],
+  "boxes": null
+ },
+ "usage": {
+  "input_tokens": 5119,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 172,
+  "output_tokens_details": {
+   "reasoning_tokens": 89
+  },
+  "total_tokens": 5291,
+  "attribution": {
+   "items": {
+    "msg_07e0bfa2f405de79016b1494a400b887d1861ae39253afef3b": {
+     "input_tokens": 31,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 31,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_07e0bfa2f405de79016b1494a400b887d190943d897359d300": {
+     "input_tokens": 3934,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 3292,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 12,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 308,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 13,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 309,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_07e0bfa2f405de79016b1494a400b887d19d3844b73c6bfa59": {
+     "input_tokens": 26,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 26,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_07e0bfa2f405de79016b1494a400b887d1b74d2d988c341f9d": {
+     "input_tokens": 27,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 27,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_07e0bfa2f405de79016b1494a400b887d1ba96aadbbf1b730b": {
+     "input_tokens": 26,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 26,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_07e0bfa2f405de79016b1494a9c91087d1a08cc6e4ff3cfc51": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 83,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 83
+      }
+     ]
+    },
+    "rs_07e0bfa2f405de79016b1494a8cfac87d18d85d4266f1d7279": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 89
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 872,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    },
+    "text.format": {
+     "input_tokens": 201,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "model": "gpt-6.2-astra",
+ "record": {
+  "n": 5,
+  "kind": "foundation_vision_harness_V3_contract",
+  "effort": "high",
+  "t_start": 1796510883.2994692,
+  "requested_service_tier": "default",
+  "sent_service_tier": "default",
+  "effective_service_tier": "default",
+  "response_service_tier": "default",
+  "status": "ok",
+  "attempts": 1,
+  "latency_s": 8.19,
+  "first_text_s": 5.482633590698242,
+  "request_ttft_s": 6.5249505043029785,
+  "input_tokens": 5119,
+  "output_tokens": 172,
+  "reasoning_tokens": 89
+ }
+}

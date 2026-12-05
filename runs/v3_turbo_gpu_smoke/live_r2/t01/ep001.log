@@ -1,0 +1,28 @@
+v3_turbo_gpu physical GPU 1 (GPU-a6fca0de-9241-4e43-52f9-98d9b14ecee9), local CUDA 0, EGL 0
+/workspace/astra_harness_v5_cp5/third_party/sam3/sam3/model_builder.py:8: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+/workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 1 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+/workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 2 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+/workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 6 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+[robosuite WARNING] No private macro file found! (macros.py:53)
+WARNING:robosuite_logs:No private macro file found!
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+WARNING:robosuite_logs:It is recommended to use a private macro file
+[robosuite WARNING] To setup, run: python /workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+WARNING:robosuite_logs:To setup, run: python /workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+/workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 72 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+/workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/numba/cuda/dispatcher.py:536: NumbaPerformanceWarning: Grid size 5 will likely result in GPU under-utilization due to low occupancy.
+  warn(NumbaPerformanceWarning(msg))
+{"task": "t01", "episode": 1, "status": "finished", "success": true, "success_step": 989, "scene_collision_free": true, "wall_s_policy": 216.9, "sim_steps": 1081}
+model: {'name': 'gpt-6.2-astra', 'effort': 'high', 'calls': 15, 'ok': 15, 'latency_s': [10.46, 16.21, 5.7, 12.83, 6.14, 12.6, 5.21, 9.98, 7.38, 8.41, 12.3, 11.09, 5.93, 5.57, 3.93], 'kinds': ['foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract', 'foundation_vision_harness_V3_contract'], 'output_tokens': 3545, 'reasoning_tokens': 1161}
+out: /workspace/agentic_trace_fast/runs/v3_turbo_gpu_smoke/live_r2/t01/ep001

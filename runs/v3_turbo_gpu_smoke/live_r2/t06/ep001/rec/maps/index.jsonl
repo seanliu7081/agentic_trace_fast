@@ -1,0 +1,15 @@
+{"file": "map_0000.npz", "step": 0, "t": 1.086, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0001.npz", "step": 37, "t": 24.537, "reason": "move:v3_transit", "objects": {"2": {"name": "mug", "role": "target", "held": false, "part_of": null, "virtual": false}}}
+{"file": "map_0002.npz", "step": 148, "t": 30.761, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0003.npz", "step": 197, "t": 33.592, "reason": "move:v3_transit", "objects": {"1": {"name": "mug", "role": "payload", "held": true, "part_of": null, "virtual": false}}}
+{"file": "map_0004.npz", "step": 265, "t": 38.653, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0005.npz", "step": 305, "t": 50.424, "reason": "move:v3_transit", "objects": {}}
+{"file": "map_0006.npz", "step": 305, "t": 51.507, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0007.npz", "step": 349, "t": 74.793, "reason": "move:v3_transit", "objects": {}}
+{"file": "map_0008.npz", "step": 481, "t": 83.567, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0009.npz", "step": 516, "t": 86.288, "reason": "move:v3_transit", "objects": {"1": {"name": "pudding", "role": "payload", "held": true, "part_of": null, "virtual": false}}}
+{"file": "map_0010.npz", "step": 516, "t": 87.367, "reason": "v3_rgbd", "objects": {"1": {"name": "pudding", "role": "payload", "held": true, "part_of": null, "virtual": false}}}
+{"file": "map_0011.npz", "step": 563, "t": 92.86, "reason": "move:v3_transit", "objects": {"1": {"name": "pudding", "role": "payload", "held": true, "part_of": null, "virtual": false}}}
+{"file": "map_0012.npz", "step": 563, "t": 93.734, "reason": "v3_rgbd", "objects": {"1": {"name": "pudding", "role": "payload", "held": true, "part_of": null, "virtual": false}}}
+{"file": "map_0013.npz", "step": 584, "t": 104.81, "reason": "v3_rgbd", "objects": {"1": {"name": "pudding", "role": "payload", "held": true, "part_of": null, "virtual": false}}}
+{"file": "map_0014.npz", "step": 708, "t": 119.897, "reason": "v3_rgbd", "objects": {}}

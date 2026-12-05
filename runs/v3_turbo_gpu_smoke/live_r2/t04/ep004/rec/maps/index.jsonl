@@ -1,0 +1,26 @@
+{"file": "map_0000.npz", "step": 0, "t": 0.69, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0001.npz", "step": 29, "t": 43.466, "reason": "move:v3_transit", "objects": {}}
+{"file": "map_0002.npz", "step": 141, "t": 50.814, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0003.npz", "step": 177, "t": 53.668, "reason": "move:v3_transit", "objects": {"1": {"name": "yellow_white_mug", "role": "payload", "held": true, "part_of": null, "virtual": false}}}
+{"file": "map_0004.npz", "step": 241, "t": 58.056, "reason": "v3_rgbd", "objects": {"1": {"name": "yellow_white_mug", "role": "payload", "held": true, "part_of": null, "virtual": false}}}
+{"file": "map_0005.npz", "step": 278, "t": 64.119, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0006.npz", "step": 328, "t": 91.11, "reason": "move:v3_transit", "objects": {}}
+{"file": "map_0007.npz", "step": 328, "t": 91.608, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0008.npz", "step": 389, "t": 100.687, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0009.npz", "step": 499, "t": 120.416, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0010.npz", "step": 517, "t": 128.046, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0011.npz", "step": 572, "t": 143.769, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0012.npz", "step": 641, "t": 162.628, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0013.npz", "step": 710, "t": 179.618, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0014.npz", "step": 765, "t": 206.195, "reason": "move:v3_transit", "objects": {}}
+{"file": "map_0015.npz", "step": 765, "t": 206.874, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0016.npz", "step": 844, "t": 211.848, "reason": "move:v3_transit", "objects": {}}
+{"file": "map_0017.npz", "step": 844, "t": 212.557, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0018.npz", "step": 862, "t": 231.09, "reason": "move:v3_transit", "objects": {}}
+{"file": "map_0019.npz", "step": 862, "t": 231.574, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0020.npz", "step": 971, "t": 249.175, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0021.npz", "step": 984, "t": 262.865, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0022.npz", "step": 1011, "t": 265.149, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0023.npz", "step": 1155, "t": 290.564, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0024.npz", "step": 1223, "t": 295.872, "reason": "move:v3_transit", "objects": {"1": {"name": "white_mug", "role": "payload", "held": true, "part_of": null, "virtual": false}}}
+{"file": "map_0025.npz", "step": 1300, "t": 300.246, "reason": "v3_rgbd", "objects": {}}

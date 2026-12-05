@@ -1,0 +1,159 @@
+{
+ "output": {
+  "s": "exec",
+  "why": "Place yellow-white mug first via its exposed right rim.",
+  "meas": [
+   "yr: ext 390,219"
+  ],
+  "ops": [
+   "T @yr+0,0,0.055 down0 | T @yr+0,0,0.035 down0",
+   "C @yr+0,0,-0.013 obj=yellow_white_mug",
+   "close gap>2 obj=yellow_white_mug",
+   "C d 0,0,0.077",
+   "T @right+0,0.046,0.164 down0",
+   "C @right+0,0.046,0.089 obj=right_plate",
+   "open",
+   "C d 0,0,0.076 @rel"
+  ],
+  "boxes": null
+ },
+ "usage": {
+  "input_tokens": 6406,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 275,
+  "output_tokens_details": {
+   "reasoning_tokens": 105
+  },
+  "total_tokens": 6681,
+  "attribution": {
+   "items": {
+    "msg_0d003b37149ca8b5016b14946f5ebc87d180d03a5843eef4ab": {
+     "input_tokens": 31,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 31,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0d003b37149ca8b5016b14946f5ebc87d19b76669582d1dbce": {
+     "input_tokens": 5275,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 4633,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 12,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 308,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 13,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 309,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0d003b37149ca8b5016b14946f5ebc87d1a870d6043c549bd6": {
+     "input_tokens": 25,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 25,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_0d003b37149ca8b5016b149476e0f487d1aa0ea61be0cd5aae": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 170,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 170
+      }
+     ]
+    },
+    "rs_0d003b37149ca8b5016b1494763ae487d18259b31e83df1111": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 105
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 872,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    },
+    "text.format": {
+     "input_tokens": 201,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "model": "gpt-6.2-astra",
+ "record": {
+  "n": 3,
+  "kind": "foundation_vision_harness_V3_contract",
+  "effort": "high",
+  "t_start": 1796510830.859813,
+  "requested_service_tier": "default",
+  "sent_service_tier": "default",
+  "effective_service_tier": "default",
+  "response_service_tier": "default",
+  "status": "ok",
+  "attempts": 1,
+  "latency_s": 10.5,
+  "first_text_s": 7.249352693557739,
+  "request_ttft_s": 8.063893795013428,
+  "input_tokens": 6406,
+  "output_tokens": 275,
+  "reasoning_tokens": 105
+ }
+}

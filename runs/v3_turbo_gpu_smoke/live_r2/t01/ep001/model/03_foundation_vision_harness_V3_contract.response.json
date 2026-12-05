@@ -1,0 +1,151 @@
+{
+ "output": {
+  "s": "exec",
+  "why": "Split butter descent into two contact moves within 80 mm; release beside cream cheese.",
+  "meas": [],
+  "ops": [
+   "C @bt+0,0,0.035 obj=butter",
+   "C @bt+0,0,-0.011 obj=butter",
+   "close gap>2 obj=butter",
+   "C d 0,0,0.075 obj=butter",
+   "T @rim+-0.065,0.034,0.057 down0 obj=basket",
+   "C @rim+-0.065,0.034,-0.017 obj=basket",
+   "open obj=butter",
+   "C d 0,0,0.075 obj=basket @rel"
+  ],
+  "boxes": null
+ },
+ "usage": {
+  "input_tokens": 5923,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 167,
+  "output_tokens_details": {
+   "reasoning_tokens": 0
+  },
+  "total_tokens": 6090,
+  "attribution": {
+   "items": {
+    "msg_010b3ace2cba9ac8016b1494834e2087d18b011e36c919664b": {
+     "input_tokens": 32,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 32,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_010b3ace2cba9ac8016b1494834e2087d1a7e436185ef2bb05": {
+     "input_tokens": 33,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 33,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_010b3ace2cba9ac8016b1494834e2087d1b10d21d794aebf10": {
+     "input_tokens": 4783,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 4141,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 12,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 308,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 13,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 309,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_010b3ace2cba9ac8016b1494860e5087d1b723d698ce3ec3b5": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 167,
+     "content": [
+      {
+       "input_tokens": 2,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 167
+      }
+     ]
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 872,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    },
+    "text.format": {
+     "input_tokens": 201,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "model": "gpt-6.2-astra",
+ "record": {
+  "n": 3,
+  "kind": "foundation_vision_harness_V3_contract",
+  "effort": "high",
+  "t_start": 1796510850.9159,
+  "requested_service_tier": "default",
+  "sent_service_tier": "default",
+  "effective_service_tier": "default",
+  "response_service_tier": "default",
+  "status": "ok",
+  "attempts": 1,
+  "latency_s": 5.7,
+  "first_text_s": 2.2254860401153564,
+  "request_ttft_s": 3.1766183376312256,
+  "input_tokens": 5923,
+  "output_tokens": 167,
+  "reasoning_tokens": 0
+ }
+}

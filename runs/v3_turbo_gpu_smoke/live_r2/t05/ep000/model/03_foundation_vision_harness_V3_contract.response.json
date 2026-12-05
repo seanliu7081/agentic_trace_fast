@@ -1,0 +1,156 @@
+{
+ "output": {
+  "s": "exec",
+  "why": "Fingers straddle the book; close without descending further.",
+  "meas": [],
+  "ops": [
+   "close gap>2 obj=book",
+   "C d 0,0,0.075 obj=book",
+   "T -0.425,-0.136,1.195 down90 obj=caddy",
+   "C -0.425,-0.136,1.118 obj=caddy",
+   "C -0.425,-0.136,1.041 obj=caddy",
+   "open obj=book",
+   "C d 0,0,0.075 obj=caddy @rel"
+  ],
+  "boxes": null
+ },
+ "usage": {
+  "input_tokens": 6490,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 204,
+  "output_tokens_details": {
+   "reasoning_tokens": 62
+  },
+  "total_tokens": 6694,
+  "attribution": {
+   "items": {
+    "msg_07db44153e75fc4a016b1494699dfc87d18c44191df8439529": {
+     "input_tokens": 28,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 28,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_07db44153e75fc4a016b1494699dfc87d1a9d5b0a4724ff5fa": {
+     "input_tokens": 31,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 31,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_07db44153e75fc4a016b1494699dfc87d1af9ecfeec70ac1ef": {
+     "input_tokens": 5356,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 4714,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 12,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 308,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 13,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 309,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_07db44153e75fc4a016b14946ef51087d18cd75c948ab262fd": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 142,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 142
+      }
+     ]
+    },
+    "rs_07db44153e75fc4a016b14946e53bc87d1a2475c995992dfd1": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 62
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 872,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    },
+    "text.format": {
+     "input_tokens": 201,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "model": "gpt-6.2-astra",
+ "record": {
+  "n": 3,
+  "kind": "foundation_vision_harness_V3_contract",
+  "effort": "high",
+  "t_start": 1796510825.1842847,
+  "requested_service_tier": "default",
+  "sent_service_tier": "default",
+  "effective_service_tier": "default",
+  "response_service_tier": "default",
+  "status": "ok",
+  "attempts": 1,
+  "latency_s": 7.42,
+  "first_text_s": 3.904127359390259,
+  "request_ttft_s": 5.807450771331787,
+  "input_tokens": 6490,
+  "output_tokens": 204,
+  "reasoning_tokens": 62
+ }
+}

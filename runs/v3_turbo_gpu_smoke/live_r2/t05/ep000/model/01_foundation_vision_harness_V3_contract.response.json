@@ -1,0 +1,126 @@
+{
+ "output": {
+  "s": "meas",
+  "why": "Resolve book heading and compartment geometry.",
+  "meas": [
+   "a: ext 381,309",
+   "b: ext 411,279",
+   "rim: ext 176,225",
+   "back: ext 176,172",
+   "side: ext 215,214"
+  ],
+  "ops": [],
+  "boxes": null
+ },
+ "usage": {
+  "input_tokens": 3145,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 216,
+  "output_tokens_details": {
+   "reasoning_tokens": 134
+  },
+  "total_tokens": 3361,
+  "attribution": {
+   "items": {
+    "msg_094cc78840298446016b149450d56487d1a95410b2198d00a4": {
+     "input_tokens": 2070,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 1428,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 12,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 308,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 13,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 309,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_094cc78840298446016b149458a8b887d1bcb09586c200e686": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 82,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 82
+      }
+     ]
+    },
+    "rs_094cc78840298446016b149457ba6487d1bdde187ec9a1f2ba": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 134
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 872,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    },
+    "text.format": {
+     "input_tokens": 201,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "model": "gpt-6.2-astra",
+ "record": {
+  "n": 1,
+  "kind": "foundation_vision_harness_V3_contract",
+  "effort": "high",
+  "t_start": 1796510800.2225218,
+  "requested_service_tier": "default",
+  "sent_service_tier": "default",
+  "effective_service_tier": "default",
+  "response_service_tier": "default",
+  "status": "ok",
+  "attempts": 1,
+  "latency_s": 10.23,
+  "first_text_s": 7.204095840454102,
+  "request_ttft_s": 8.47424054145813,
+  "input_tokens": 3145,
+  "output_tokens": 216,
+  "reasoning_tokens": 134
+ }
+}

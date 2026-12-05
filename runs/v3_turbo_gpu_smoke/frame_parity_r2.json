@@ -1,0 +1,349 @@
+{
+  "method": "First model request, frame 0, 512 x 512 upright RGB PNG, SHA-256 over decoded row-major RGB bytes.",
+  "all_equal": true,
+  "modes": [
+    "p22",
+    "fast_final",
+    "default_revised",
+    "gpu",
+    "gpu_r2"
+  ],
+  "episodes": [
+    {
+      "case": "t00/ep004",
+      "physical_gpu": 0,
+      "views": {
+        "p22": {
+          "external": {
+            "pixel_sha256": "bd8d8eb42e55c0355ff3ed469f58ad67e2f7a4e1c7c2ea2cb80e95df2973532a",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_f9c7e8f63a86.png"
+          },
+          "wrist": {
+            "pixel_sha256": "c49dc6eb3199f1bc0427d51a24489c8a0cf348fde923f61d824a0b76c95666e0",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_39eb6cd5c433.png"
+          }
+        },
+        "fast_final": {
+          "external": {
+            "pixel_sha256": "bd8d8eb42e55c0355ff3ed469f58ad67e2f7a4e1c7c2ea2cb80e95df2973532a",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_f9c7e8f63a86.png"
+          },
+          "wrist": {
+            "pixel_sha256": "c49dc6eb3199f1bc0427d51a24489c8a0cf348fde923f61d824a0b76c95666e0",
+            "png": "model/01_foundation_vision_harness_V3_contract_img6_39eb6cd5c433.png"
+          }
+        },
+        "default_revised": {
+          "external": {
+            "pixel_sha256": "bd8d8eb42e55c0355ff3ed469f58ad67e2f7a4e1c7c2ea2cb80e95df2973532a",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_f9c7e8f63a86.png"
+          },
+          "wrist": {
+            "pixel_sha256": "c49dc6eb3199f1bc0427d51a24489c8a0cf348fde923f61d824a0b76c95666e0",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_39eb6cd5c433.png"
+          }
+        },
+        "gpu": {
+          "external": {
+            "pixel_sha256": "bd8d8eb42e55c0355ff3ed469f58ad67e2f7a4e1c7c2ea2cb80e95df2973532a",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_f9c7e8f63a86.png"
+          },
+          "wrist": {
+            "pixel_sha256": "c49dc6eb3199f1bc0427d51a24489c8a0cf348fde923f61d824a0b76c95666e0",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_39eb6cd5c433.png"
+          }
+        },
+        "gpu_r2": {
+          "external": {
+            "pixel_sha256": "bd8d8eb42e55c0355ff3ed469f58ad67e2f7a4e1c7c2ea2cb80e95df2973532a",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_f9c7e8f63a86.png"
+          },
+          "wrist": {
+            "pixel_sha256": "c49dc6eb3199f1bc0427d51a24489c8a0cf348fde923f61d824a0b76c95666e0",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_39eb6cd5c433.png"
+          }
+        }
+      }
+    },
+    {
+      "case": "t01/ep001",
+      "physical_gpu": 1,
+      "views": {
+        "p22": {
+          "external": {
+            "pixel_sha256": "34afbc660a55d1285557bb844a1f73ca91265ab633fc46cea12801529491392b",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_b6c9cb14dea3.png"
+          },
+          "wrist": {
+            "pixel_sha256": "6b6ac4e25c110ffcbe80a72a25875dcf209059662e1bfd335883ba5e12a4a93d",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_d36ef3e65252.png"
+          }
+        },
+        "fast_final": {
+          "external": {
+            "pixel_sha256": "34afbc660a55d1285557bb844a1f73ca91265ab633fc46cea12801529491392b",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_b6c9cb14dea3.png"
+          },
+          "wrist": {
+            "pixel_sha256": "6b6ac4e25c110ffcbe80a72a25875dcf209059662e1bfd335883ba5e12a4a93d",
+            "png": "model/01_foundation_vision_harness_V3_contract_img6_d36ef3e65252.png"
+          }
+        },
+        "default_revised": {
+          "external": {
+            "pixel_sha256": "34afbc660a55d1285557bb844a1f73ca91265ab633fc46cea12801529491392b",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_b6c9cb14dea3.png"
+          },
+          "wrist": {
+            "pixel_sha256": "6b6ac4e25c110ffcbe80a72a25875dcf209059662e1bfd335883ba5e12a4a93d",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_d36ef3e65252.png"
+          }
+        },
+        "gpu": {
+          "external": {
+            "pixel_sha256": "34afbc660a55d1285557bb844a1f73ca91265ab633fc46cea12801529491392b",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_b6c9cb14dea3.png"
+          },
+          "wrist": {
+            "pixel_sha256": "6b6ac4e25c110ffcbe80a72a25875dcf209059662e1bfd335883ba5e12a4a93d",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_d36ef3e65252.png"
+          }
+        },
+        "gpu_r2": {
+          "external": {
+            "pixel_sha256": "34afbc660a55d1285557bb844a1f73ca91265ab633fc46cea12801529491392b",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_b6c9cb14dea3.png"
+          },
+          "wrist": {
+            "pixel_sha256": "6b6ac4e25c110ffcbe80a72a25875dcf209059662e1bfd335883ba5e12a4a93d",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_d36ef3e65252.png"
+          }
+        }
+      }
+    },
+    {
+      "case": "t04/ep004",
+      "physical_gpu": 2,
+      "views": {
+        "p22": {
+          "external": {
+            "pixel_sha256": "1a1cb764696e9b34c9fee6e3a1db24f06378a236d509ea7339b41b108b38458b",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_b08c3e3a2abe.png"
+          },
+          "wrist": {
+            "pixel_sha256": "01c67d783128fe95a31cfa512a9c21c5dd93363d743f646319744dd377d6a980",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_3af078913696.png"
+          }
+        },
+        "fast_final": {
+          "external": {
+            "pixel_sha256": "1a1cb764696e9b34c9fee6e3a1db24f06378a236d509ea7339b41b108b38458b",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_b08c3e3a2abe.png"
+          },
+          "wrist": {
+            "pixel_sha256": "01c67d783128fe95a31cfa512a9c21c5dd93363d743f646319744dd377d6a980",
+            "png": "model/01_foundation_vision_harness_V3_contract_img6_3af078913696.png"
+          }
+        },
+        "default_revised": {
+          "external": {
+            "pixel_sha256": "1a1cb764696e9b34c9fee6e3a1db24f06378a236d509ea7339b41b108b38458b",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_b08c3e3a2abe.png"
+          },
+          "wrist": {
+            "pixel_sha256": "01c67d783128fe95a31cfa512a9c21c5dd93363d743f646319744dd377d6a980",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_3af078913696.png"
+          }
+        },
+        "gpu": {
+          "external": {
+            "pixel_sha256": "1a1cb764696e9b34c9fee6e3a1db24f06378a236d509ea7339b41b108b38458b",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_b08c3e3a2abe.png"
+          },
+          "wrist": {
+            "pixel_sha256": "01c67d783128fe95a31cfa512a9c21c5dd93363d743f646319744dd377d6a980",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_3af078913696.png"
+          }
+        },
+        "gpu_r2": {
+          "external": {
+            "pixel_sha256": "1a1cb764696e9b34c9fee6e3a1db24f06378a236d509ea7339b41b108b38458b",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_b08c3e3a2abe.png"
+          },
+          "wrist": {
+            "pixel_sha256": "01c67d783128fe95a31cfa512a9c21c5dd93363d743f646319744dd377d6a980",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_3af078913696.png"
+          }
+        }
+      }
+    },
+    {
+      "case": "t05/ep000",
+      "physical_gpu": 3,
+      "views": {
+        "p22": {
+          "external": {
+            "pixel_sha256": "812f21105ed0a7d19e9ede0d2677642d3d1e92606ff40c481da08a9c0ba52c30",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_c523d5372aa1.png"
+          },
+          "wrist": {
+            "pixel_sha256": "dad2e6934675a0526706578ca777cc0256ecda9640a389189d580e12e96c0a40",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_ef29887dd43c.png"
+          }
+        },
+        "fast_final": {
+          "external": {
+            "pixel_sha256": "812f21105ed0a7d19e9ede0d2677642d3d1e92606ff40c481da08a9c0ba52c30",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_c523d5372aa1.png"
+          },
+          "wrist": {
+            "pixel_sha256": "dad2e6934675a0526706578ca777cc0256ecda9640a389189d580e12e96c0a40",
+            "png": "model/01_foundation_vision_harness_V3_contract_img6_ef29887dd43c.png"
+          }
+        },
+        "default_revised": {
+          "external": {
+            "pixel_sha256": "812f21105ed0a7d19e9ede0d2677642d3d1e92606ff40c481da08a9c0ba52c30",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_c523d5372aa1.png"
+          },
+          "wrist": {
+            "pixel_sha256": "dad2e6934675a0526706578ca777cc0256ecda9640a389189d580e12e96c0a40",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_ef29887dd43c.png"
+          }
+        },
+        "gpu": {
+          "external": {
+            "pixel_sha256": "812f21105ed0a7d19e9ede0d2677642d3d1e92606ff40c481da08a9c0ba52c30",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_c523d5372aa1.png"
+          },
+          "wrist": {
+            "pixel_sha256": "dad2e6934675a0526706578ca777cc0256ecda9640a389189d580e12e96c0a40",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_ef29887dd43c.png"
+          }
+        },
+        "gpu_r2": {
+          "external": {
+            "pixel_sha256": "812f21105ed0a7d19e9ede0d2677642d3d1e92606ff40c481da08a9c0ba52c30",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_c523d5372aa1.png"
+          },
+          "wrist": {
+            "pixel_sha256": "dad2e6934675a0526706578ca777cc0256ecda9640a389189d580e12e96c0a40",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_ef29887dd43c.png"
+          }
+        }
+      }
+    },
+    {
+      "case": "t06/ep001",
+      "physical_gpu": 4,
+      "views": {
+        "p22": {
+          "external": {
+            "pixel_sha256": "cbdd40b7b3b254b24574ff20152cf77751d6751898a997fc950165585f4d03ef",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_11580931a7ec.png"
+          },
+          "wrist": {
+            "pixel_sha256": "14fe17bae47515572717b0dc634665f8b8fdd8efca9b7ab09ef7e2ad51f4675f",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_ccf9f21b983d.png"
+          }
+        },
+        "fast_final": {
+          "external": {
+            "pixel_sha256": "cbdd40b7b3b254b24574ff20152cf77751d6751898a997fc950165585f4d03ef",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_11580931a7ec.png"
+          },
+          "wrist": {
+            "pixel_sha256": "14fe17bae47515572717b0dc634665f8b8fdd8efca9b7ab09ef7e2ad51f4675f",
+            "png": "model/01_foundation_vision_harness_V3_contract_img6_ccf9f21b983d.png"
+          }
+        },
+        "default_revised": {
+          "external": {
+            "pixel_sha256": "cbdd40b7b3b254b24574ff20152cf77751d6751898a997fc950165585f4d03ef",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_11580931a7ec.png"
+          },
+          "wrist": {
+            "pixel_sha256": "14fe17bae47515572717b0dc634665f8b8fdd8efca9b7ab09ef7e2ad51f4675f",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_ccf9f21b983d.png"
+          }
+        },
+        "gpu": {
+          "external": {
+            "pixel_sha256": "cbdd40b7b3b254b24574ff20152cf77751d6751898a997fc950165585f4d03ef",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_11580931a7ec.png"
+          },
+          "wrist": {
+            "pixel_sha256": "14fe17bae47515572717b0dc634665f8b8fdd8efca9b7ab09ef7e2ad51f4675f",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_ccf9f21b983d.png"
+          }
+        },
+        "gpu_r2": {
+          "external": {
+            "pixel_sha256": "cbdd40b7b3b254b24574ff20152cf77751d6751898a997fc950165585f4d03ef",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_11580931a7ec.png"
+          },
+          "wrist": {
+            "pixel_sha256": "14fe17bae47515572717b0dc634665f8b8fdd8efca9b7ab09ef7e2ad51f4675f",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_ccf9f21b983d.png"
+          }
+        }
+      }
+    },
+    {
+      "case": "t09/ep001",
+      "physical_gpu": 5,
+      "views": {
+        "p22": {
+          "external": {
+            "pixel_sha256": "95e914ce2d03e58a922a6ac0f32f043bcbb13521c832daf55a60bf4da6cd2d36",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_87ab9c373a12.png"
+          },
+          "wrist": {
+            "pixel_sha256": "c9591ad84bde27d73a7dc0524787bd8098728152f409ad1de07b4e7c5a955ef9",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_9d71d2f05421.png"
+          }
+        },
+        "fast_final": {
+          "external": {
+            "pixel_sha256": "95e914ce2d03e58a922a6ac0f32f043bcbb13521c832daf55a60bf4da6cd2d36",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_87ab9c373a12.png"
+          },
+          "wrist": {
+            "pixel_sha256": "c9591ad84bde27d73a7dc0524787bd8098728152f409ad1de07b4e7c5a955ef9",
+            "png": "model/01_foundation_vision_harness_V3_contract_img6_9d71d2f05421.png"
+          }
+        },
+        "default_revised": {
+          "external": {
+            "pixel_sha256": "95e914ce2d03e58a922a6ac0f32f043bcbb13521c832daf55a60bf4da6cd2d36",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_87ab9c373a12.png"
+          },
+          "wrist": {
+            "pixel_sha256": "c9591ad84bde27d73a7dc0524787bd8098728152f409ad1de07b4e7c5a955ef9",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_9d71d2f05421.png"
+          }
+        },
+        "gpu": {
+          "external": {
+            "pixel_sha256": "95e914ce2d03e58a922a6ac0f32f043bcbb13521c832daf55a60bf4da6cd2d36",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_87ab9c373a12.png"
+          },
+          "wrist": {
+            "pixel_sha256": "c9591ad84bde27d73a7dc0524787bd8098728152f409ad1de07b4e7c5a955ef9",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_9d71d2f05421.png"
+          }
+        },
+        "gpu_r2": {
+          "external": {
+            "pixel_sha256": "95e914ce2d03e58a922a6ac0f32f043bcbb13521c832daf55a60bf4da6cd2d36",
+            "png": "model/01_foundation_vision_harness_V3_contract_img2_87ab9c373a12.png"
+          },
+          "wrist": {
+            "pixel_sha256": "c9591ad84bde27d73a7dc0524787bd8098728152f409ad1de07b4e7c5a955ef9",
+            "png": "model/01_foundation_vision_harness_V3_contract_img4_9d71d2f05421.png"
+          }
+        }
+      }
+    }
+  ]
+}

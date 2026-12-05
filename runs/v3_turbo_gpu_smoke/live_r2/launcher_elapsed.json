@@ -1,0 +1,56 @@
+{
+  "commit": "55fb2dd16baa0015e7a6ec1a6f068c2810ffab71",
+  "cohort_start_utc": "2026-12-05T22:46:12.135639+00:00",
+  "cohort_exit_utc": "2026-12-05T22:52:31.988987+00:00",
+  "cohort_elapsed_s": 379.853,
+  "episodes": {
+    "t00/ep004": {
+      "pid": 1751530,
+      "physical_gpu": 0,
+      "process_start_utc": "2026-12-05T22:46:12.140649+00:00",
+      "process_exit_utc": "2026-12-05T22:48:13.718390+00:00",
+      "elapsed_s": 121.578,
+      "exit_code": 0
+    },
+    "t01/ep001": {
+      "pid": 1751816,
+      "physical_gpu": 1,
+      "process_start_utc": "2026-12-05T22:46:13.645072+00:00",
+      "process_exit_utc": "2026-12-05T22:50:15.718513+00:00",
+      "elapsed_s": 242.073,
+      "exit_code": 0
+    },
+    "t04/ep004": {
+      "pid": 1752109,
+      "physical_gpu": 2,
+      "process_start_utc": "2026-12-05T22:46:15.149409+00:00",
+      "process_exit_utc": "2026-12-05T22:51:49.555236+00:00",
+      "elapsed_s": 334.406,
+      "exit_code": 0
+    },
+    "t05/ep000": {
+      "pid": 1752402,
+      "physical_gpu": 3,
+      "process_start_utc": "2026-12-05T22:46:16.653612+00:00",
+      "process_exit_utc": "2026-12-05T22:47:46.078190+00:00",
+      "elapsed_s": 89.425,
+      "exit_code": 0
+    },
+    "t06/ep001": {
+      "pid": 1752712,
+      "physical_gpu": 4,
+      "process_start_utc": "2026-12-05T22:46:18.157519+00:00",
+      "process_exit_utc": "2026-12-05T22:48:54.324581+00:00",
+      "elapsed_s": 156.167,
+      "exit_code": 0
+    },
+    "t09/ep001": {
+      "pid": 1752978,
+      "physical_gpu": 5,
+      "process_start_utc": "2026-12-05T22:46:19.663920+00:00",
+      "process_exit_utc": "2026-12-05T22:52:31.988590+00:00",
+      "elapsed_s": 372.325,
+      "exit_code": 0
+    }
+  }
+}

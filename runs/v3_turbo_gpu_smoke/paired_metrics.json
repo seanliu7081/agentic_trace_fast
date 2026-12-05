@@ -156,8 +156,14 @@
       "sent_tiers": {
         "default": 11
       },
+      "no_path_segments": 0,
+      "monitor_affected": 0,
+      "user_affected": 0,
       "orientations": {
-        "JSON": 5
+        "JSON": 5,
+        "tilt": 0,
+        "down": 0,
+        "q=": 0
       }
     },
     {
@@ -330,8 +336,14 @@
       "sent_tiers": {
         "default": 14
       },
+      "no_path_segments": 1,
+      "monitor_affected": 0,
+      "user_affected": 0,
       "orientations": {
-        "JSON": 4
+        "JSON": 4,
+        "tilt": 0,
+        "down": 0,
+        "q=": 0
       }
     },
     {
@@ -485,8 +497,14 @@
       "sent_tiers": {
         "default": 8
       },
+      "no_path_segments": 2,
+      "monitor_affected": 0,
+      "user_affected": 0,
       "orientations": {
-        "JSON": 6
+        "JSON": 6,
+        "tilt": 0,
+        "down": 0,
+        "q=": 0
       }
     },
     {
@@ -628,8 +646,14 @@
       "sent_tiers": {
         "default": 5
       },
+      "no_path_segments": 0,
+      "monitor_affected": 0,
+      "user_affected": 0,
       "orientations": {
-        "JSON": 3
+        "JSON": 3,
+        "tilt": 0,
+        "down": 0,
+        "q=": 0
       }
     },
     {
@@ -782,8 +806,14 @@
       "sent_tiers": {
         "default": 8
       },
+      "no_path_segments": 0,
+      "monitor_affected": 0,
+      "user_affected": 0,
       "orientations": {
-        "JSON": 3
+        "JSON": 3,
+        "tilt": 0,
+        "down": 0,
+        "q=": 0
       }
     },
     {
@@ -1016,8 +1046,14 @@
       "sent_tiers": {
         "default": 36
       },
+      "no_path_segments": 2,
+      "monitor_affected": 1,
+      "user_affected": 1,
       "orientations": {
-        "JSON": 14
+        "JSON": 14,
+        "tilt": 0,
+        "down": 0,
+        "q=": 0
       }
     }
   ],
@@ -1188,8 +1224,14 @@
       "sent_tiers": {
         "default": 13
       },
+      "no_path_segments": 3,
+      "monitor_affected": 0,
+      "user_affected": 0,
       "orientations": {
-        "JSON": 3
+        "JSON": 3,
+        "tilt": 0,
+        "down": 0,
+        "q=": 0
       }
     },
     {
@@ -1348,8 +1390,14 @@
       "sent_tiers": {
         "default": 10
       },
+      "no_path_segments": 1,
+      "monitor_affected": 0,
+      "user_affected": 0,
       "orientations": {
-        "JSON": 5
+        "JSON": 5,
+        "tilt": 0,
+        "down": 0,
+        "q=": 0
       }
     },
     {
@@ -1505,8 +1553,14 @@
       "sent_tiers": {
         "default": 7
       },
+      "no_path_segments": 1,
+      "monitor_affected": 0,
+      "user_affected": 0,
       "orientations": {
-        "JSON": 8
+        "JSON": 8,
+        "tilt": 0,
+        "down": 0,
+        "q=": 0
       }
     },
     {
@@ -1648,8 +1702,14 @@
       "sent_tiers": {
         "default": 5
       },
+      "no_path_segments": 0,
+      "monitor_affected": 1,
+      "user_affected": 0,
       "orientations": {
-        "JSON": 3
+        "JSON": 3,
+        "tilt": 0,
+        "down": 0,
+        "q=": 0
       }
     },
     {
@@ -1804,8 +1864,14 @@
       "sent_tiers": {
         "default": 9
       },
+      "no_path_segments": 0,
+      "monitor_affected": 0,
+      "user_affected": 0,
       "orientations": {
-        "JSON": 4
+        "JSON": 4,
+        "tilt": 0,
+        "down": 0,
+        "q=": 0
       }
     },
     {
@@ -2027,8 +2093,14 @@
       "sent_tiers": {
         "default": 30
       },
+      "no_path_segments": 2,
+      "monitor_affected": 1,
+      "user_affected": 0,
       "orientations": {
-        "JSON": 15
+        "JSON": 15,
+        "tilt": 0,
+        "down": 0,
+        "q=": 0
       }
     }
   ],
@@ -2185,8 +2257,14 @@
       "sent_tiers": {
         "default": 5
       },
+      "no_path_segments": 0,
+      "monitor_affected": 0,
+      "user_affected": 0,
       "orientations": {
-        "down": 2
+        "down": 2,
+        "tilt": 0,
+        "q=": 0,
+        "JSON": 0
       }
     },
     {
@@ -2382,9 +2460,14 @@
       "sent_tiers": {
         "default": 14
       },
+      "no_path_segments": 1,
+      "monitor_affected": 0,
+      "user_affected": 0,
       "orientations": {
         "q=": 7,
-        "down": 2
+        "down": 2,
+        "tilt": 0,
+        "JSON": 0
       }
     },
     {
@@ -2564,9 +2647,14 @@
       "sent_tiers": {
         "default": 9
       },
+      "no_path_segments": 3,
+      "monitor_affected": 0,
+      "user_affected": 0,
       "orientations": {
         "down": 2,
-        "q=": 2
+        "q=": 2,
+        "tilt": 0,
+        "JSON": 0
       }
     },
     {
@@ -2737,9 +2825,14 @@
       "sent_tiers": {
         "default": 8
       },
+      "no_path_segments": 0,
+      "monitor_affected": 1,
+      "user_affected": 0,
       "orientations": {
         "q=": 1,
-        "down": 3
+        "down": 3,
+        "tilt": 0,
+        "JSON": 0
       }
     },
     {
@@ -2915,8 +3008,14 @@
       "sent_tiers": {
         "default": 9
       },
+      "no_path_segments": 2,
+      "monitor_affected": 0,
+      "user_affected": 0,
       "orientations": {
-        "down": 4
+        "down": 4,
+        "tilt": 0,
+        "q=": 0,
+        "JSON": 0
       }
     },
     {
@@ -3228,9 +3327,14 @@
       "sent_tiers": {
         "default": 42
       },
+      "no_path_segments": 5,
+      "monitor_affected": 1,
+      "user_affected": 1,
       "orientations": {
         "down": 4,
-        "q=": 11
+        "q=": 11,
+        "tilt": 0,
+        "JSON": 0
       }
     }
   ],
@@ -3396,8 +3500,14 @@
       "sent_tiers": {
         "default": 6
       },
+      "no_path_segments": 0,
+      "monitor_affected": 0,
+      "user_affected": 0,
       "orientations": {
-        "down": 5
+        "down": 5,
+        "tilt": 0,
+        "q=": 0,
+        "JSON": 0
       }
     },
     {
@@ -3594,10 +3704,14 @@
       "sent_tiers": {
         "default": 14
       },
+      "no_path_segments": 1,
+      "monitor_affected": 1,
+      "user_affected": 1,
       "orientations": {
         "tilt": 17,
         "q=": 4,
-        "down": 5
+        "down": 5,
+        "JSON": 0
       }
     },
     {
@@ -3845,10 +3959,14 @@
       "sent_tiers": {
         "default": 24
       },
+      "no_path_segments": 8,
+      "monitor_affected": 0,
+      "user_affected": 0,
       "orientations": {
         "down": 15,
         "tilt": 18,
-        "q=": 2
+        "q=": 2,
+        "JSON": 0
       }
     },
     {
@@ -4010,9 +4128,14 @@
       "sent_tiers": {
         "default": 7
       },
+      "no_path_segments": 0,
+      "monitor_affected": 1,
+      "user_affected": 0,
       "orientations": {
         "q=": 1,
-        "down": 1
+        "down": 1,
+        "tilt": 0,
+        "JSON": 0
       }
     },
     {
@@ -4173,8 +4296,14 @@
       "sent_tiers": {
         "default": 7
       },
+      "no_path_segments": 0,
+      "monitor_affected": 0,
+      "user_affected": 0,
       "orientations": {
-        "down": 6
+        "down": 6,
+        "tilt": 0,
+        "q=": 0,
+        "JSON": 0
       }
     },
     {
@@ -4378,10 +4507,1637 @@
       "sent_tiers": {
         "default": 15
       },
+      "no_path_segments": 1,
+      "monitor_affected": 1,
+      "user_affected": 0,
       "orientations": {
         "down": 5,
-        "tilt": 2
+        "tilt": 2,
+        "q=": 0,
+        "JSON": 0
       }
     }
-  ]
+  ],
+  "gpu_r2": [
+    {
+      "mode": "gpu_r2",
+      "key": "t00/ep004",
+      "build": "4d21c9e5a13b584d",
+      "args": {
+        "task": "t00",
+        "episode": 4,
+        "suite": null,
+        "suite_root": null,
+        "init": 0,
+        "stage_truth": false,
+        "heldout_eval": false,
+        "out": "/workspace/agentic_trace_fast/runs/v3_turbo_gpu_smoke/live_r2/t00/ep004",
+        "gpu": 0,
+        "effort": "high",
+        "model": "gpt-6.2-astra",
+        "max_calls": 50,
+        "max_wall": 600.0,
+        "no_verify": false,
+        "video": true,
+        "hint": null,
+        "instruction": "place both the alphabet soup and the tomato sauce in the basket",
+        "no_render": true,
+        "motion": "trace",
+        "placement": "v3_turbo_gpu",
+        "fast_parts": "anchors,backoff,depth_vis",
+        "turbo_parts": "dsl,anchors,local_grasp,dedup_ends,seed_cap,no_trace_io,gpu_esdf,contact_fast,fast_grip,tilt_dsl,gpu_trace",
+        "trace_dump_snapshots": false,
+        "service_tier": "default",
+        "ucs_weights": null,
+        "ucs_use_actor": false,
+        "lrl_parts": "skill,policy,detector",
+        "lrl_weights": null,
+        "in_release": "program",
+        "safety": "default",
+        "trace_device": "cuda:0",
+        "trace_budget_ms": 2000.0,
+        "compiles": 1,
+        "true_scene": false,
+        "cap_control_s": 600.0,
+        "cap_calls": 50
+      },
+      "initial": [
+        "bd8d8eb42e55c0355ff3ed469f58ad67e2f7a4e1c7c2ea2cb80e95df2973532a",
+        "c49dc6eb3199f1bc0427d51a24489c8a0cf348fde923f61d824a0b76c95666e0"
+      ],
+      "state_hash": "27c343f6ecf5588b5d9fb78d23e445f0c6c23ef97cd03e1e8e33ccd7a6d31678",
+      "thresholds": {
+        "force_threshold_n": 1.0,
+        "displacement_threshold_m": 0.002,
+        "rotation_threshold_deg": 2.0,
+        "container_displacement_limit_m": 0.02,
+        "container_tilt_limit_deg": 5.0
+      },
+      "strict": 1,
+      "settled": 1,
+      "monitor": 1,
+      "user": 1,
+      "onsets": 0,
+      "user_onsets": 0,
+      "ambiguous": 0,
+      "status": "finished",
+      "last_why": "Both cans are inside the basket; the gripper is open and clear.",
+      "cap": 0,
+      "hard_stop": null,
+      "at_s": null,
+      "first_goal": 629,
+      "hold_steps": 10,
+      "repairs": 1,
+      "trace_modes": {
+        "straight": {
+          "starts": 4,
+          "completed": 4,
+          "solve_s": 0.6390326786786318,
+          "cert_s": 0.3102197381667793,
+          "certified": 1
+        },
+        "trace": {
+          "starts": 3,
+          "completed": 3,
+          "solve_s": 0.7004907759837806,
+          "cert_s": 0.17725605238229036,
+          "certified": 3
+        }
+      },
+      "return_stages": {
+        "fast_path": {
+          "requests": 4,
+          "solve_s": 0.6390326786786318
+        },
+        "search": {
+          "requests": 1,
+          "solve_s": 0.5062404181808233
+        },
+        "seed": {
+          "requests": 2,
+          "solve_s": 0.1942503578029573
+        }
+      },
+      "seed": [
+        0.0635,
+        0.2042,
+        0.249
+      ],
+      "solves": 7,
+      "service_wall": 1.3438999999999999,
+      "no_path": 3,
+      "contact": 385,
+      "grip": 22,
+      "steps": 662,
+      "physics": 16550,
+      "sim": 33.1,
+      "model": 44.372671542689204,
+      "plan": 1.86,
+      "execute": 12.481,
+      "wall": 98.7,
+      "protocol_digest": "f422f35038cdd7717f7368e96db8de279de7091b03f7478987d43f741441b382",
+      "calls": 7,
+      "ok": 7,
+      "errors": 0,
+      "partial": 0,
+      "blocks": 0,
+      "visible": [
+        166,
+        115,
+        114,
+        142,
+        114,
+        62,
+        47
+      ],
+      "reasoning": [
+        60,
+        0,
+        0,
+        238,
+        0,
+        0,
+        0
+      ],
+      "stream_ttft": [
+        4.9870710372924805,
+        1.689589262008667,
+        1.8802404403686523,
+        12.84676742553711,
+        1.9744725227355957,
+        1.9557757377624512,
+        2.1347930431365967
+      ],
+      "request_ttft": [
+        6.19150972366333,
+        2.697087526321411,
+        2.7304537296295166,
+        13.54459547996521,
+        2.7233219146728516,
+        2.9795658588409424,
+        3.049814462661743
+      ],
+      "actual_tiers": {
+        "default": 7
+      },
+      "sent_tiers": {
+        "default": 7
+      },
+      "no_path_segments": 0,
+      "monitor_affected": 0,
+      "user_affected": 0,
+      "orientations": {
+        "down": 5,
+        "tilt": 0,
+        "q=": 0,
+        "JSON": 0
+      },
+      "process_elapsed_s": 121.578
+    },
+    {
+      "mode": "gpu_r2",
+      "key": "t01/ep001",
+      "build": "4d21c9e5a13b584d",
+      "args": {
+        "task": "t01",
+        "episode": 1,
+        "suite": null,
+        "suite_root": null,
+        "init": 0,
+        "stage_truth": false,
+        "heldout_eval": false,
+        "out": "/workspace/agentic_trace_fast/runs/v3_turbo_gpu_smoke/live_r2/t01/ep001",
+        "gpu": 1,
+        "effort": "high",
+        "model": "gpt-6.2-astra",
+        "max_calls": 50,
+        "max_wall": 600.0,
+        "no_verify": false,
+        "video": true,
+        "hint": null,
+        "instruction": "place both the cream cheese box and the butter in the basket",
+        "no_render": true,
+        "motion": "trace",
+        "placement": "v3_turbo_gpu",
+        "fast_parts": "anchors,backoff,depth_vis",
+        "turbo_parts": "dsl,anchors,local_grasp,dedup_ends,seed_cap,no_trace_io,gpu_esdf,contact_fast,fast_grip,tilt_dsl,gpu_trace",
+        "trace_dump_snapshots": false,
+        "service_tier": "default",
+        "ucs_weights": null,
+        "ucs_use_actor": false,
+        "lrl_parts": "skill,policy,detector",
+        "lrl_weights": null,
+        "in_release": "program",
+        "safety": "default",
+        "trace_device": "cuda:0",
+        "trace_budget_ms": 2000.0,
+        "compiles": 1,
+        "true_scene": false,
+        "cap_control_s": 600.0,
+        "cap_calls": 50
+      },
+      "initial": [
+        "34afbc660a55d1285557bb844a1f73ca91265ab633fc46cea12801529491392b",
+        "6b6ac4e25c110ffcbe80a72a25875dcf209059662e1bfd335883ba5e12a4a93d"
+      ],
+      "state_hash": "d76b4146bf14f360d672c1df2fd20ca6ec9c617fc1a70cc91f51e76ae754dfe8",
+      "thresholds": {
+        "force_threshold_n": 1.0,
+        "displacement_threshold_m": 0.002,
+        "rotation_threshold_deg": 2.0,
+        "container_displacement_limit_m": 0.02,
+        "container_tilt_limit_deg": 5.0
+      },
+      "strict": 1,
+      "settled": 1,
+      "monitor": 1,
+      "user": 1,
+      "onsets": 0,
+      "user_onsets": 0,
+      "ambiguous": 0,
+      "status": "finished",
+      "last_why": "Both the cream cheese box and the butter are visible inside the basket; the gripper is open and clear.",
+      "cap": 0,
+      "hard_stop": null,
+      "at_s": null,
+      "first_goal": 989,
+      "hold_steps": 10,
+      "repairs": 2,
+      "trace_modes": {
+        "straight": {
+          "starts": 7,
+          "completed": 7,
+          "solve_s": 1.1436040066182613,
+          "cert_s": 0.6267430013976991,
+          "certified": 2
+        },
+        "trace": {
+          "starts": 5,
+          "completed": 5,
+          "solve_s": 4.25002646073699,
+          "cert_s": 0.727213847450912,
+          "certified": 4
+        }
+      },
+      "return_stages": {
+        "fast_path": {
+          "requests": 7,
+          "solve_s": 1.1436040066182613
+        },
+        "search": {
+          "requests": 3,
+          "solve_s": 4.0658783577382565
+        },
+        "seed": {
+          "requests": 2,
+          "solve_s": 0.18414810299873352
+        }
+      },
+      "seed": [
+        0.0382,
+        0.1666,
+        1.1758,
+        0.0069,
+        0.1896
+      ],
+      "solves": 12,
+      "service_wall": 5.401200000000001,
+      "no_path": 6,
+      "contact": 730,
+      "grip": 64,
+      "steps": 1081,
+      "physics": 27025,
+      "sim": 54.1,
+      "model": 134.23562735924497,
+      "plan": 6.979,
+      "execute": 13.98,
+      "wall": 216.9,
+      "protocol_digest": "f422f35038cdd7717f7368e96db8de279de7091b03f7478987d43f741441b382",
+      "calls": 15,
+      "ok": 15,
+      "errors": 0,
+      "partial": 0,
+      "blocks": 0,
+      "visible": [
+        187,
+        179,
+        167,
+        171,
+        169,
+        168,
+        77,
+        169,
+        159,
+        169,
+        197,
+        174,
+        174,
+        170,
+        54
+      ],
+      "reasoning": [
+        88,
+        215,
+        0,
+        186,
+        32,
+        200,
+        17,
+        91,
+        0,
+        60,
+        161,
+        111,
+        0,
+        0,
+        0
+      ],
+      "stream_ttft": [
+        5.931797742843628,
+        12.2112398147583,
+        2.2254860401153564,
+        9.643388986587524,
+        3.216536521911621,
+        9.84747314453125,
+        2.8857247829437256,
+        6.280747175216675,
+        2.8857181072235107,
+        5.205692291259766,
+        9.01504397392273,
+        8.198201894760132,
+        2.255248546600342,
+        2.343564510345459,
+        2.1244986057281494
+      ],
+      "request_ttft": [
+        6.853328466415405,
+        13.76596212387085,
+        3.1766183376312256,
+        10.304375886917114,
+        4.023732423782349,
+        10.673730373382568,
+        3.7265465259552,
+        7.131954908370972,
+        5.184399843215942,
+        6.103710412979126,
+        9.722924947738647,
+        8.979609727859497,
+        3.2319588661193848,
+        3.11124849319458,
+        3.222784996032715
+      ],
+      "actual_tiers": {
+        "default": 15
+      },
+      "sent_tiers": {
+        "default": 15
+      },
+      "no_path_segments": 1,
+      "monitor_affected": 0,
+      "user_affected": 0,
+      "orientations": {
+        "down": 11,
+        "tilt": 1,
+        "q=": 0,
+        "JSON": 0
+      },
+      "process_elapsed_s": 242.073
+    },
+    {
+      "mode": "gpu_r2",
+      "key": "t04/ep004",
+      "build": "4d21c9e5a13b584d",
+      "args": {
+        "task": "t04",
+        "episode": 4,
+        "suite": null,
+        "suite_root": null,
+        "init": 0,
+        "stage_truth": false,
+        "heldout_eval": false,
+        "out": "/workspace/agentic_trace_fast/runs/v3_turbo_gpu_smoke/live_r2/t04/ep004",
+        "gpu": 2,
+        "effort": "high",
+        "model": "gpt-6.2-astra",
+        "max_calls": 50,
+        "max_wall": 600.0,
+        "no_verify": false,
+        "video": true,
+        "hint": null,
+        "instruction": "place the white mug on the left plate and place the yellow and white mug on the right plate",
+        "no_render": true,
+        "motion": "trace",
+        "placement": "v3_turbo_gpu",
+        "fast_parts": "anchors,backoff,depth_vis",
+        "turbo_parts": "dsl,anchors,local_grasp,dedup_ends,seed_cap,no_trace_io,gpu_esdf,contact_fast,fast_grip,tilt_dsl,gpu_trace",
+        "trace_dump_snapshots": false,
+        "service_tier": "default",
+        "ucs_weights": null,
+        "ucs_use_actor": false,
+        "lrl_parts": "skill,policy,detector",
+        "lrl_weights": null,
+        "in_release": "program",
+        "safety": "default",
+        "trace_device": "cuda:0",
+        "trace_budget_ms": 2000.0,
+        "compiles": 1,
+        "true_scene": false,
+        "cap_control_s": 600.0,
+        "cap_calls": 50
+      },
+      "initial": [
+        "1a1cb764696e9b34c9fee6e3a1db24f06378a236d509ea7339b41b108b38458b",
+        "01c67d783128fe95a31cfa512a9c21c5dd93363d743f646319744dd377d6a980"
+      ],
+      "state_hash": "b4590e78b2a6c4ae7e63fca70eee91a45bfde3e22b3857cf41945fcf0a20f58d",
+      "thresholds": {
+        "force_threshold_n": 1.0,
+        "displacement_threshold_m": 0.002,
+        "rotation_threshold_deg": 2.0,
+        "container_displacement_limit_m": 0.02,
+        "container_tilt_limit_deg": 5.0
+      },
+      "strict": 1,
+      "settled": 1,
+      "monitor": 0,
+      "user": 0,
+      "onsets": 489,
+      "user_onsets": 489,
+      "ambiguous": 0,
+      "status": "finished",
+      "last_why": "White mug rests on the left plate; yellow-and-white mug rests on the right plate. Gripper is open and clear.",
+      "cap": 0,
+      "hard_stop": null,
+      "at_s": null,
+      "first_goal": 1257,
+      "hold_steps": 10,
+      "repairs": 0,
+      "trace_modes": {
+        "straight": {
+          "starts": 13,
+          "completed": 13,
+          "solve_s": 5.003603866323829,
+          "cert_s": 0.8066688068211079,
+          "certified": 3
+        },
+        "trace": {
+          "starts": 7,
+          "completed": 7,
+          "solve_s": 8.508793981280178,
+          "cert_s": 1.293368324637413,
+          "certified": 4
+        }
+      },
+      "return_stages": {
+        "fast_path": {
+          "requests": 10,
+          "solve_s": 3.3730418737977743
+        },
+        "search": {
+          "requests": 6,
+          "solve_s": 8.31204024143517
+        },
+        "terminal": {
+          "requests": 3,
+          "solve_s": 1.6305619925260544
+        },
+        "seed": {
+          "requests": 1,
+          "solve_s": 0.19675373984500766
+        }
+      },
+      "seed": [
+        1.1762,
+        0.8723,
+        1.1759,
+        1.1778,
+        1.1797,
+        1.1767,
+        0.961
+      ],
+      "solves": 20,
+      "service_wall": 13.526600000000004,
+      "no_path": 13,
+      "contact": 882,
+      "grip": 83,
+      "steps": 1310,
+      "physics": 32750,
+      "sim": 65.5,
+      "model": 191.04829834774137,
+      "plan": 21.246,
+      "execute": 17.593,
+      "wall": 309.9,
+      "protocol_digest": "f422f35038cdd7717f7368e96db8de279de7091b03f7478987d43f741441b382",
+      "calls": 19,
+      "ok": 19,
+      "errors": 0,
+      "partial": 0,
+      "blocks": 0,
+      "visible": [
+        170,
+        165,
+        170,
+        57,
+        155,
+        180,
+        144,
+        139,
+        122,
+        172,
+        166,
+        142,
+        177,
+        222,
+        179,
+        157,
+        171,
+        166,
+        57
+      ],
+      "reasoning": [
+        141,
+        112,
+        105,
+        0,
+        133,
+        107,
+        0,
+        175,
+        22,
+        124,
+        182,
+        128,
+        49,
+        88,
+        113,
+        88,
+        149,
+        265,
+        0
+      ],
+      "stream_ttft": [
+        10.061715841293335,
+        7.552356958389282,
+        7.249352693557739,
+        2.1883907318115234,
+        8.364970207214355,
+        5.65401291847229,
+        1.9450020790100098,
+        9.662326097488403,
+        2.975299835205078,
+        8.294905185699463,
+        9.970379829406738,
+        8.291099071502686,
+        4.029589414596558,
+        5.693031311035156,
+        7.4770050048828125,
+        5.895776748657227,
+        8.874731063842773,
+        14.024908065795898,
+        2.258436441421509
+      ],
+      "request_ttft": [
+        11.072270631790161,
+        8.323849201202393,
+        8.063893795013428,
+        2.8751842975616455,
+        9.29887580871582,
+        6.470913887023926,
+        2.7581727504730225,
+        10.529268741607666,
+        3.9782321453094482,
+        9.336203575134277,
+        10.758100032806396,
+        9.224806785583496,
+        5.633373975753784,
+        6.653533935546875,
+        8.485065937042236,
+        7.104592561721802,
+        9.652449131011963,
+        15.042190790176392,
+        3.000603199005127
+      ],
+      "actual_tiers": {
+        "default": 19
+      },
+      "sent_tiers": {
+        "default": 19
+      },
+      "no_path_segments": 6,
+      "monitor_affected": 1,
+      "user_affected": 1,
+      "orientations": {
+        "down": 28,
+        "q=": 1,
+        "tilt": 0,
+        "JSON": 0
+      },
+      "process_elapsed_s": 334.406
+    },
+    {
+      "mode": "gpu_r2",
+      "key": "t05/ep000",
+      "build": "4d21c9e5a13b584d",
+      "args": {
+        "task": "t05",
+        "episode": 0,
+        "suite": null,
+        "suite_root": null,
+        "init": 0,
+        "stage_truth": false,
+        "heldout_eval": false,
+        "out": "/workspace/agentic_trace_fast/runs/v3_turbo_gpu_smoke/live_r2/t05/ep000",
+        "gpu": 3,
+        "effort": "high",
+        "model": "gpt-6.2-astra",
+        "max_calls": 50,
+        "max_wall": 600.0,
+        "no_verify": false,
+        "video": true,
+        "hint": null,
+        "instruction": "pick up the book and place it in the back compartment of the caddy",
+        "no_render": true,
+        "motion": "trace",
+        "placement": "v3_turbo_gpu",
+        "fast_parts": "anchors,backoff,depth_vis",
+        "turbo_parts": "dsl,anchors,local_grasp,dedup_ends,seed_cap,no_trace_io,gpu_esdf,contact_fast,fast_grip,tilt_dsl,gpu_trace",
+        "trace_dump_snapshots": false,
+        "service_tier": "default",
+        "ucs_weights": null,
+        "ucs_use_actor": false,
+        "lrl_parts": "skill,policy,detector",
+        "lrl_weights": null,
+        "in_release": "program",
+        "safety": "default",
+        "trace_device": "cuda:0",
+        "trace_budget_ms": 2000.0,
+        "compiles": 1,
+        "true_scene": false,
+        "cap_control_s": 600.0,
+        "cap_calls": 50
+      },
+      "initial": [
+        "812f21105ed0a7d19e9ede0d2677642d3d1e92606ff40c481da08a9c0ba52c30",
+        "dad2e6934675a0526706578ca777cc0256ecda9640a389189d580e12e96c0a40"
+      ],
+      "state_hash": "01cb948cebd06c7f9eb1966df53277043ec59f26fe6f4ab72c91c57c31c6574e",
+      "thresholds": {
+        "force_threshold_n": 1.0,
+        "displacement_threshold_m": 0.002,
+        "rotation_threshold_deg": 2.0,
+        "container_displacement_limit_m": 0.02,
+        "container_tilt_limit_deg": 5.0
+      },
+      "strict": 1,
+      "settled": 0,
+      "monitor": 1,
+      "user": 1,
+      "onsets": 0,
+      "user_onsets": 0,
+      "ambiguous": 0,
+      "status": "finished",
+      "last_why": "Book rests upright in the back compartment; the open gripper is clear.",
+      "cap": 0,
+      "hard_stop": null,
+      "at_s": null,
+      "first_goal": 287,
+      "hold_steps": 10,
+      "repairs": 0,
+      "trace_modes": {
+        "straight": {
+          "starts": 2,
+          "completed": 2,
+          "solve_s": 0.36086374893784523,
+          "cert_s": 0.1685373242944479,
+          "certified": 0
+        },
+        "trace": {
+          "starts": 2,
+          "completed": 2,
+          "solve_s": 0.20573151484131813,
+          "cert_s": 0.11082771979272366,
+          "certified": 2
+        }
+      },
+      "return_stages": {
+        "fast_path": {
+          "requests": 2,
+          "solve_s": 0.36086374893784523
+        },
+        "seed": {
+          "requests": 2,
+          "solve_s": 0.20573151484131813
+        }
+      },
+      "seed": [
+        0.1527,
+        0.3375
+      ],
+      "solves": 4,
+      "service_wall": 0.5689,
+      "no_path": 2,
+      "contact": 287,
+      "grip": 56,
+      "steps": 478,
+      "physics": 11950,
+      "sim": 23.9,
+      "model": 35.24417231278494,
+      "plan": 1.058,
+      "execute": 4.327,
+      "wall": 65.4,
+      "protocol_digest": "f422f35038cdd7717f7368e96db8de279de7091b03f7478987d43f741441b382",
+      "calls": 5,
+      "ok": 5,
+      "errors": 0,
+      "partial": 0,
+      "blocks": 0,
+      "visible": [
+        82,
+        179,
+        142,
+        66,
+        47
+      ],
+      "reasoning": [
+        134,
+        111,
+        62,
+        0,
+        0
+      ],
+      "stream_ttft": [
+        7.204095840454102,
+        5.780254602432251,
+        3.904127359390259,
+        2.167555570602417,
+        2.0823540687561035
+      ],
+      "request_ttft": [
+        8.47424054145813,
+        6.640477418899536,
+        5.807450771331787,
+        3.1580379009246826,
+        3.0595474243164062
+      ],
+      "actual_tiers": {
+        "default": 5
+      },
+      "sent_tiers": {
+        "default": 5
+      },
+      "no_path_segments": 0,
+      "monitor_affected": 0,
+      "user_affected": 0,
+      "orientations": {
+        "down": 3,
+        "tilt": 0,
+        "q=": 0,
+        "JSON": 0
+      },
+      "process_elapsed_s": 89.425
+    },
+    {
+      "mode": "gpu_r2",
+      "key": "t06/ep001",
+      "build": "4d21c9e5a13b584d",
+      "args": {
+        "task": "t06",
+        "episode": 1,
+        "suite": null,
+        "suite_root": null,
+        "init": 0,
+        "stage_truth": false,
+        "heldout_eval": false,
+        "out": "/workspace/agentic_trace_fast/runs/v3_turbo_gpu_smoke/live_r2/t06/ep001",
+        "gpu": 4,
+        "effort": "high",
+        "model": "gpt-6.2-astra",
+        "max_calls": 50,
+        "max_wall": 600.0,
+        "no_verify": false,
+        "video": true,
+        "hint": null,
+        "instruction": "place the white mug on the plate and place the chocolate pudding to the right of the plate",
+        "no_render": true,
+        "motion": "trace",
+        "placement": "v3_turbo_gpu",
+        "fast_parts": "anchors,backoff,depth_vis",
+        "turbo_parts": "dsl,anchors,local_grasp,dedup_ends,seed_cap,no_trace_io,gpu_esdf,contact_fast,fast_grip,tilt_dsl,gpu_trace",
+        "trace_dump_snapshots": false,
+        "service_tier": "default",
+        "ucs_weights": null,
+        "ucs_use_actor": false,
+        "lrl_parts": "skill,policy,detector",
+        "lrl_weights": null,
+        "in_release": "program",
+        "safety": "default",
+        "trace_device": "cuda:0",
+        "trace_budget_ms": 2000.0,
+        "compiles": 1,
+        "true_scene": false,
+        "cap_control_s": 600.0,
+        "cap_calls": 50
+      },
+      "initial": [
+        "cbdd40b7b3b254b24574ff20152cf77751d6751898a997fc950165585f4d03ef",
+        "14fe17bae47515572717b0dc634665f8b8fdd8efca9b7ab09ef7e2ad51f4675f"
+      ],
+      "state_hash": "57d6f451718d89a597bc2fd49add7f8464c490c5c3809f4eb52f5933ac8ffa9c",
+      "thresholds": {
+        "force_threshold_n": 1.0,
+        "displacement_threshold_m": 0.002,
+        "rotation_threshold_deg": 2.0,
+        "container_displacement_limit_m": 0.02,
+        "container_tilt_limit_deg": 5.0
+      },
+      "strict": 1,
+      "settled": 1,
+      "monitor": 1,
+      "user": 1,
+      "onsets": 0,
+      "user_onsets": 0,
+      "ambiguous": 0,
+      "status": "finished",
+      "last_why": "White mug is on the plate; chocolate pudding rests on the table to its right. Gripper is open and clear.",
+      "cap": 0,
+      "hard_stop": null,
+      "at_s": null,
+      "first_goal": 578,
+      "hold_steps": 10,
+      "repairs": 0,
+      "trace_modes": {
+        "straight": {
+          "starts": 8,
+          "completed": 8,
+          "solve_s": 1.210756974760443,
+          "cert_s": 0.5756335435435176,
+          "certified": 4
+        },
+        "trace": {
+          "starts": 4,
+          "completed": 4,
+          "solve_s": 5.8225369728170335,
+          "cert_s": 0.929393123369664,
+          "certified": 2
+        }
+      },
+      "return_stages": {
+        "fast_path": {
+          "requests": 8,
+          "solve_s": 1.210756974760443
+        },
+        "search": {
+          "requests": 4,
+          "solve_s": 5.8225369728170335
+        }
+      },
+      "seed": [
+        1.1774,
+        1.1756,
+        1.1768,
+        1.1786
+      ],
+      "solves": 12,
+      "service_wall": 7.041400000000001,
+      "no_path": 6,
+      "contact": 413,
+      "grip": 43,
+      "steps": 718,
+      "physics": 17950,
+      "sim": 35.9,
+      "model": 60.056622489355505,
+      "plan": 11.749,
+      "execute": 12.43,
+      "wall": 128.7,
+      "protocol_digest": "f422f35038cdd7717f7368e96db8de279de7091b03f7478987d43f741441b382",
+      "calls": 8,
+      "ok": 8,
+      "errors": 0,
+      "partial": 0,
+      "blocks": 0,
+      "visible": [
+        75,
+        150,
+        72,
+        171,
+        191,
+        97,
+        101,
+        56
+      ],
+      "reasoning": [
+        224,
+        52,
+        54,
+        71,
+        67,
+        22,
+        48,
+        0
+      ],
+      "stream_ttft": [
+        11.975778341293335,
+        3.7916948795318604,
+        5.098063230514526,
+        3.930880546569824,
+        4.942703723907471,
+        3.13877272605896,
+        4.527893781661987,
+        2.0442440509796143
+      ],
+      "request_ttft": [
+        12.597140789031982,
+        4.745201587677002,
+        6.025665998458862,
+        4.866612434387207,
+        5.905898094177246,
+        3.9042840003967285,
+        5.243310451507568,
+        2.760620355606079
+      ],
+      "actual_tiers": {
+        "default": 8
+      },
+      "sent_tiers": {
+        "default": 8
+      },
+      "no_path_segments": 1,
+      "monitor_affected": 0,
+      "user_affected": 0,
+      "orientations": {
+        "down": 4,
+        "tilt": 0,
+        "q=": 0,
+        "JSON": 0
+      },
+      "process_elapsed_s": 156.167
+    },
+    {
+      "mode": "gpu_r2",
+      "key": "t09/ep001",
+      "build": "4d21c9e5a13b584d",
+      "args": {
+        "task": "t09",
+        "episode": 1,
+        "suite": null,
+        "suite_root": null,
+        "init": 0,
+        "stage_truth": false,
+        "heldout_eval": false,
+        "out": "/workspace/agentic_trace_fast/runs/v3_turbo_gpu_smoke/live_r2/t09/ep001",
+        "gpu": 5,
+        "effort": "high",
+        "model": "gpt-6.2-astra",
+        "max_calls": 50,
+        "max_wall": 600.0,
+        "no_verify": false,
+        "video": true,
+        "hint": null,
+        "instruction": "place the yellow and white mug in the microwave and close it",
+        "no_render": true,
+        "motion": "trace",
+        "placement": "v3_turbo_gpu",
+        "fast_parts": "anchors,backoff,depth_vis",
+        "turbo_parts": "dsl,anchors,local_grasp,dedup_ends,seed_cap,no_trace_io,gpu_esdf,contact_fast,fast_grip,tilt_dsl,gpu_trace",
+        "trace_dump_snapshots": false,
+        "service_tier": "default",
+        "ucs_weights": null,
+        "ucs_use_actor": false,
+        "lrl_parts": "skill,policy,detector",
+        "lrl_weights": null,
+        "in_release": "program",
+        "safety": "default",
+        "trace_device": "cuda:0",
+        "trace_budget_ms": 2000.0,
+        "compiles": 1,
+        "true_scene": false,
+        "cap_control_s": 600.0,
+        "cap_calls": 50
+      },
+      "initial": [
+        "95e914ce2d03e58a922a6ac0f32f043bcbb13521c832daf55a60bf4da6cd2d36",
+        "c9591ad84bde27d73a7dc0524787bd8098728152f409ad1de07b4e7c5a955ef9"
+      ],
+      "state_hash": "cb3cae26613112533d94127d5e8aca39ddffc02ad4f96e08a0b711d8710079f5",
+      "thresholds": {
+        "force_threshold_n": 1.0,
+        "displacement_threshold_m": 0.002,
+        "rotation_threshold_deg": 2.0,
+        "container_displacement_limit_m": 0.02,
+        "container_tilt_limit_deg": 5.0
+      },
+      "strict": 1,
+      "settled": 1,
+      "monitor": 0,
+      "user": 1,
+      "onsets": 68,
+      "user_onsets": 0,
+      "ambiguous": 0,
+      "status": "finished",
+      "last_why": "Mug released inside; microwave door sits flush with the housing.",
+      "cap": 0,
+      "hard_stop": null,
+      "at_s": null,
+      "first_goal": 1428,
+      "hold_steps": 10,
+      "repairs": 0,
+      "trace_modes": {
+        "straight": {
+          "starts": 12,
+          "completed": 12,
+          "solve_s": 2.0635933759622276,
+          "cert_s": 0.6786382417194545,
+          "certified": 5
+        },
+        "trace": {
+          "starts": 4,
+          "completed": 4,
+          "solve_s": 4.980512302368879,
+          "cert_s": 0.6696936511434615,
+          "certified": 1
+        }
+      },
+      "return_stages": {
+        "terminal": {
+          "requests": 3,
+          "solve_s": 0.6881848489865661
+        },
+        "fast_path": {
+          "requests": 9,
+          "solve_s": 1.3754085269756615
+        },
+        "seed": {
+          "requests": 1,
+          "solve_s": 0.09181821718811989
+        },
+        "search": {
+          "requests": 3,
+          "solve_s": 4.888694085180759
+        }
+      },
+      "seed": [
+        0.1445,
+        1.1758,
+        0.147,
+        0.2069
+      ],
+      "solves": 16,
+      "service_wall": 7.057100000000002,
+      "no_path": 10,
+      "contact": 1214,
+      "grip": 46,
+      "steps": 1528,
+      "physics": 38200,
+      "sim": 76.4,
+      "model": 224.22899439372122,
+      "plan": 8.732,
+      "execute": 11.295,
+      "wall": 344.9,
+      "protocol_digest": "f422f35038cdd7717f7368e96db8de279de7091b03f7478987d43f741441b382",
+      "calls": 25,
+      "ok": 25,
+      "errors": 0,
+      "partial": 0,
+      "blocks": 0,
+      "visible": [
+        125,
+        105,
+        70,
+        96,
+        83,
+        115,
+        140,
+        149,
+        144,
+        149,
+        120,
+        87,
+        122,
+        98,
+        104,
+        104,
+        90,
+        67,
+        80,
+        123,
+        114,
+        93,
+        82,
+        61,
+        45
+      ],
+      "reasoning": [
+        157,
+        105,
+        194,
+        351,
+        89,
+        94,
+        50,
+        126,
+        48,
+        81,
+        146,
+        63,
+        134,
+        93,
+        302,
+        49,
+        55,
+        46,
+        75,
+        64,
+        40,
+        98,
+        49,
+        0,
+        0
+      ],
+      "stream_ttft": [
+        9.21277666091919,
+        6.946620941162109,
+        11.250340461730957,
+        17.51846694946289,
+        5.482633590698242,
+        5.718183517456055,
+        4.14201807975769,
+        7.388258457183838,
+        3.2132909297943115,
+        5.645190238952637,
+        7.993967056274414,
+        4.718560457229614,
+        6.650533676147461,
+        5.969809055328369,
+        18.16193699836731,
+        3.699532985687256,
+        4.628358602523804,
+        3.836237668991089,
+        6.005175828933716,
+        4.7316741943359375,
+        3.575941801071167,
+        5.4257776737213135,
+        3.8122053146362305,
+        1.9036147594451904,
+        2.1548593044281006
+      ],
+      "request_ttft": [
+        9.870158195495605,
+        7.809502363204956,
+        12.052400588989258,
+        18.189513206481934,
+        6.5249505043029785,
+        6.486347198486328,
+        6.138428449630737,
+        8.18981385231018,
+        3.9757602214813232,
+        6.424237251281738,
+        9.194457769393921,
+        5.5702478885650635,
+        7.364012002944946,
+        6.715958595275879,
+        19.247148752212524,
+        4.473338842391968,
+        5.518677234649658,
+        4.552530527114868,
+        6.825050115585327,
+        5.559581518173218,
+        5.380218267440796,
+        6.272478342056274,
+        4.626365900039673,
+        2.849816083908081,
+        2.958273410797119
+      ],
+      "actual_tiers": {
+        "default": 25
+      },
+      "sent_tiers": {
+        "default": 25
+      },
+      "no_path_segments": 6,
+      "monitor_affected": 1,
+      "user_affected": 0,
+      "orientations": {
+        "tilt": 11,
+        "down": 3,
+        "q=": 0,
+        "JSON": 0
+      },
+      "process_elapsed_s": 372.325
+    }
+  ],
+  "_totals": {
+    "p22": {
+      "strict": 5,
+      "settled": 4,
+      "monitor": 5,
+      "user": 5,
+      "calls": 82,
+      "ok": 81,
+      "errors": 0,
+      "partial": 1,
+      "blocks": 0,
+      "repairs": 0,
+      "steps": 5913,
+      "contact": 4251,
+      "grip": 362,
+      "physics": 147825,
+      "sim": 295.8,
+      "model": 826.8323702798225,
+      "plan": 137.614,
+      "execute": 59.414,
+      "wall": 1393.5,
+      "cap": 1,
+      "onsets": 591,
+      "user_onsets": 583,
+      "ambiguous": 0,
+      "solves": 54,
+      "service_wall": 91.18350000000001,
+      "no_path": 23,
+      "actual_tiers": {},
+      "sent_tiers": {
+        "default": 82
+      },
+      "trace_modes": {
+        "straight": {
+          "starts": 39,
+          "completed": 39,
+          "solve_s": 49.0791228543967,
+          "cert_s": 14.953114707954228,
+          "certified": 21
+        },
+        "trace": {
+          "starts": 15,
+          "completed": 15,
+          "solve_s": 40.30584775144234,
+          "cert_s": 12.908082102425396,
+          "certified": 10
+        }
+      },
+      "return_stages": {
+        "fast_path": {
+          "requests": 36,
+          "solve_s": 44.74973382242024
+        },
+        "search": {
+          "requests": 15,
+          "solve_s": 40.30584775144234
+        },
+        "terminal": {
+          "requests": 3,
+          "solve_s": 4.329389031976461
+        }
+      },
+      "no_path_segments": 5,
+      "monitor_affected": 1,
+      "user_affected": 1,
+      "orientations": {
+        "tilt": 0,
+        "down": 0,
+        "q=": 0,
+        "JSON": 35
+      },
+      "usage_responses": 81,
+      "visible_tokens_per_response": 257,
+      "reasoning_tokens_per_response": 74.82716049382717,
+      "seed_count": 13,
+      "seed_sum_s": 46.449999999999996,
+      "seed_mean_s": 3.5730769230769233,
+      "seed_max_s": 9.55
+    },
+    "fast_final": {
+      "strict": 5,
+      "settled": 4,
+      "monitor": 4,
+      "user": 5,
+      "calls": 74,
+      "ok": 74,
+      "errors": 0,
+      "partial": 0,
+      "blocks": 0,
+      "repairs": 0,
+      "steps": 6407,
+      "contact": 4327,
+      "grip": 330,
+      "physics": 160175,
+      "sim": 320.4,
+      "model": 899.444305521436,
+      "plan": 230.90199999999996,
+      "execute": 80.565,
+      "wall": 1615.1,
+      "cap": 1,
+      "onsets": 4,
+      "user_onsets": 0,
+      "ambiguous": 0,
+      "solves": 71,
+      "service_wall": 127.10729999999998,
+      "no_path": 25,
+      "actual_tiers": {},
+      "sent_tiers": {
+        "default": 74
+      },
+      "trace_modes": {
+        "straight": {
+          "starts": 54,
+          "completed": 54,
+          "solve_s": 72.04713489999995,
+          "cert_s": 20.895412704907358,
+          "certified": 36
+        },
+        "trace": {
+          "starts": 17,
+          "completed": 17,
+          "solve_s": 52.62513982132077,
+          "cert_s": 18.10914299124852,
+          "certified": 10
+        }
+      },
+      "return_stages": {
+        "fast_path": {
+          "requests": 53,
+          "solve_s": 71.47539792908356
+        },
+        "search": {
+          "requests": 16,
+          "solve_s": 48.248607895337045
+        },
+        "seed": {
+          "requests": 1,
+          "solve_s": 4.376531925983727
+        },
+        "terminal": {
+          "requests": 1,
+          "solve_s": 0.5717369709163904
+        }
+      },
+      "no_path_segments": 7,
+      "monitor_affected": 2,
+      "user_affected": 0,
+      "orientations": {
+        "tilt": 0,
+        "down": 0,
+        "q=": 0,
+        "JSON": 38
+      },
+      "usage_responses": 74,
+      "visible_tokens_per_response": 337.47297297297297,
+      "reasoning_tokens_per_response": 94.47297297297297,
+      "seed_count": 17,
+      "seed_sum_s": 103.81,
+      "seed_mean_s": 6.106470588235294,
+      "seed_max_s": 24.95
+    },
+    "default_revised": {
+      "strict": 6,
+      "settled": 5,
+      "monitor": 4,
+      "user": 5,
+      "calls": 87,
+      "ok": 87,
+      "errors": 0,
+      "partial": 0,
+      "blocks": 0,
+      "repairs": 1,
+      "steps": 6967,
+      "contact": 4761,
+      "grip": 418,
+      "physics": 174175,
+      "sim": 348.5,
+      "model": 769.6610164735466,
+      "plan": 65.714,
+      "execute": 78.38,
+      "wall": 1341.5,
+      "cap": 0,
+      "onsets": 908,
+      "user_onsets": 847,
+      "ambiguous": 0,
+      "solves": 70,
+      "service_wall": 54.01049999999999,
+      "no_path": 37,
+      "actual_tiers": {
+        "default": 87
+      },
+      "sent_tiers": {
+        "default": 87
+      },
+      "trace_modes": {
+        "straight": {
+          "starts": 45,
+          "completed": 45,
+          "solve_s": 25.24282287620008,
+          "cert_s": 9.555334171745926,
+          "certified": 14
+        },
+        "trace": {
+          "starts": 25,
+          "completed": 25,
+          "solve_s": 28.723698578309268,
+          "cert_s": 7.137837384361774,
+          "certified": 19
+        }
+      },
+      "return_stages": {
+        "fast_path": {
+          "requests": 39,
+          "solve_s": 22.54229538468644
+        },
+        "seed": {
+          "requests": 12,
+          "solve_s": 3.4690729049034417
+        },
+        "search": {
+          "requests": 13,
+          "solve_s": 25.254625673405826
+        },
+        "terminal": {
+          "requests": 6,
+          "solve_s": 2.7005274915136397
+        }
+      },
+      "no_path_segments": 11,
+      "monitor_affected": 2,
+      "user_affected": 1,
+      "orientations": {
+        "tilt": 0,
+        "down": 17,
+        "q=": 21,
+        "JSON": 0
+      },
+      "usage_responses": 87,
+      "visible_tokens_per_response": 111.65517241379311,
+      "reasoning_tokens_per_response": 93.27586206896552,
+      "seed_count": 22,
+      "seed_sum_s": 11.699800000000003,
+      "seed_mean_s": 0.5318090909090909,
+      "seed_max_s": 1.189
+    },
+    "gpu": {
+      "strict": 6,
+      "settled": 5,
+      "monitor": 3,
+      "user": 5,
+      "calls": 73,
+      "ok": 73,
+      "errors": 0,
+      "partial": 0,
+      "blocks": 0,
+      "repairs": 1,
+      "steps": 5661,
+      "contact": 3601,
+      "grip": 261,
+      "physics": 141525,
+      "sim": 283.2,
+      "model": 664.4154022540897,
+      "plan": 44.604000000000006,
+      "execute": 83.972,
+      "wall": 1110.5,
+      "cap": 0,
+      "onsets": 146,
+      "user_onsets": 26,
+      "ambiguous": 0,
+      "solves": 75,
+      "service_wall": 32.2404,
+      "no_path": 38,
+      "actual_tiers": {
+        "default": 73
+      },
+      "sent_tiers": {
+        "default": 73
+      },
+      "trace_modes": {
+        "straight": {
+          "starts": 47,
+          "completed": 47,
+          "solve_s": 11.037321448791772,
+          "cert_s": 3.131948861759156,
+          "certified": 15
+        },
+        "trace": {
+          "starts": 28,
+          "completed": 28,
+          "solve_s": 21.154259643517435,
+          "cert_s": 3.8228452601470053,
+          "certified": 22
+        }
+      },
+      "return_stages": {
+        "fast_path": {
+          "requests": 43,
+          "solve_s": 10.055502860806882
+        },
+        "search": {
+          "requests": 16,
+          "solve_s": 19.838528332766145
+        },
+        "seed": {
+          "requests": 12,
+          "solve_s": 1.3157313107512891
+        },
+        "terminal": {
+          "requests": 4,
+          "solve_s": 0.9818185879848897
+        }
+      },
+      "no_path_segments": 10,
+      "monitor_affected": 3,
+      "user_affected": 1,
+      "orientations": {
+        "tilt": 37,
+        "down": 37,
+        "q=": 7,
+        "JSON": 0
+      },
+      "usage_responses": 73,
+      "visible_tokens_per_response": 134.1917808219178,
+      "reasoning_tokens_per_response": 90.28767123287672,
+      "seed_count": 28,
+      "seed_sum_s": 12.3592,
+      "seed_mean_s": 0.4414,
+      "seed_max_s": 1.1821
+    },
+    "gpu_r2": {
+      "strict": 6,
+      "settled": 5,
+      "monitor": 4,
+      "user": 5,
+      "calls": 79,
+      "ok": 79,
+      "errors": 0,
+      "partial": 0,
+      "blocks": 0,
+      "repairs": 3,
+      "steps": 5777,
+      "contact": 3911,
+      "grip": 314,
+      "physics": 144425,
+      "sim": 288.9,
+      "model": 689.1863864455372,
+      "plan": 51.624,
+      "execute": 72.106,
+      "wall": 1164.5,
+      "cap": 0,
+      "onsets": 557,
+      "user_onsets": 489,
+      "ambiguous": 0,
+      "solves": 71,
+      "service_wall": 34.93910000000001,
+      "no_path": 40,
+      "actual_tiers": {
+        "default": 79
+      },
+      "sent_tiers": {
+        "default": 79
+      },
+      "trace_modes": {
+        "straight": {
+          "starts": 46,
+          "completed": 46,
+          "solve_s": 10.421454651281238,
+          "cert_s": 3.1664406559430063,
+          "certified": 15
+        },
+        "trace": {
+          "starts": 25,
+          "completed": 25,
+          "solve_s": 24.46809200802818,
+          "cert_s": 3.9077527187764645,
+          "certified": 16
+        }
+      },
+      "return_stages": {
+        "fast_path": {
+          "requests": 40,
+          "solve_s": 8.102707809768617
+        },
+        "search": {
+          "requests": 17,
+          "solve_s": 23.595390075352043
+        },
+        "seed": {
+          "requests": 8,
+          "solve_s": 0.8727019326761365
+        },
+        "terminal": {
+          "requests": 6,
+          "solve_s": 2.3187468415126204
+        }
+      },
+      "no_path_segments": 14,
+      "monitor_affected": 2,
+      "user_affected": 1,
+      "orientations": {
+        "tilt": 12,
+        "down": 54,
+        "q=": 1,
+        "JSON": 0
+      },
+      "launcher_elapsed_s": 379.853,
+      "usage_responses": 79,
+      "visible_tokens_per_response": 127.21518987341773,
+      "reasoning_tokens_per_response": 86,
+      "seed_count": 25,
+      "seed_sum_s": 16.6862,
+      "seed_mean_s": 0.667448,
+      "seed_max_s": 1.1797
+    }
+  }
 }

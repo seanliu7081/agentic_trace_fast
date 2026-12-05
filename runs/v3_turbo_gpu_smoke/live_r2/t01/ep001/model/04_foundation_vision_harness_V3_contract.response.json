@@ -1,0 +1,171 @@
+{
+ "output": {
+  "s": "exec",
+  "why": "Shift the grasp toward the butter\u2019s outboard end to clear the bottle.",
+  "meas": [],
+  "ops": [
+   "T @bt+0.029,-0.014,0.067",
+   "C @bt+0.029,-0.014,-0.010 obj=butter",
+   "close gap>2 obj=butter",
+   "C d 0,0,0.076 obj=butter",
+   "T @rim+-0.040,0.034,0.057 down0 obj=basket",
+   "C @rim+-0.040,0.034,-0.017 obj=basket",
+   "open obj=butter",
+   "C d 0,0,0.075 obj=basket @rel"
+  ],
+  "boxes": null
+ },
+ "usage": {
+  "input_tokens": 6122,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 357,
+  "output_tokens_details": {
+   "reasoning_tokens": 186
+  },
+  "total_tokens": 6479,
+  "attribution": {
+   "items": {
+    "msg_029969fb8b25be45016b14948a9ccc87d18aeab6ec0b373800": {
+     "input_tokens": 32,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 32,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_029969fb8b25be45016b14948a9ccc87d198f360c6356aa4ee": {
+     "input_tokens": 33,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 33,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_029969fb8b25be45016b14948a9ccc87d19fe10d92d832bf1d": {
+     "input_tokens": 34,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 34,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_029969fb8b25be45016b14948a9ccc87d1a15f6964394c71ef": {
+     "input_tokens": 4948,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 4306,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 12,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 308,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 13,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 309,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_029969fb8b25be45016b14949483b487d1a504a5fdfc92dd38": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 171,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 171
+      }
+     ]
+    },
+    "rs_029969fb8b25be45016b149493acb087d1b558acaa2de90629": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 186
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 872,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    },
+    "text.format": {
+     "input_tokens": 201,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "model": "gpt-6.2-astra",
+ "record": {
+  "n": 4,
+  "kind": "foundation_vision_harness_V3_contract",
+  "effort": "high",
+  "t_start": 1796510858.2510707,
+  "requested_service_tier": "default",
+  "sent_service_tier": "default",
+  "effective_service_tier": "default",
+  "response_service_tier": "default",
+  "status": "ok",
+  "attempts": 1,
+  "latency_s": 12.83,
+  "first_text_s": 9.643388986587524,
+  "request_ttft_s": 10.304375886917114,
+  "input_tokens": 6122,
+  "output_tokens": 357,
+  "reasoning_tokens": 186
+ }
+}

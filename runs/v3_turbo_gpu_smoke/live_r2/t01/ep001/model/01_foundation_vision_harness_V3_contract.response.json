@@ -1,0 +1,132 @@
+{
+ "output": {
+  "s": "exec",
+  "why": "Grasp cream cheese across its width; release inside basket.",
+  "meas": [
+   "cc: wrist 438,359",
+   "rim: ext 375,231"
+  ],
+  "ops": [
+   "T @cc+0,0,0.065 down24 obj=cream_cheese",
+   "C @cc+0,0,-0.009 obj=cream_cheese",
+   "close gap>2 obj=cream_cheese",
+   "C d 0,0,0.075 obj=cream_cheese",
+   "T @rim+-0.065,-0.025,0.085 down0 obj=basket",
+   "C @rim+-0.065,-0.025,0.013 obj=basket",
+   "open obj=cream_cheese",
+   "C d 0,0,0.075 obj=basket @rel"
+  ],
+  "boxes": null
+ },
+ "usage": {
+  "input_tokens": 3140,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 275,
+  "output_tokens_details": {
+   "reasoning_tokens": 88
+  },
+  "total_tokens": 3415,
+  "attribution": {
+   "items": {
+    "msg_08122fc2778f9135016b14944e7c2087d1bf0c195ea9f6bc65": {
+     "input_tokens": 2065,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 1423,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 12,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 308,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 13,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 309,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_08122fc2778f9135016b149454dcc487d1ba4e9904ffc7eef3": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 187,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 187
+      }
+     ]
+    },
+    "rs_08122fc2778f9135016b14945445e887d19fd26036f4889e31": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 88
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 872,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    },
+    "text.format": {
+     "input_tokens": 201,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "model": "gpt-6.2-astra",
+ "record": {
+  "n": 1,
+  "kind": "foundation_vision_harness_V3_contract",
+  "effort": "high",
+  "t_start": 1796510798.0533116,
+  "requested_service_tier": "default",
+  "sent_service_tier": "default",
+  "effective_service_tier": "default",
+  "response_service_tier": "default",
+  "status": "ok",
+  "attempts": 1,
+  "latency_s": 10.46,
+  "first_text_s": 5.931797742843628,
+  "request_ttft_s": 6.853328466415405,
+  "input_tokens": 3140,
+  "output_tokens": 275,
+  "reasoning_tokens": 88
+ }
+}

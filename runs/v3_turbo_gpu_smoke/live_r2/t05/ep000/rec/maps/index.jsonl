@@ -1,0 +1,7 @@
+{"file": "map_0000.npz", "step": 0, "t": 0.807, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0001.npz", "step": 34, "t": 22.967, "reason": "move:v3_transit", "objects": {"2": {"name": "book", "role": "target", "held": false, "part_of": null, "virtual": false}}}
+{"file": "map_0002.npz", "step": 84, "t": 25.705, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0003.npz", "step": 157, "t": 36.92, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0004.npz", "step": 248, "t": 41.387, "reason": "move:v3_transit", "objects": {"1": {"name": "book", "role": "payload", "held": true, "part_of": null, "virtual": false}}}
+{"file": "map_0005.npz", "step": 412, "t": 50.064, "reason": "v3_rgbd", "objects": {}}
+{"file": "map_0006.npz", "step": 468, "t": 58.342, "reason": "v3_rgbd", "objects": {}}

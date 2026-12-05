@@ -1,0 +1,18 @@
+{
+  "physics": {
+    "samples": 27025,
+    "negative_samples": 0,
+    "nonpositive_samples": 0,
+    "min_margin_rad": 0.2915763849208459,
+    "at_control_step": 1003,
+    "joint": 4
+  },
+  "control": {
+    "samples": 1082,
+    "negative_samples": 0,
+    "nonpositive_samples": 0,
+    "min_margin_rad": 0.2915827840044609,
+    "at_control_step": 1002,
+    "joint": 4
+  }
+}

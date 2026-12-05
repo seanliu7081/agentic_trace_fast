@@ -1,0 +1,33 @@
+{
+ "task": "t00",
+ "episode": 4,
+ "instruction": "place both the alphabet soup and the tomato sauce in the basket",
+ "hint": null,
+ "build": "4d21c9e5a13b584d",
+ "effort": "high",
+ "model": "gpt-6.2-astra",
+ "harness": "agentic_trace (CP-5 + TRACE, trace)",
+ "stride": 2,
+ "fps": 10,
+ "n_frames": 331,
+ "n_maps": 12,
+ "image_size": 512,
+ "map_lo": [
+  -0.76,
+  -0.75,
+  0.3653121067261952
+ ],
+ "map_shape": [
+  140,
+  150,
+  80
+ ],
+ "map_res": 0.01,
+ "table_z": 0.4253121067261952,
+ "visual_table_z": 0.4253121067261952,
+ "robot_base": [
+  -0.51,
+  0.0,
+  0.42
+ ]
+}

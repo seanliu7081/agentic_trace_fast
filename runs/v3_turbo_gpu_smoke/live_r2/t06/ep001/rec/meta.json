@@ -1,0 +1,33 @@
+{
+ "task": "t06",
+ "episode": 1,
+ "instruction": "place the white mug on the plate and place the chocolate pudding to the right of the plate",
+ "hint": null,
+ "build": "4d21c9e5a13b584d",
+ "effort": "high",
+ "model": "gpt-6.2-astra",
+ "harness": "agentic_trace (CP-5 + TRACE, trace)",
+ "stride": 2,
+ "fps": 10,
+ "n_frames": 359,
+ "n_maps": 15,
+ "image_size": 512,
+ "map_lo": [
+  -0.76,
+  -0.75,
+  0.36532551243767003
+ ],
+ "map_shape": [
+  140,
+  150,
+  80
+ ],
+ "map_res": 0.01,
+ "table_z": 0.42532551243767003,
+ "visual_table_z": 0.42532551243767003,
+ "robot_base": [
+  -0.51,
+  0.0,
+  0.42
+ ]
+}

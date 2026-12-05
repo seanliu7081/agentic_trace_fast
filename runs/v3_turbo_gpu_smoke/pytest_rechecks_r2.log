@@ -1,0 +1,251 @@
+R2 55fb2dd. All 17 non-passing nodes from the 469-test run, numeric CUDA selector, group retest.
+
+FFFFFFFFF........                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_released_turn_seed418205_holds_measured_angle ______________
+tests/test_gcp_step0.py:1012: in test_released_turn_seed418205_holds_measured_angle
+    assert len(errors) >= 45
+E   assert 40 >= 45
+E    +  where 40 = len([1.3235140145271984, 1.309787171396878, 1.3090306901033981, 1.3089890006965719, 1.1099635929552185, 1.109963466341503, ...])
+---------------------------- Captured stderr setup -----------------------------
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+------------------------------ Captured log setup ------------------------------
+WARNING  robosuite_logs:macros.py:53 No private macro file found!
+WARNING  robosuite_logs:macros.py:54 It is recommended to use a private macro file
+WARNING  robosuite_logs:macros.py:55 To setup, run: python /workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py
+----------------------------- Captured stderr call -----------------------------
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+__________ test_opening_pads_do_not_move_a_stationary_shaft_estimate ___________
+tests/test_gcp_step0.py:1540: in test_opening_pads_do_not_move_a_stationary_shaft_estimate
+    assert not env.sensed_hold
+E   assert not True
+E    +  where True = <lrl_train.gcp_env.GCPEnv object at 0x7d20a8c0b250>.sensed_hold
+_ test_worker_label_and_counterfactual_leave_real_teacher_and_actor_state_unchanged _
+tests/test_gcp_teacher_queries.py:96: in test_worker_label_and_counterfactual_leave_real_teacher_and_actor_state_unchanged
+    configure_egl_worker(gpu)
+src/lrl_train/gcp_devices.py:20: in configure_egl_worker
+    apply_scope((physical,))
+src/lrl_train/gcp_device_scope.py:58: in apply_scope
+    return _restrict_to_devices(device_inventory(physical_gpus))
+src/lrl_train/gcp_device_scope.py:79: in _restrict_to_devices
+    raise RuntimeError(f"Install the GCP device scope before opening GPU descriptors: {inherited}")
+E   RuntimeError: Install the GCP device scope before opening GPU descriptors: ['/dev/nvidiactl', '/dev/nvidia-uvm', '/dev/nvidiactl', '/dev/nvidia0', '/dev/nvidia4', '/dev/nvidia0', '/dev/nvidia0', '/dev/nvidiactl', '/dev/nvidia1', '/dev/nvidia1', '/dev/nvidia1', '/dev/nvidiactl', '/dev/nvidia2', '/dev/nvidia2', '/dev/nvidia2', '/dev/nvidiactl', '/dev/nvidia3', '/dev/nvidia3', '/dev/nvidia3', '/dev/nvidiactl', '/dev/nvidia4', '/dev/nvidia4', '/dev/nvidia4', '/dev/nvidia4', '/dev/nvidia4', '/dev/nvidia4', '/dev/nvidiactl', '/dev/nvidia5', '/dev/nvidia5', '/dev/nvidia5', '/dev/nvidiactl', '/dev/nvidia6', '/dev/nvidia6', '/dev/nvidia6', '/dev/nvidiactl', '/dev/nvidia7', '/dev/nvidia7', '/dev/nvidia7', '/dev/nvidiactl', '/dev/nvidia3', '/dev/dri/renderD131', '/dev/nvidia3', '/dev/nvidiactl', '/dev/nvidia-modeset', '/dev/nvidia3', '/dev/nvidia3', '/dev/nvidiactl', '/dev/dri/renderD131', '/dev/nvidia2', '/dev/nvidia2', '/dev/nvidiactl', '/dev/dri/renderD130', '/dev/nvidia1', '/dev/nvidia1', '/dev/nvidiactl', '/dev/dri/renderD129', '/dev/nvidia7', '/dev/nvidia7', '/dev/nvidiactl', '/dev/dri/renderD135', '/dev/nvidia0', '/dev/nvidia0', '/dev/nvidiactl', '/dev/dri/renderD128', '/dev/nvidia6', '/dev/nvidia6', '/dev/nvidiactl', '/dev/dri/renderD134', '/dev/nvidia5', '/dev/nvidia5', '/dev/nvidiactl', '/dev/dri/renderD133', '/dev/nvidia4', '/dev/nvidia4', '/dev/nvidiactl', '/dev/dri/renderD132']
+___________________ test_lrl_without_parts_dispatches_as_v2 ____________________
+tests/test_lrl_harness.py:101: in test_lrl_without_parts_dispatches_as_v2
+    assert _push("v2", ()) == _push("lrl", ()) == ["grip_search", "press_stroke"]
+tests/test_lrl_harness.py:95: in _push
+    out = h._actuate_linear({"goal": "closed"}, part, None, motion, result)
+src/atrace/harness.py:3709: in _actuate_linear
+    grip_part = (self._r1_pull_handle or part) if self.ucs_r1 else part
+E   AttributeError: 'Bare' object has no attribute 'ucs_r1'
+__________________ test_pull_goes_through_the_skill_under_lrl __________________
+tests/test_lrl_harness.py:111: in test_pull_goes_through_the_skill_under_lrl
+    h._actuate_linear({"goal": "open"}, part, None, "pull", result)
+src/atrace/harness.py:3709: in _actuate_linear
+    grip_part = (self._r1_pull_handle or part) if self.ucs_r1 else part
+E   AttributeError: 'Bare' object has no attribute 'ucs_r1'
+_________________________ test_put_down_of_lrl_is_v2s __________________________
+tests/test_lrl_harness.py:119: in test_put_down_of_lrl_is_v2s
+    assert Harness.place_object(h, "obj", "dest", {}, None, {}) == "v2" and len(seen) == 1
+src/atrace/harness.py:1894: in place_object
+    if self.ucs_r1:
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'ucs_r1'
+______ test_no_effect_takes_the_next_face_without_a_look_or_a_model_call _______
+tests/test_lrl_harness2.py:84: in test_no_effect_takes_the_next_face_without_a_look_or_a_model_call
+    out, result = _stage(h)
+tests/test_lrl_harness2.py:77: in _stage
+    return h._actuate_linear({"goal": goal}, part, None, motion, result), result
+src/atrace/harness.py:3709: in _actuate_linear
+    grip_part = (self._r1_pull_handle or part) if self.ucs_r1 else part
+E   AttributeError: 'Stage' object has no attribute 'ucs_r1'
+___________ test_plausible_faces_come_first_and_the_stage_is_bounded ___________
+tests/test_lrl_harness2.py:96: in test_plausible_faces_come_first_and_the_stage_is_bounded
+    _stage(h, "pull", "open")
+tests/test_lrl_harness2.py:77: in _stage
+    return h._actuate_linear({"goal": goal}, part, None, motion, result), result
+src/atrace/harness.py:3709: in _actuate_linear
+    grip_part = (self._r1_pull_handle or part) if self.ucs_r1 else part
+E   AttributeError: 'Stage' object has no attribute 'ucs_r1'
+_ test_reached_that_v2_does_not_confirm_is_marked_and_the_next_candidate_taken _
+tests/test_lrl_harness2.py:103: in test_reached_that_v2_does_not_confirm_is_marked_and_the_next_candidate_taken
+    out, result = _stage(h)
+tests/test_lrl_harness2.py:77: in _stage
+    return h._actuate_linear({"goal": goal}, part, None, motion, result), result
+src/atrace/harness.py:3709: in _actuate_linear
+    grip_part = (self._r1_pull_handle or part) if self.ucs_r1 else part
+E   AttributeError: 'Stage' object has no attribute 'ucs_r1'
+=============================== warnings summary ===============================
+tests/test_gcp_step0.py::test_released_turn_seed418205_holds_measured_angle
+  /workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/robosuite/macros.py:53: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("No private macro file found!")
+
+tests/test_gcp_step0.py::test_released_turn_seed418205_holds_measured_angle
+  /workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/robosuite/macros.py:54: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("It is recommended to use a private macro file")
+
+tests/test_gcp_step0.py::test_released_turn_seed418205_holds_measured_angle
+  /workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/robosuite/macros.py:55: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("To setup, run: python {}/scripts/setup_macros.py".format(robosuite.__path__[0]))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_gcp_step0.py::test_released_turn_seed418205_holds_measured_angle
+FAILED tests/test_gcp_step0.py::test_opening_pads_do_not_move_a_stationary_shaft_estimate
+FAILED tests/test_gcp_teacher_queries.py::test_worker_label_and_counterfactual_leave_real_teacher_and_actor_state_unchanged
+FAILED tests/test_lrl_harness.py::test_lrl_without_parts_dispatches_as_v2 - A...
+FAILED tests/test_lrl_harness.py::test_pull_goes_through_the_skill_under_lrl
+FAILED tests/test_lrl_harness.py::test_put_down_of_lrl_is_v2s - AttributeErro...
+FAILED tests/test_lrl_harness2.py::test_no_effect_takes_the_next_face_without_a_look_or_a_model_call
+FAILED tests/test_lrl_harness2.py::test_plausible_faces_come_first_and_the_stage_is_bounded
+FAILED tests/test_lrl_harness2.py::test_reached_that_v2_does_not_confirm_is_marked_and_the_next_candidate_taken
+9 failed, 8 passed, 3 warnings in 12.44s
+
+R2 55fb2dd. Teacher GPU-scope test alone in a fresh process, supported physical GCP worker 0.
+
+.                                                                        [100%]
+=============================== warnings summary ===============================
+tests/test_gcp_teacher_queries.py::test_worker_label_and_counterfactual_leave_real_teacher_and_actor_state_unchanged
+  /workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/robosuite/macros.py:53: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("No private macro file found!")
+
+tests/test_gcp_teacher_queries.py::test_worker_label_and_counterfactual_leave_real_teacher_and_actor_state_unchanged
+  /workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/robosuite/macros.py:54: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("It is recommended to use a private macro file")
+
+tests/test_gcp_teacher_queries.py::test_worker_label_and_counterfactual_leave_real_teacher_and_actor_state_unchanged
+  /workspace/agentic_trace_fast/.venv/lib/python3.10/site-packages/robosuite/macros.py:55: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("To setup, run: python {}/scripts/setup_macros.py".format(robosuite.__path__[0]))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 3 warnings in 4.12s
+
+Baseline 1ea1216. Same 17 nodes, numeric CUDA selector, group retest.
+
+FFFFFFFFF........                                                        [100%]
+=================================== FAILURES ===================================
+______________ test_released_turn_seed418205_holds_measured_angle ______________
+tests/test_gcp_step0.py:1012: in test_released_turn_seed418205_holds_measured_angle
+    assert len(errors) >= 45
+E   assert 40 >= 45
+E    +  where 40 = len([1.3235140145271984, 1.309787171396878, 1.3090306901033981, 1.3089890006965719, 1.1099635929552185, 1.109963466341503, ...])
+---------------------------- Captured stderr setup -----------------------------
+[robosuite WARNING] No private macro file found! (macros.py:53)
+[robosuite WARNING] It is recommended to use a private macro file (macros.py:54)
+[robosuite WARNING] To setup, run: python /workspace/agentic_trace_fast/.local/r2-baseline-tests-Ljvu17/.venv/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py (macros.py:55)
+------------------------------ Captured log setup ------------------------------
+WARNING  robosuite_logs:macros.py:53 No private macro file found!
+WARNING  robosuite_logs:macros.py:54 It is recommended to use a private macro file
+WARNING  robosuite_logs:macros.py:55 To setup, run: python /workspace/agentic_trace_fast/.local/r2-baseline-tests-Ljvu17/.venv/lib/python3.10/site-packages/robosuite/scripts/setup_macros.py
+----------------------------- Captured stderr call -----------------------------
+Gym has been unmaintained since 2022 and does not support NumPy 2.0 amongst other critical functionality.
+Please upgrade to Gymnasium, the maintained drop-in replacement of Gym, or contact the authors of your software and request that they upgrade.
+Users of this version of Gym should be able to simply replace 'import gym' with 'import gymnasium as gym' in the vast majority of cases.
+See the migration guide at https://gymnasium.farama.org/introduction/migration_guide/ for additional information.
+__________ test_opening_pads_do_not_move_a_stationary_shaft_estimate ___________
+tests/test_gcp_step0.py:1540: in test_opening_pads_do_not_move_a_stationary_shaft_estimate
+    assert not env.sensed_hold
+E   assert not True
+E    +  where True = <lrl_train.gcp_env.GCPEnv object at 0x7d21c41af3a0>.sensed_hold
+_ test_worker_label_and_counterfactual_leave_real_teacher_and_actor_state_unchanged _
+tests/test_gcp_teacher_queries.py:96: in test_worker_label_and_counterfactual_leave_real_teacher_and_actor_state_unchanged
+    configure_egl_worker(gpu)
+src/lrl_train/gcp_devices.py:20: in configure_egl_worker
+    apply_scope((physical,))
+src/lrl_train/gcp_device_scope.py:58: in apply_scope
+    return _restrict_to_devices(device_inventory(physical_gpus))
+src/lrl_train/gcp_device_scope.py:79: in _restrict_to_devices
+    raise RuntimeError(f"Install the GCP device scope before opening GPU descriptors: {inherited}")
+E   RuntimeError: Install the GCP device scope before opening GPU descriptors: ['/dev/nvidiactl', '/dev/nvidia-uvm', '/dev/nvidiactl', '/dev/nvidia0', '/dev/nvidia0', '/dev/nvidia5', '/dev/nvidia0', '/dev/nvidiactl', '/dev/nvidia1', '/dev/nvidia1', '/dev/nvidia1', '/dev/nvidiactl', '/dev/nvidia2', '/dev/nvidia2', '/dev/nvidia2', '/dev/nvidiactl', '/dev/nvidia3', '/dev/nvidia3', '/dev/nvidia3', '/dev/nvidiactl', '/dev/nvidia4', '/dev/nvidia4', '/dev/nvidia4', '/dev/nvidia5', '/dev/nvidia5', '/dev/nvidia5', '/dev/nvidiactl', '/dev/nvidia5', '/dev/nvidia5', '/dev/nvidia5', '/dev/nvidiactl', '/dev/nvidia6', '/dev/nvidia6', '/dev/nvidia6', '/dev/nvidiactl', '/dev/nvidia7', '/dev/nvidia7', '/dev/nvidia7', '/dev/nvidiactl', '/dev/nvidia3', '/dev/dri/renderD131', '/dev/nvidia3', '/dev/nvidiactl', '/dev/nvidia-modeset', '/dev/nvidia3', '/dev/nvidia3', '/dev/nvidiactl', '/dev/dri/renderD131', '/dev/nvidia2', '/dev/nvidia2', '/dev/nvidiactl', '/dev/dri/renderD130', '/dev/nvidia1', '/dev/nvidia1', '/dev/nvidiactl', '/dev/dri/renderD129', '/dev/nvidia7', '/dev/nvidia7', '/dev/nvidiactl', '/dev/dri/renderD135', '/dev/nvidia0', '/dev/nvidia0', '/dev/nvidiactl', '/dev/dri/renderD128', '/dev/nvidia6', '/dev/nvidia6', '/dev/nvidiactl', '/dev/dri/renderD134', '/dev/nvidia5', '/dev/nvidia5', '/dev/nvidiactl', '/dev/dri/renderD133', '/dev/nvidia4', '/dev/nvidia4', '/dev/nvidiactl', '/dev/dri/renderD132']
+___________________ test_lrl_without_parts_dispatches_as_v2 ____________________
+tests/test_lrl_harness.py:101: in test_lrl_without_parts_dispatches_as_v2
+    assert _push("v2", ()) == _push("lrl", ()) == ["grip_search", "press_stroke"]
+tests/test_lrl_harness.py:95: in _push
+    out = h._actuate_linear({"goal": "closed"}, part, None, motion, result)
+src/atrace/harness.py:3709: in _actuate_linear
+    grip_part = (self._r1_pull_handle or part) if self.ucs_r1 else part
+E   AttributeError: 'Bare' object has no attribute 'ucs_r1'
+__________________ test_pull_goes_through_the_skill_under_lrl __________________
+tests/test_lrl_harness.py:111: in test_pull_goes_through_the_skill_under_lrl
+    h._actuate_linear({"goal": "open"}, part, None, "pull", result)
+src/atrace/harness.py:3709: in _actuate_linear
+    grip_part = (self._r1_pull_handle or part) if self.ucs_r1 else part
+E   AttributeError: 'Bare' object has no attribute 'ucs_r1'
+_________________________ test_put_down_of_lrl_is_v2s __________________________
+tests/test_lrl_harness.py:119: in test_put_down_of_lrl_is_v2s
+    assert Harness.place_object(h, "obj", "dest", {}, None, {}) == "v2" and len(seen) == 1
+src/atrace/harness.py:1894: in place_object
+    if self.ucs_r1:
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'ucs_r1'
+______ test_no_effect_takes_the_next_face_without_a_look_or_a_model_call _______
+tests/test_lrl_harness2.py:84: in test_no_effect_takes_the_next_face_without_a_look_or_a_model_call
+    out, result = _stage(h)
+tests/test_lrl_harness2.py:77: in _stage
+    return h._actuate_linear({"goal": goal}, part, None, motion, result), result
+src/atrace/harness.py:3709: in _actuate_linear
+    grip_part = (self._r1_pull_handle or part) if self.ucs_r1 else part
+E   AttributeError: 'Stage' object has no attribute 'ucs_r1'
+___________ test_plausible_faces_come_first_and_the_stage_is_bounded ___________
+tests/test_lrl_harness2.py:96: in test_plausible_faces_come_first_and_the_stage_is_bounded
+    _stage(h, "pull", "open")
+tests/test_lrl_harness2.py:77: in _stage
+    return h._actuate_linear({"goal": goal}, part, None, motion, result), result
+src/atrace/harness.py:3709: in _actuate_linear
+    grip_part = (self._r1_pull_handle or part) if self.ucs_r1 else part
+E   AttributeError: 'Stage' object has no attribute 'ucs_r1'
+_ test_reached_that_v2_does_not_confirm_is_marked_and_the_next_candidate_taken _
+tests/test_lrl_harness2.py:103: in test_reached_that_v2_does_not_confirm_is_marked_and_the_next_candidate_taken
+    out, result = _stage(h)
+tests/test_lrl_harness2.py:77: in _stage
+    return h._actuate_linear({"goal": goal}, part, None, motion, result), result
+src/atrace/harness.py:3709: in _actuate_linear
+    grip_part = (self._r1_pull_handle or part) if self.ucs_r1 else part
+E   AttributeError: 'Stage' object has no attribute 'ucs_r1'
+=============================== warnings summary ===============================
+tests/test_gcp_step0.py::test_released_turn_seed418205_holds_measured_angle
+  /workspace/agentic_trace_fast/.local/r2-baseline-tests-Ljvu17/.venv/lib/python3.10/site-packages/robosuite/macros.py:53: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("No private macro file found!")
+
+tests/test_gcp_step0.py::test_released_turn_seed418205_holds_measured_angle
+  /workspace/agentic_trace_fast/.local/r2-baseline-tests-Ljvu17/.venv/lib/python3.10/site-packages/robosuite/macros.py:54: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("It is recommended to use a private macro file")
+
+tests/test_gcp_step0.py::test_released_turn_seed418205_holds_measured_angle
+  /workspace/agentic_trace_fast/.local/r2-baseline-tests-Ljvu17/.venv/lib/python3.10/site-packages/robosuite/macros.py:55: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("To setup, run: python {}/scripts/setup_macros.py".format(robosuite.__path__[0]))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_gcp_step0.py::test_released_turn_seed418205_holds_measured_angle
+FAILED tests/test_gcp_step0.py::test_opening_pads_do_not_move_a_stationary_shaft_estimate
+FAILED tests/test_gcp_teacher_queries.py::test_worker_label_and_counterfactual_leave_real_teacher_and_actor_state_unchanged
+FAILED tests/test_lrl_harness.py::test_lrl_without_parts_dispatches_as_v2 - A...
+FAILED tests/test_lrl_harness.py::test_pull_goes_through_the_skill_under_lrl
+FAILED tests/test_lrl_harness.py::test_put_down_of_lrl_is_v2s - AttributeErro...
+FAILED tests/test_lrl_harness2.py::test_no_effect_takes_the_next_face_without_a_look_or_a_model_call
+FAILED tests/test_lrl_harness2.py::test_plausible_faces_come_first_and_the_stage_is_bounded
+FAILED tests/test_lrl_harness2.py::test_reached_that_v2_does_not_confirm_is_marked_and_the_next_candidate_taken
+9 failed, 8 passed, 3 warnings in 12.27s
+
+Baseline 1ea1216. Teacher GPU-scope test alone, supported physical GCP worker 0.
+
+.                                                                        [100%]
+=============================== warnings summary ===============================
+tests/test_gcp_teacher_queries.py::test_worker_label_and_counterfactual_leave_real_teacher_and_actor_state_unchanged
+  /workspace/agentic_trace_fast/.local/r2-baseline-tests-Ljvu17/.venv/lib/python3.10/site-packages/robosuite/macros.py:53: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("No private macro file found!")
+
+tests/test_gcp_teacher_queries.py::test_worker_label_and_counterfactual_leave_real_teacher_and_actor_state_unchanged
+  /workspace/agentic_trace_fast/.local/r2-baseline-tests-Ljvu17/.venv/lib/python3.10/site-packages/robosuite/macros.py:54: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("It is recommended to use a private macro file")
+
+tests/test_gcp_teacher_queries.py::test_worker_label_and_counterfactual_leave_real_teacher_and_actor_state_unchanged
+  /workspace/agentic_trace_fast/.local/r2-baseline-tests-Ljvu17/.venv/lib/python3.10/site-packages/robosuite/macros.py:55: DeprecationWarning: The 'warn' method is deprecated, use 'warning' instead
+    ROBOSUITE_DEFAULT_LOGGER.warn("To setup, run: python {}/scripts/setup_macros.py".format(robosuite.__path__[0]))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1 passed, 3 warnings in 4.22s

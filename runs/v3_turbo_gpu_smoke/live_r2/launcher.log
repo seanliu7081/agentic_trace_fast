@@ -1,0 +1,14 @@
+benchmark fe6a56bb37727e19def44122b5dae9691858725a observer_sha256 affebb923eb122edf53cee5f88b804739c87b4ea9eb1992987810195664a6ef7
+('t00', 4) physical GPU 0 PID 1751530
+('t01', 1) physical GPU 1 PID 1751816
+('t04', 4) physical GPU 2 PID 1752109
+('t05', 0) physical GPU 3 PID 1752402
+('t06', 1) physical GPU 4 PID 1752712
+('t09', 1) physical GPU 5 PID 1752978
+Terminal t05/ep000 pid=1752402 utc=2026-12-05T22:47:46.078190+00:00 elapsed_s=89.425 exit=0
+Terminal t00/ep004 pid=1751530 utc=2026-12-05T22:48:13.718390+00:00 elapsed_s=121.578 exit=0
+Terminal t06/ep001 pid=1752712 utc=2026-12-05T22:48:54.324581+00:00 elapsed_s=156.167 exit=0
+Terminal t01/ep001 pid=1751816 utc=2026-12-05T22:50:15.718513+00:00 elapsed_s=242.073 exit=0
+Terminal t04/ep004 pid=1752109 utc=2026-12-05T22:51:49.555236+00:00 elapsed_s=334.406 exit=0
+Terminal t09/ep001 pid=1752978 utc=2026-12-05T22:52:31.988590+00:00 elapsed_s=372.325 exit=0exit codes
+ [0, 0, 0, 0, 0, 0]

@@ -1,0 +1,141 @@
+{
+ "output": {
+  "s": "exec",
+  "why": "Use a reachable overhead pinch on the yellow handle.",
+  "meas": [
+   "t: ext 39,270"
+  ],
+  "ops": [
+   "T @t+0,0,0.067 down90",
+   "C @t+0,0,-0.003 obj=mug",
+   "close gap>2 obj=mug",
+   "C d 0,0,0.07 obj=mug @obs"
+  ],
+  "boxes": null
+ },
+ "usage": {
+  "input_tokens": 4377,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 210,
+  "output_tokens_details": {
+   "reasoning_tokens": 105
+  },
+  "total_tokens": 4587,
+  "attribution": {
+   "items": {
+    "msg_02b95379700f6b87016b149461c8cc87d1802161ce52fc4378": {
+     "input_tokens": 3277,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 2635,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 12,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 308,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 13,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 309,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_02b95379700f6b87016b149461c8cc87d199a5ccda00e9f173": {
+     "input_tokens": 25,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 25,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_02b95379700f6b87016b149468fd8887d1a44f3eabeec89438": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 105,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 105
+      }
+     ]
+    },
+    "rs_02b95379700f6b87016b149468587c87d1ba9a7e57bdd0ec38": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 105
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 872,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    },
+    "text.format": {
+     "input_tokens": 201,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "model": "gpt-6.2-astra",
+ "record": {
+  "n": 2,
+  "kind": "foundation_vision_harness_V3_contract",
+  "effort": "high",
+  "t_start": 1796510817.2220614,
+  "requested_service_tier": "default",
+  "sent_service_tier": "default",
+  "effective_service_tier": "default",
+  "response_service_tier": "default",
+  "status": "ok",
+  "attempts": 1,
+  "latency_s": 9.58,
+  "first_text_s": 6.946620941162109,
+  "request_ttft_s": 7.809502363204956,
+  "input_tokens": 4377,
+  "output_tokens": 210,
+  "reasoning_tokens": 105
+ }
+}

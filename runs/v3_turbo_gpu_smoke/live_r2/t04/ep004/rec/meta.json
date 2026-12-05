@@ -1,0 +1,33 @@
+{
+ "task": "t04",
+ "episode": 4,
+ "instruction": "place the white mug on the left plate and place the yellow and white mug on the right plate",
+ "hint": null,
+ "build": "4d21c9e5a13b584d",
+ "effort": "high",
+ "model": "gpt-6.2-astra",
+ "harness": "agentic_trace (CP-5 + TRACE, trace)",
+ "stride": 2,
+ "fps": 10,
+ "n_frames": 655,
+ "n_maps": 26,
+ "image_size": 512,
+ "map_lo": [
+  -0.76,
+  -0.75,
+  0.3653121452724499
+ ],
+ "map_shape": [
+  140,
+  150,
+  80
+ ],
+ "map_res": 0.01,
+ "table_z": 0.42531214527244987,
+ "visual_table_z": 0.42531214527244987,
+ "robot_base": [
+  -0.51,
+  0.0,
+  0.42
+ ]
+}

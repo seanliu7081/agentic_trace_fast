@@ -84,10 +84,11 @@ def request_stats(run, summary, mode):
                 actual_tiers=actual_tiers, sent_tiers=sent_tiers)
 
 
-def score(mode, task, ep):
+def score(mode, task, ep, *, run=None):
     key = f"{task}/ep{ep:03d}"
     base = PRIOR if mode in {"p22","fast_final"} else RUN
-    run = RUN.parent/"v3_turbo_gpu_smoke"/"live"/key if mode == "gpu" else base/mode/key
+    if run is None:
+        run = RUN.parent/"v3_turbo_gpu_smoke"/"live"/key if mode == "gpu" else base/mode/key
     args, s, c = [read(run/name) for name in ("args.json","summary.json","collision.json")]
     events = records(run/"events.jsonl")
     manifest_path = matched.BENCH/task/f"episodes/ep{ep:03d}"/"episode.json"

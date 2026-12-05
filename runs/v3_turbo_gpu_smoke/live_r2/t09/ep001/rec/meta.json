@@ -1,0 +1,33 @@
+{
+ "task": "t09",
+ "episode": 1,
+ "instruction": "place the yellow and white mug in the microwave and close it",
+ "hint": null,
+ "build": "4d21c9e5a13b584d",
+ "effort": "high",
+ "model": "gpt-6.2-astra",
+ "harness": "agentic_trace (CP-5 + TRACE, trace)",
+ "stride": 2,
+ "fps": 10,
+ "n_frames": 764,
+ "n_maps": 24,
+ "image_size": 512,
+ "map_lo": [
+  -0.91,
+  -0.75,
+  0.8404239597174701
+ ],
+ "map_shape": [
+  140,
+  150,
+  80
+ ],
+ "map_res": 0.01,
+ "table_z": 0.9004239597174701,
+ "visual_table_z": 0.9004239597174701,
+ "robot_base": [
+  -0.66,
+  0.0,
+  0.912
+ ]
+}

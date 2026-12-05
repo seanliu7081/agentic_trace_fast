@@ -1,0 +1,150 @@
+{
+ "model": "gpt-6.2-astra",
+ "service_tier": "default",
+ "store": false,
+ "stream": true,
+ "instructions": "Control the Panda using current upright External/Wrist RGB, public geometry, proprioception and execution feedback. You select the contact strategy. Output only the compact schema. Use a few decisive words for why. Use short IDs and concise object names.\n\ns=exec: 1..24 ops. s=meas: 1..8 measurements and no ops/boxes; use it when geometry will change your choice. done/block: both arrays empty, boxes null. Use done after the visible task relations and required release; block when no useful recovery remains. boxes=null keeps previous additional transit obstacles; {\"c\":margin,\"b\":[[x0,y0,z0,x1,y1,z1],...]} replaces them (max four, WORLD metres). TRACE uses observed RGB-D voxels for whole-arm/payload transit; contact monitors the arm/palm. Plan for occluded obstacles.\n\nEach meas line is \"id: ext|wrist u,v\" to backproject a current material pixel (upright integer centers in 512x512, ext=External). For region/mask geometry use \"id: point|surface|segment ext|wrist [u,v] [box=x0,y0,x1,y1] [q=text]\". Omit brackets and optional tokens you don't need. q= requests SAM; otherwise use measured depth. Segment requires q= and no pixel; point needs a pixel. Region right/bottom exclusive.\n\nEach ops line is ONE segment. T/C = transit/contact. \"T x,y,z\" and \"C x,y,z\" are absolute WORLD grip_site targets in metres. \"T d dx,dy,dz\" or \"C d dx,dy,dz\" displace from measured entry in world axes; \"C a dx,dy,dz\" is a contact approach. Optional orientation: omit or keep to hold orientation; down0 is vertical with initial jaw heading, down90 turns it +90 degrees about WORLD Z; q=w,x,y,z is an absolute unit right_hand quaternion. Use vertical downYaw by default for open tabletop grasps and placements; only when an overhead roof or frame blocks vertical entry, tiltAz,El or tiltAz,El,Yaw tilts downYaw (default Yaw=0) by El degrees (0..180, 90=horizontal) toward WORLD azimuth Az (0=+X, 90=+Y). Transit envelope 1m/3.15rad; contact .08m/.5rad. Other ops: \"close\", \"open\", \"wait N\" (1..120).\nSeparate 1..3 alternatives for the same local action with \" | \". At line end use obj=name for the interacting object/fixture and optional @obs, @held or @rel to pause for visual review. These suffixes apply to the entire line. Stop on a physical interruption; the next batch can revise pending actions. Local arrival alone cannot certify task success. Prefer concise batches to repeated single waypoints.\nPrefer s=exec to measure 0..8 current image points and execute bound motions in the SAME response. Read each material pixel from the current view. Unknown world coordinates alone call for an inline anchor. Use a separate s=meas only when the resulting evidence changes which action to take. For an absolute move, write \"T @id+dx,dy,dz\" or \"C @id+dx,dy,dz\". The target is the selected surface point plus this WORLD offset (each axis within 0.50m); choose grip_site offsets explicitly. Active anchors remain available throughout the batch. Reuse static destinations in capabilities.active_anchors directly and do not repeat them in meas. At handoff only anchors near successful nonempty closures expire. Unavailable dependent motions pause for a new pixel.\nStable close uses a local gap>2mm check (close gap>2 is explicit). Empty grasps interrupt immediately; a nonempty close can continue. Batch regular rigid transfers: pregrasp T, descend C, close gap>2, lift C, transfer T, lower C, open, retreat C @rel. Omit a routine @held after close; reserve @held/@obs for uncertain orientation or occlusion. Slip and obstacle guards still interrupt; review the release.",
+ "input": [
+  {
+   "role": "assistant",
+   "content": "f467 execute 5 ops; meas=-; Use a shallower tilt to clear the bottle and grasp the handle."
+  },
+  {
+   "role": "assistant",
+   "content": "f467 execute 5 ops; meas=-; Keep the current jaw heading for side entry."
+  },
+  {
+   "role": "assistant",
+   "content": "f467 execute 6 ops; meas=-; Stage near the handle before tilting toward the opening."
+  },
+  {
+   "role": "assistant",
+   "content": "f605 execute 6 ops; meas=-; Carry mug over sill, lower onto floor, then withdraw."
+  },
+  {
+   "role": "assistant",
+   "content": "f646 measure 0 ops; meas=r,s,t,b,l; Compare rim, roof and sill heights before retrying entry."
+  },
+  {
+   "role": "assistant",
+   "content": "f646 execute 6 ops; meas=-; Lift the mug clear of the sill, insert, lower and release."
+  },
+  {
+   "role": "user",
+   "content": [
+    {
+     "type": "input_text",
+     "text": "{\"request\":\"harness\",\"task\":\"place the yellow and white mug in the microwave and close it\",\"step\":760,\"frame_id\":760,\"robot_pose_wxyz\":[-0.05923853690099085,0.1754427272085068,1.0529470531951732,-0.2356304539077444,0.6600936711400409,0.6696677717436711,0.24555999266973508,0.7538099540417164],\"finger_joints_m\":[0.009418320275565623,-0.010276883401097066],\"joint_position_rad\":[-0.3059215468913756,0.5541689003959743,0.5075750650381171,-1.9815830323288433,0.7104564868464814,2.451233552783328,-1.2397044587175987],\"joint_velocity_rad_s\":[0.0006425324253320724,0.005053557743484621,0.0023499632454797204,0.007896226959944543,-0.008119814740112192,4.011452759291048e-06,0.008001452974841224],\"geometry\":{\"schema_version\":\"astranomy-agentic-panda-camera-v2\",\"frame\":\"simulation_world\",\"image\":{\"width\":512,\"height\":512,\"pixel_axes\":\"u_right_v_down\",\"pixel_centers\":\"integer\",\"source_transform\":\"raw_mujoco_rgb_vertical_flip_no_crop\"},\"gripper\":{\"model\":\"PandaGripper\",\"position_reference\":\"gripper0_grip_site\",\"orientation_reference\":\"robot0_right_hand\",\"hand_to_grip_site_m\":[0.0,0.0,0.097],\"approach_axis_hand\":[0.0,0.0,1.0],\"jaw_axis_hand\":[0.0,1.0,0.0],\"finger_joint_ranges_m\":[[0.0,0.04],[-0.04,0.0]],\"symmetric_pad_midpoint_from_grip_site_hand_m\":[0.0,0.0,-0.0036],\"pad_full_size_m\":[0.016,0.008,0.016],\"nominal_inner_gap_from_finger_q_m\":\"q1 - q2 - 0.001\",\"nominal_open_inner_gap_m\":0.079,\"pad_midpoint_lateral_offset_hand_m\":\"(q1 + q2) / 2\",\"asset_provenance\":[{\"path\":\"models/assets/grippers/panda_gripper.xml\",\"sha256\":\"d9d68123909d6910488310d0fae4e358ed4ac831c6d0957f3e30893a5412baac\",\"size_bytes\":4600}]},\"cameras\":{\"external\":{\"mujoco_name\":\"agentview\",\"pose_source\":\"fixed_world_camera\",\"fovy_deg\":45.00000000000001,\"focal_length_px\":[618.0386719675123,618.0386719675123],\"principal_point_px\":[255.5,255.5],\"position_world_m\":[0.6586131746834771,0.0,1.6103500240372424],\"rotation_world_from_camera\":[[-7.268184498698815e-08,-0.6282664504107425,0.7779982437565529],[0.9999999999999858,7.268184498698815e-08,1.521152659944569e-07],[-1.521152659944569e-07,0.7779982437565529,0.6282664504107283]]},\"wrist\":{\"mujoco_name\":\"robot0_eye_in_hand\",\"pose_source\":\"observed_robot_pose_fixed_mount\",\"fovy_deg\":75.0,\"focal_length_px\":[333.6256954473487,333.6256954473487],\"principal_point_px\":[255.5,255.5],\"position_world_m\":[-0.060947904700689066,0.15178446555677588,1.1594663693652634],\"rotation_world_from_camera\":[[0.9998097408576074,-0.017509269024190092,-0.008596952046275313],[0.007953270641808565,0.7683640907201991,-0.6399635689457822],[0.017810883536353964,0.6397734361396724,0.7683571583825421]]}}},\"context\":{\"feedback\":{\"kind\":\"execution_feedback\",\"reason\":\"segment_stall\",\"segment_id\":\"segment_02\",\"evidence\":{\"ok\":false,\"reason\":\"segment_stall\",\"actions\":95,\"position_error_m\":0.04146210191166403,\"orientation_error_rad\":0.009101930891906296,\"entry_xyz_m\":[-0.07558002535944212,0.14282843218432495,1.0416270654165474],\"target_xyz_m\":[-0.07558002535944212,0.21182843218432496,1.0416270654165474],\"actual_xyz_m\":[-0.05923853690099085,0.1754427272085068,1.0529470531951732],\"progress_along_target_m\":0.03261429502418184,\"force_change_world_N\":[0.7099925159032388,6.368241995649704,-5.088390406390354],\"candidate\":0,\"measured_pose_wxyz\":[-0.05923853690099085,0.1754427272085068,1.0529470531951732,-0.2356304539077444,0.6600936711400409,0.6696677717436711,0.24555999266973508,0.7538099540417164],\"measured_gap_mm\":18.7},\"remaining_segment_ids\":[\"segment_03\",\"segment_04\",\"segment_05\",\"segment_06\"]},\"current_segment\":null,\"queue_remaining\":[{\"id\":\"segment_03\",\"object\":\"mug\",\"checkpoint\":\"none\",\"checkpoint_object\":null,\"candidates\":[{\"skill\":\"move_relative\",\"xyz_m\":[0.0,0.067,0.0],\"quaternion_wxyz\":null,\"profile\":\"contact\",\"gripper\":\"keep\",\"anchor_id\":null,\"offset_xyz_m\":null}]},{\"id\":\"segment_04\",\"object\":\"mug\",\"checkpoint\":\"none\",\"checkpoint_object\":null,\"candidates\":[{\"skill\":\"move_relative\",\"xyz_m\":[0.0,0.0,-0.022],\"quaternion_wxyz\":null,\"profile\":\"contact\",\"gripper\":\"keep\",\"anchor_id\":null,\"offset_xyz_m\":null}]},{\"id\":\"segment_05\",\"object\":null,\"checkpoint\":\"none\",\"checkpoint_object\":null,\"candidates\":[{\"skill\":\"set_gripper\",\"xyz_m\":null,\"quaternion_wxyz\":null,\"profile\":\"contact\",\"gripper\":\"open\"}]},{\"id\":\"segment_06\",\"object\":\"mug\",\"checkpoint\":\"released\",\"checkpoint_object\":\"mug\",\"candidates\":[{\"skill\":\"move_relative\",\"xyz_m\":[0.0,-0.078,0.0],\"quaternion_wxyz\":null,\"profile\":\"contact\",\"gripper\":\"keep\",\"anchor_id\":null,\"offset_xyz_m\":null}]}],\"segment_history\":[{\"step\":583,\"queue\":10,\"segment_id\":\"segment_05\",\"object\":\"mug\",\"skill\":\"set_gripper\",\"profile\":\"contact\",\"status\":\"succeeded\",\"reason\":\"stable_gap\",\"actions\":12,\"measured_gap_mm\":18.54},{\"step\":605,\"queue\":10,\"segment_id\":\"segment_06\",\"object\":\"mug\",\"skill\":\"move_relative\",\"profile\":\"contact\",\"status\":\"succeeded\",\"reason\":\"arrived\",\"actions\":22,\"measured_gap_mm\":17.6},{\"step\":615,\"queue\":11,\"segment_id\":\"segment_01\",\"object\":\"mug\",\"skill\":\"move_relative\",\"profile\":\"contact\",\"status\":\"succeeded\",\"reason\":\"arrived\",\"actions\":10,\"measured_gap_mm\":17.53},{\"step\":646,\"queue\":11,\"segment_id\":\"segment_02\",\"object\":\"mug\",\"skill\":\"move_relative\",\"profile\":\"contact\",\"status\":\"interrupted\",\"reason\":\"segment_stall\",\"actions\":31,\"measured_gap_mm\":17.64},{\"step\":665,\"queue\":13,\"segment_id\":\"segment_01\",\"object\":\"mug\",\"skill\":\"move_relative\",\"profile\":\"contact\",\"status\":\"succeeded\",\"reason\":\"arrived\",\"actions\":19,\"measured_gap_mm\":17.46},{\"step\":760,\"queue\":13,\"segment_id\":\"segment_02\",\"object\":\"mug\",\"skill\":\"move_relative\",\"profile\":\"contact\",\"status\":\"interrupted\",\"reason\":\"segment_stall\",\"actions\":95,\"measured_gap_mm\":18.7}],\"gripper_command\":\"close\",\"obstacle_map\":{\"avoid_boxes\":[],\"clearance_m\":0.0,\"revision\":0,\"updated_at_step\":null,\"source\":\"uninitialized\"},\"tool_results\":[{\"frame_id\":439,\"captured_at_s\":4184643.718822161,\"generated_at_s\":4184652.813341439,\"age_s\":9.094519277568907,\"mode\":\"on-demand\",\"source\":{\"depth\":\"SimRobot calibrated RGB-D\",\"sam\":\"Sam3Segmenter 3.1\",\"raster\":\"upright RGB\",\"coordinate_convention\":\"world metres\"},\"status\":\"ok\",\"results\":[{\"id\":\"k\",\"kind\":\"point\",\"view\":\"wrist\",\"frame_id\":439,\"source\":\"calibrated_RGBD_on_requested_rays\",\"query\":null,\"region\":null,\"status\":\"ok\",\"mask_candidate_count\":0,\"uncertainty_calibrated\":false,\"identity_verified\":false,\"complete_object_extent\":false,\"observed_samples\":25,\"local_normal\":{\"normal_world\":[-0.0650706434657385,0.0153427767987514,-0.9977627025295436],\"sign\":\"unoriented\",\"fit\":\"measured_points_plane\",\"flatness_ratio\":0.007748880092758527},\"verified\":false,\"depth_range_m\":[0.14120133221149445,0.14133958518505096],\"geometry_is_prediction\":false,\"depth_q10_q90_m\":[0.14120553731918334,0.1413122981786728],\"action_authorized_by_measurement\":false,\"pixel\":[212.0,289.0],\"point_world_m\":[-0.07944428654274621,0.12604024347835446,0.9879475347197535],\"depth_m\":0.14125670492649078,\"mask_matches_at_pixel\":null,\"position_source\":\"selected_material_pixel\",\"whole_object_centroid_used\":false,\"crossview\":{\"status\":\"single_view_unverified\",\"supporting_views\":[\"wrist\"],\"conflicting_views\":[],\"observations\":[{\"view\":\"external\",\"independent\":true,\"status\":\"occluded\",\"surface_agreement\":0,\"front_conflict\":0,\"occluded\":1,\"not_comparable\":0,\"pixel\":[336.2029086960365,268.64606410474016],\"projected_depth_m\":0.9652419921430768,\"measured_depth_m\":0.811453640460968,\"difference_m\":0.1537883516821088,\"tolerance_m\":0.0061235650321694295}],\"agreement_is_accuracy_certificate\":false},\"captured_at_s\":4184643.718822161,\"measured_at_s\":4184652.813235409,\"generated_at_s\":4184652.813235409,\"served_at_s\":4184652.813341439,\"age_s\":9.094519277568907,\"mask_candidates\":[],\"mask_candidates_omitted\":0}],\"elapsed_s\":0.0029198057018220425,\"measurement_is_control_gate\":false,\"unknown_space_is_free\":false,\"age_at_model_request_s\":102.16447110660374},{\"frame_id\":646,\"captured_at_s\":4184720.164319161,\"generated_at_s\":4184731.708989614,\"age_s\":11.544670453295112,\"mode\":\"on-demand\",\"source\":{\"depth\":\"SimRobot calibrated RGB-D\",\"sam\":\"Sam3Segmenter 3.1\",\"raster\":\"upright RGB\",\"coordinate_convention\":\"world metres\"},\"status\":\"ok\",\"results\":[{\"id\":\"r\",\"kind\":\"point\",\"view\":\"wrist\",\"frame_id\":646,\"source\":\"calibrated_RGBD_on_requested_rays\",\"query\":null,\"region\":null,\"status\":\"ok\",\"mask_candidate_count\":0,\"uncertainty_calibrated\":false,\"identity_verified\":false,\"complete_object_extent\":false,\"observed_samples\":25,\"local_normal\":{\"normal_world\":[0.047902472115057125,-0.6235379797809424,0.7803241255631965],\"sign\":\"unoriented\",\"fit\":\"measured_points_plane\",\"flatness_ratio\":0.12873060620900603},\"verified\":false,\"depth_range_m\":[0.17480051517486572,0.1751619279384613],\"geometry_is_prediction\":false,\"depth_q10_q90_m\":[0.17484987378120423,0.17511581182479857],\"action_authorized_by_measurement\":false,\"pixel\":[245.0,165.0],\"point_world_m\":[-0.08157211947688883,0.2675472218331727,1.023493662188668],\"depth_m\":0.17490093410015106,\"mask_matches_at_pixel\":null,\"position_source\":\"selected_material_pixel\",\"whole_object_centroid_used\":false,\"crossview\":{\"status\":\"consistent\",\"supporting_views\":[\"wrist\",\"external\"],\"conflicting_views\":[],\"observations\":[{\"view\":\"external\",\"independent\":true,\"status\":\"surface_agreement\",\"surface_agreement\":1,\"front_conflict\":0,\"occluded\":0,\"not_comparable\":0,\"pixel\":[430.55901797937565,249.9642803142007],\"projected_depth_m\":0.944564981572733,\"measured_depth_m\":0.9435627460479736,\"difference_m\":0.0010022355247594206,\"tolerance_m\":0.006056653327422802}],\"agreement_is_accuracy_certificate\":false},\"captured_at_s\":4184720.164319161,\"measured_at_s\":4184731.69741553,\"generated_at_s\":4184731.69741553,\"served_at_s\":4184731.708989614,\"age_s\":11.544670453295112,\"mask_candidates\":[],\"mask_candidates_omitted\":0},{\"id\":\"s\",\"kind\":\"point\",\"view\":\"wrist\",\"frame_id\":646,\"source\":\"calibrated_RGBD_on_requested_rays\",\"query\":null,\"region\":null,\"status\":\"ok\",\"mask_candidate_count\":0,\"uncertainty_calibrated\":false,\"identity_verified\":false,\"complete_object_extent\":false,\"observed_samples\":25,\"local_normal\":{\"normal_world\":[4.428108959242799e-06,-0.9999997747561863,-0.0006711691060364844],\"sign\":\"unoriented\",\"fit\":\"measured_points_plane\",\"flatness_ratio\":4.180189409114195e-05},\"verified\":false,\"depth_range_m\":[0.230726957321167,0.23446203768253326],\"geometry_is_prediction\":false,\"depth_q10_q90_m\":[0.2307391881942749,0.23444941341876985],\"action_authorized_by_measurement\":false,\"pixel\":[400.0,285.0],\"point_world_m\":[0.025498247956840234,0.2529177515521578,0.9365406260218094],\"depth_m\":0.23257963359355927,\"mask_matches_at_pixel\":null,\"position_source\":\"selected_material_pixel\",\"whole_object_centroid_used\":false,\"crossview\":{\"status\":\"consistent\",\"supporting_views\":[\"wrist\",\"external\"],\"conflicting_views\":[],\"observations\":[{\"view\":\"external\",\"independent\":true,\"status\":\"surface_agreement\",\"surface_agreement\":1,\"front_conflict\":0,\"occluded\":0,\"not_comparable\":0,\"pixel\":[426.1671577429558,340.83269634458225],\"projected_depth_m\":0.9158941013612768,\"measured_depth_m\":0.9167362451553345,\"difference_m\":-0.0008421437940576704,\"tolerance_m\":0.005963873113135618}],\"agreement_is_accuracy_certificate\":false},\"captured_at_s\":4184720.164319161,\"measured_at_s\":4184731.700262086,\"generated_at_s\":4184731.700262086,\"served_at_s\":4184731.708989614,\"age_s\":11.544670453295112,\"mask_candidates\":[],\"mask_candidates_omitted\":0},{\"id\":\"t\",\"kind\":\"point\",\"view\":\"external\",\"frame_id\":646,\"source\":\"calibrated_RGBD_on_requested_rays\",\"query\":null,\"region\":null,\"status\":\"ok\",\"mask_candidate_count\":0,\"uncertainty_calibrated\":false,\"identity_verified\":false,\"complete_object_extent\":false,\"observed_samples\":18,\"local_normal\":{\"normal_world\":[0.006942646450501717,0.9980936483459697,-0.061325922672999855],\"sign\":\"unoriented\",\"fit\":\"measured_points_plane\",\"flatness_ratio\":0.12116820245950385},\"verified\":false,\"depth_range_m\":[0.857427716255188,0.8707351088523865],\"geometry_is_prediction\":false,\"depth_q10_q90_m\":[0.8597721636295319,0.8707351088523865],\"action_authorized_by_measurement\":false,\"pixel\":[436.0,223.0],\"point_world_m\":[-0.04366886575044693,0.25289061459115164,1.1017551499752314],\"depth_m\":0.8659072518348694,\"mask_matches_at_pixel\":null,\"position_source\":\"selected_material_pixel\",\"whole_object_centroid_used\":false,\"crossview\":{\"status\":\"single_view_unverified\",\"supporting_views\":[\"external\"],\"conflicting_views\":[],\"observations\":[{\"view\":\"wrist\",\"independent\":true,\"status\":\"not_comparable\",\"surface_agreement\":0,\"front_conflict\":0,\"occluded\":0,\"not_comparable\":1}],\"agreement_is_accuracy_certificate\":false},\"captured_at_s\":4184720.164319161,\"measured_at_s\":4184731.703065452,\"generated_at_s\":4184731.703065452,\"served_at_s\":4184731.708989614,\"age_s\":11.544670453295112,\"mask_candidates\":[],\"mask_candidates_omitted\":0},{\"id\":\"b\",\"kind\":\"point\",\"view\":\"external\",\"frame_id\":646,\"source\":\"calibrated_RGBD_on_requested_rays\",\"query\":null,\"region\":null,\"status\":\"ok\",\"mask_candidate_count\":0,\"uncertainty_calibrated\":false,\"identity_verified\":false,\"complete_object_extent\":false,\"observed_samples\":25,\"local_normal\":{\"normal_world\":[-0.9869818521342556,0.10382215276094936,0.12283234164386979],\"sign\":\"unoriented\",\"fit\":\"measured_points_plane\",\"flatness_ratio\":0.022967609040185306},\"verified\":false,\"depth_range_m\":[0.9541030526161194,0.9619030356407166],\"geometry_is_prediction\":false,\"depth_q10_q90_m\":[0.9546730279922485,0.9612499594688415],\"action_authorized_by_measurement\":false,\"pixel\":[389.0,304.0],\"point_world_m\":[-0.03939212566260497,0.20690826770480786,0.9500627962400792],\"depth_m\":0.9578831791877747,\"mask_matches_at_pixel\":null,\"position_source\":\"selected_material_pixel\",\"whole_object_centroid_used\":false,\"crossview\":{\"status\":\"single_view_unverified\",\"supporting_views\":[\"external\"],\"conflicting_views\":[],\"observations\":[{\"view\":\"wrist\",\"independent\":true,\"status\":\"occluded\",\"surface_agreement\":0,\"front_conflict\":0,\"occluded\":1,\"not_comparable\":0,\"pixel\":[317.5230924450846,336.2474268619501],\"projected_depth_m\":0.19240699438953646,\"measured_depth_m\":0.1306004524230957,\"difference_m\":0.06180654196644075,\"tolerance_m\":0.004153430308367248}],\"agreement_is_accuracy_certificate\":false},\"captured_at_s\":4184720.164319161,\"measured_at_s\":4184731.705776967,\"generated_at_s\":4184731.705776967,\"served_at_s\":4184731.708989614,\"age_s\":11.544670453295112,\"mask_candidates\":[],\"mask_candidates_omitted\":0},{\"id\":\"l\",\"kind\":\"point\",\"view\":\"wrist\",\"frame_id\":646,\"source\":\"calibrated_RGBD_on_requested_rays\",\"query\":null,\"region\":null,\"status\":\"ok\",\"mask_candidate_count\":0,\"uncertainty_calibrated\":false,\"identity_verified\":false,\"complete_object_extent\":false,\"observed_samples\":25,\"local_normal\":{\"normal_world\":[-0.39655783339476086,-0.04980601134499785,-0.9166576492928837],\"sign\":\"unoriented\",\"fit\":\"measured_points_plane\",\"flatness_ratio\":0.17786013191632194},\"verified\":false,\"depth_range_m\":[0.14730419218540192,0.14984942972660065],\"geometry_is_prediction\":false,\"depth_q10_q90_m\":[0.14778382778167726,0.14943370521068572],\"action_authorized_by_measurement\":false,\"pixel\":[146.0,200.0],\"point_world_m\":[-0.12472612913457697,0.23302031582199734,1.028708050644003],\"depth_m\":0.14855735003948212,\"mask_matches_at_pixel\":null,\"position_source\":\"selected_material_pixel\",\"whole_object_centroid_used\":false,\"crossview\":{\"status\":\"consistent\",\"supporting_views\":[\"wrist\",\"external\"],\"conflicting_views\":[],\"observations\":[{\"view\":\"external\",\"independent\":true,\"status\":\"surface_agreement\",\"surface_agreement\":1,\"front_conflict\":0,\"occluded\":0,\"not_comparable\":0,\"pixel\":[403.2291680460411,230.37595577055245],\"projected_depth_m\":0.9748627052236414,\"measured_depth_m\":0.9749858975410461,\"difference_m\":-0.00012319231740476333,\"tolerance_m\":0.0061546980777762265}],\"agreement_is_accuracy_certificate\":false},\"captured_at_s\":4184720.164319161,\"measured_at_s\":4184731.708533533,\"generated_at_s\":4184731.708533533,\"served_at_s\":4184731.708989614,\"age_s\":11.544670453295112,\"mask_candidates\":[],\"mask_candidates_omitted\":0}],\"elapsed_s\":0.015460482332855463,\"measurement_is_control_gate\":false,\"unknown_space_is_free\":false,\"age_at_model_request_s\":25.718974106945097}],\"timing\":{\"wall_s\":196.41781973838806,\"model_s\":130.9795766477473,\"tool_s\":0.03769794898107648},\"task_prompt\":\"place the yellow and white mug in the microwave and close it\",\"step\":760,\"frame_id\":760,\"capabilities\":{\"skills\":[\"move_to_pose\",\"move_relative\",\"approach\",\"set_gripper\",\"wait\"],\"profiles\":{\"transit\":{\"target_translation_m\":1.0,\"target_rotation_rad\":3.15},\"contact\":{\"target_translation_m\":0.08,\"target_rotation_rad\":0.5,\"action_translation_m\":0.005,\"position_tolerance_m\":0.002,\"rotation_tolerance_rad\":0.04}},\"minimum_gripper_steps\":{\"close\":12,\"open\":8},\"vision\":{\"mode\":\"on-demand\",\"enabled\":true,\"kinds\":[\"segment\",\"point\",\"surface\"],\"sam\":\"SAM3.1 text masks on requested queries\",\"depth\":\"calibrated measured RGB-D\",\"coordinates\":\"processed upright image pixels (u,v), integer pixel centers; world metres\",\"point_requires_pixel\":true,\"surface_requires_query_region_or_pixel\":true,\"query_requests_mask_evidence\":true,\"action_gate\":false,\"coordinate_overrides\":false},\"batch_execution\":\"measured motion arrival or finger-gap settling; native duration labels are not step caps; wait takes its specified steps unless interrupted; visual checkpoints return to Astra\",\"grasp_evidence\":\"stable gap > 2mm continues a rigid transfer; inspect RGB if a grasp is uncertain\",\"environment_constraints\":\"TRACE whole-arm and attached payload on RGB-D voxels (optional extra transit boxes); contact guards arm and palm against observed RGB-D obstacles\",\"robot_constraints\":\"known joints and sampled self geometry\",\"active_anchors\":{\"h\":{\"xyz_m\":[-0.07829249618048317,-0.35163793539444105,0.9611935249994538],\"frame_id\":0},\"f\":{\"xyz_m\":[-0.06669600023135669,0.26641408704555514,0.9438787444105222],\"frame_id\":156},\"r\":{\"xyz_m\":[-0.08157211947688883,0.2675472218331727,1.023493662188668],\"frame_id\":646},\"s\":{\"xyz_m\":[0.025498247956840234,0.2529177515521578,0.9365406260218094],\"frame_id\":646},\"t\":{\"xyz_m\":[-0.04366886575044693,0.25289061459115164,1.1017551499752314],\"frame_id\":646},\"b\":{\"xyz_m\":[-0.03939212566260497,0.20690826770480786,0.9500627962400792],\"frame_id\":646},\"l\":{\"xyz_m\":[-0.12472612913457697,0.23302031582199734,1.028708050644003],\"frame_id\":646}},\"down0_hand_wxyz\":[-0.0,1.0,0.000144,0.0]}}}"
+    },
+    {
+     "type": "input_text",
+     "text": "External upright RGB, frame 760, observation step 760"
+    },
+    {
+     "type": "input_image",
+     "file": "14_foundation_vision_harness_V3_contract_img2_574b543ee90a.png",
+     "detail": "high"
+    },
+    {
+     "type": "input_text",
+     "text": "Wrist upright RGB, frame 760, observation step 760"
+    },
+    {
+     "type": "input_image",
+     "file": "14_foundation_vision_harness_V3_contract_img4_5071682e9a0c.png",
+     "detail": "high"
+    }
+   ]
+  }
+ ],
+ "text": {
+  "format": {
+   "type": "json_schema",
+   "name": "foundation_vision_harness_V3_contract",
+   "strict": true,
+   "schema": {
+    "type": "object",
+    "properties": {
+     "s": {
+      "type": "string",
+      "enum": [
+       "exec",
+       "meas",
+       "done",
+       "block"
+      ]
+     },
+     "why": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 140
+     },
+     "meas": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "maxItems": 8
+     },
+     "ops": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      },
+      "maxItems": 24
+     },
+     "boxes": {
+      "anyOf": [
+       {
+        "type": "object",
+        "properties": {
+         "c": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.2
+         },
+         "b": {
+          "type": "array",
+          "items": {
+           "type": "array",
+           "items": {
+            "type": "number"
+           },
+           "minItems": 6,
+           "maxItems": 6
+          },
+          "maxItems": 4
+         }
+        },
+        "required": [
+         "c",
+         "b"
+        ],
+        "additionalProperties": false
+       },
+       {
+        "type": "null"
+       }
+      ]
+     }
+    },
+    "required": [
+     "s",
+     "why",
+     "meas",
+     "ops",
+     "boxes"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "reasoning": {
+  "effort": "high"
+ },
+ "include": [
+  "reasoning.encrypted_content"
+ ]
+}

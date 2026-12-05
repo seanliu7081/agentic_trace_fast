@@ -1,0 +1,174 @@
+{
+ "output": {
+  "s": "exec",
+  "why": "Pinch the pudding across its narrow sides and set it on clear table right of the plate.",
+  "meas": [
+   "box: wrist 254,355",
+   "spot: ext 400,414"
+  ],
+  "ops": [
+   "T @box+0,0,0.055 down0 obj=pudding",
+   "C @box+0,0,-0.015 obj=pudding",
+   "close gap>2 obj=pudding",
+   "C d 0,0,0.075 obj=pudding",
+   "T @spot+0,0,0.084 obj=pudding",
+   "C @spot+0,0,0.017 obj=pudding",
+   "open obj=pudding",
+   "C d 0,0,0.07 @rel"
+  ],
+  "boxes": null
+ },
+ "usage": {
+  "input_tokens": 6034,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 242,
+  "output_tokens_details": {
+   "reasoning_tokens": 71
+  },
+  "total_tokens": 6276,
+  "attribution": {
+   "items": {
+    "msg_09639882d984a5fe016b14948a2b8487d1a0079dfc94b5a82e": {
+     "input_tokens": 30,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 30,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_09639882d984a5fe016b14948a2b8487d1a32401b6ee827d55": {
+     "input_tokens": 4869,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 4227,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 12,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 308,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 13,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 309,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_09639882d984a5fe016b14948a2b8487d1ac44d3bd37f98d7d": {
+     "input_tokens": 33,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 33,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_09639882d984a5fe016b14948a2b8487d1b8652aaabbcd5dd6": {
+     "input_tokens": 27,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 27,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_09639882d984a5fe016b14948e61ec87d1baa71dd6b29bf987": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 171,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 171
+      }
+     ]
+    },
+    "rs_09639882d984a5fe016b14948d98d887d196aa9fc8a9a3b840": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 71
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 872,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    },
+    "text.format": {
+     "input_tokens": 201,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "model": "gpt-6.2-astra",
+ "record": {
+  "n": 4,
+  "kind": "foundation_vision_harness_V3_contract",
+  "effort": "high",
+  "t_start": 1796510857.549351,
+  "requested_service_tier": "default",
+  "sent_service_tier": "default",
+  "effective_service_tier": "default",
+  "response_service_tier": "default",
+  "status": "ok",
+  "attempts": 1,
+  "latency_s": 7.67,
+  "first_text_s": 3.930880546569824,
+  "request_ttft_s": 4.866612434387207,
+  "input_tokens": 6034,
+  "output_tokens": 242,
+  "reasoning_tokens": 71
+ }
+}

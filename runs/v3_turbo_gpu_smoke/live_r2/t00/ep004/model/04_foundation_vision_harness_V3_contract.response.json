@@ -1,0 +1,157 @@
+{
+ "output": {
+  "s": "exec",
+  "why": "Soup is in the basket. Place sauce beside it.",
+  "meas": [],
+  "ops": [
+   "T @t+0,0,0.052 down0",
+   "C @t+0,0,-0.022",
+   "close gap>2 obj=sauce",
+   "C d 0,0,0.078",
+   "T @r+-0.064,-0.047,0.080 down90",
+   "C @r+-0.064,-0.047,0.004",
+   "open obj=sauce",
+   "C d 0,0,0.078 @rel"
+  ],
+  "boxes": null
+ },
+ "usage": {
+  "input_tokens": 5380,
+  "input_tokens_details": {
+   "cached_tokens": 0,
+   "cache_write_tokens": 0,
+   "cache_write_tokens_details": {
+    "ttl_30m_tokens": 0,
+    "ttl_12h_tokens": 0
+   }
+  },
+  "output_tokens": 380,
+  "output_tokens_details": {
+   "reasoning_tokens": 238
+  },
+  "total_tokens": 5760,
+  "attribution": {
+   "items": {
+    "msg_068008d4ae8c6434016b149476421087d18093caa173d260ac": {
+     "input_tokens": 30,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 30,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_068008d4ae8c6434016b149476421087d18f4fd5b97d414af5": {
+     "input_tokens": 4250,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 3608,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 12,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 308,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 13,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      },
+      {
+       "input_tokens": 309,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_068008d4ae8c6434016b149476421087d1b4834d9f9d8ebbac": {
+     "input_tokens": 25,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0,
+     "content": [
+      {
+       "input_tokens": 25,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 0
+      }
+     ]
+    },
+    "msg_068008d4ae8c6434016b1494835c5087d19044ae13ef5e8687": {
+     "input_tokens": 0,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 142,
+     "content": [
+      {
+       "input_tokens": 0,
+       "cached_tokens": 0,
+       "cache_write_tokens": 0,
+       "output_tokens": 142
+      }
+     ]
+    },
+    "rs_068008d4ae8c6434016b1494828e9887d19361e98f7558cc69": {
+     "input_tokens": 2,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 238
+    }
+   },
+   "request_fields": {
+    "instructions": {
+     "input_tokens": 872,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    },
+    "text.format": {
+     "input_tokens": 201,
+     "cached_tokens": 0,
+     "cache_write_tokens": 0,
+     "output_tokens": 0
+    }
+   }
+  }
+ },
+ "model": "gpt-6.2-astra",
+ "record": {
+  "n": 4,
+  "kind": "foundation_vision_harness_V3_contract",
+  "effort": "high",
+  "t_start": 1796510837.849974,
+  "requested_service_tier": "default",
+  "sent_service_tier": "default",
+  "effective_service_tier": "default",
+  "response_service_tier": "default",
+  "status": "ok",
+  "attempts": 1,
+  "latency_s": 15.61,
+  "first_text_s": 12.84676742553711,
+  "request_ttft_s": 13.54459547996521,
+  "input_tokens": 5380,
+  "output_tokens": 380,
+  "reasoning_tokens": 238
+ }
+}
