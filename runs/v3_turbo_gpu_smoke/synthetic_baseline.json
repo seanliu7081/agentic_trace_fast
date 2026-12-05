@@ -1,0 +1,126 @@
+{
+  "gpu_trace": false,
+  "init_s": 0.22049346612766385,
+  "runs": [
+    {
+      "phase": "cold",
+      "scene": "S1",
+      "plan_s": 0.08781380578875542,
+      "result": "certified",
+      "stage": "fast_path",
+      "certify_ms": 41.462217923253775,
+      "evals": 0,
+      "solve_ms": 87.6930053345859
+    },
+    {
+      "phase": "cold",
+      "scene": "S2",
+      "plan_s": 1.524193781428039,
+      "result": "certified",
+      "stage": "search",
+      "certify_ms": 13.604565989226103,
+      "evals": 15870,
+      "solve_ms": 1523.9817001856863
+    },
+    {
+      "phase": "cold",
+      "scene": "S3",
+      "plan_s": 0.6913114069029689,
+      "result": "certified",
+      "stage": "search",
+      "certify_ms": 19.078947138041258,
+      "evals": 21095,
+      "solve_ms": 691.1972570233047
+    },
+    {
+      "phase": "cold",
+      "scene": "S4",
+      "plan_s": 0.7622729507274926,
+      "result": "certified",
+      "stage": "search",
+      "certify_ms": 19.735436886548996,
+      "evals": 15870,
+      "solve_ms": 762.1563710272312
+    },
+    {
+      "phase": "cold",
+      "scene": "S5",
+      "plan_s": 0.7185538676567376,
+      "result": "certified",
+      "stage": "search",
+      "certify_ms": 13.122514355927706,
+      "evals": 21095,
+      "solve_ms": 718.4482477605343
+    },
+    {
+      "phase": "cold",
+      "scene": "S6",
+      "plan_s": 0.9225294128991663,
+      "result": "conflict",
+      "stage": "search",
+      "certify_ms": 10.498669929802418,
+      "evals": 21095,
+      "solve_ms": 922.192333266139
+    },
+    {
+      "phase": "warm",
+      "scene": "S1",
+      "plan_s": 0.016365771181881428,
+      "result": "certified",
+      "stage": "fast_path",
+      "certify_ms": 6.449051667004824,
+      "evals": 0,
+      "solve_ms": 16.126520931720734
+    },
+    {
+      "phase": "warm",
+      "scene": "S2",
+      "plan_s": 0.685602705925703,
+      "result": "certified",
+      "stage": "search",
+      "certify_ms": 12.194763403385878,
+      "evals": 15870,
+      "solve_ms": 685.4298850521445
+    },
+    {
+      "phase": "warm",
+      "scene": "S3",
+      "plan_s": 0.7001477442681789,
+      "result": "certified",
+      "stage": "search",
+      "certify_ms": 19.87587660551071,
+      "evals": 21095,
+      "solve_ms": 700.0045329332352
+    },
+    {
+      "phase": "warm",
+      "scene": "S4",
+      "plan_s": 0.7791560129262507,
+      "result": "certified",
+      "stage": "search",
+      "certify_ms": 20.127488765865564,
+      "evals": 15870,
+      "solve_ms": 778.9484029635787
+    },
+    {
+      "phase": "warm",
+      "scene": "S5",
+      "plan_s": 0.7518141008913517,
+      "result": "certified",
+      "stage": "search",
+      "certify_ms": 14.313597697764635,
+      "evals": 21095,
+      "solve_ms": 751.7163706943393
+    },
+    {
+      "phase": "warm",
+      "scene": "S6",
+      "plan_s": 0.9317397908307612,
+      "result": "conflict",
+      "stage": "search",
+      "certify_ms": 10.51241997629404,
+      "evals": 21095,
+      "solve_ms": 931.6249298863113
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "device": "NVIDIA GeForce RTX 4090",
+  "seconds": {
+    "rollout_numba": 16.17327366117388,
+    "geometry_numba_triton": 5.884027879219502,
+    "astar_and_solver_graph": 3.7039942499250174
+  },
+  "total_s": 25.7612957903184
+}

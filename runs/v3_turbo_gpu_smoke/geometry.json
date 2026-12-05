@@ -1,0 +1,637 @@
+{
+  "physical_gpu": 6,
+  "device": "NVIDIA GeForce RTX 4090",
+  "torch": "2.10.0+cu128",
+  "cache_setup": "Fresh dedicated Numba/Triton directories at process start. Cold warmup includes CUDA context and JIT, repeated warmup uses the same process.",
+  "cold_warmup_ms": 6125.596693716943,
+  "repeated_warmup_ms": 12.769213877618313,
+  "filter_equivalence": {
+    "shape": [
+      48,
+      35,
+      36
+    ],
+    "query_distribution": "uniform inside/outside; exact voxel faces and both nextafter directions; cloud points",
+    "comparisons": [
+      {
+        "n": 1,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": true,
+        "avoid_boxes": true
+      },
+      {
+        "n": 1,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": true,
+        "avoid_boxes": false
+      },
+      {
+        "n": 37,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": true,
+        "avoid_boxes": true
+      },
+      {
+        "n": 37,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": true,
+        "avoid_boxes": false
+      },
+      {
+        "n": 512,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": true,
+        "avoid_boxes": true
+      },
+      {
+        "n": 512,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": true,
+        "avoid_boxes": false
+      },
+      {
+        "n": 5120,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": true,
+        "avoid_boxes": true
+      },
+      {
+        "n": 5120,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": true,
+        "avoid_boxes": false
+      },
+      {
+        "n": 16384,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": true,
+        "avoid_boxes": true
+      },
+      {
+        "n": 16384,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": true,
+        "avoid_boxes": false
+      },
+      {
+        "n": 1,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": false,
+        "avoid_boxes": true
+      },
+      {
+        "n": 1,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": false,
+        "avoid_boxes": false
+      },
+      {
+        "n": 37,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": false,
+        "avoid_boxes": true
+      },
+      {
+        "n": 37,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": false,
+        "avoid_boxes": false
+      },
+      {
+        "n": 512,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": false,
+        "avoid_boxes": true
+      },
+      {
+        "n": 512,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": false,
+        "avoid_boxes": false
+      },
+      {
+        "n": 5120,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": false,
+        "avoid_boxes": true
+      },
+      {
+        "n": 5120,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": false,
+        "avoid_boxes": false
+      },
+      {
+        "n": 16384,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": false,
+        "avoid_boxes": true
+      },
+      {
+        "n": 16384,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": false,
+        "free_near": false,
+        "unknown": false,
+        "avoid_boxes": false
+      },
+      {
+        "n": 1,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": false,
+        "avoid_boxes": true
+      },
+      {
+        "n": 1,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": false,
+        "avoid_boxes": false
+      },
+      {
+        "n": 37,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": false,
+        "avoid_boxes": true
+      },
+      {
+        "n": 37,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": false,
+        "avoid_boxes": false
+      },
+      {
+        "n": 512,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": false,
+        "avoid_boxes": true
+      },
+      {
+        "n": 512,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": false,
+        "avoid_boxes": false
+      },
+      {
+        "n": 5120,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": false,
+        "avoid_boxes": true
+      },
+      {
+        "n": 5120,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": false,
+        "avoid_boxes": false
+      },
+      {
+        "n": 16384,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": false,
+        "avoid_boxes": true
+      },
+      {
+        "n": 16384,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": false,
+        "avoid_boxes": false
+      },
+      {
+        "n": 1,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": true,
+        "avoid_boxes": true
+      },
+      {
+        "n": 1,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": true,
+        "avoid_boxes": false
+      },
+      {
+        "n": 37,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": true,
+        "avoid_boxes": true
+      },
+      {
+        "n": 37,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": true,
+        "avoid_boxes": false
+      },
+      {
+        "n": 512,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": true,
+        "avoid_boxes": true
+      },
+      {
+        "n": 512,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": true,
+        "avoid_boxes": false
+      },
+      {
+        "n": 5120,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": true,
+        "avoid_boxes": true
+      },
+      {
+        "n": 5120,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": true,
+        "avoid_boxes": false
+      },
+      {
+        "n": 16384,
+        "entry": "point_clearance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": true,
+        "avoid_boxes": true
+      },
+      {
+        "n": 16384,
+        "entry": "distance",
+        "tie_rows": 0,
+        "max_abs_err_m": 0.0,
+        "exclude": [
+          2
+        ],
+        "ignore_box": true,
+        "free_near": true,
+        "unknown": true,
+        "avoid_boxes": false
+      }
+    ],
+    "by_n": [
+      {
+        "n": 1,
+        "max_abs_err_m": 0.0,
+        "tie_rows": 0,
+        "query_rows": 8
+      },
+      {
+        "n": 37,
+        "max_abs_err_m": 0.0,
+        "tie_rows": 0,
+        "query_rows": 296
+      },
+      {
+        "n": 512,
+        "max_abs_err_m": 0.0,
+        "tie_rows": 0,
+        "query_rows": 4096
+      },
+      {
+        "n": 5120,
+        "max_abs_err_m": 0.0,
+        "tie_rows": 0,
+        "query_rows": 40960
+      },
+      {
+        "n": 16384,
+        "max_abs_err_m": 0.0,
+        "tie_rows": 0,
+        "query_rows": 131072
+      }
+    ]
+  },
+  "pathological_sixth_neighbour_ties": [
+    {
+      "n": 4,
+      "entry": "point_clearance",
+      "tie_rows": 4,
+      "max_abs_err_m": 0.0
+    }
+  ],
+  "metric_edt": {
+    "shape": [
+      140,
+      150,
+      80
+    ],
+    "res_m": 0.01,
+    "occupied_voxels": 167850,
+    "max_abs_err_m": 0.0,
+    "first_after_warmup_ms": 1.5750923193991184,
+    "gpu_median_ms": 1.2639029882848263,
+    "scipy_median_ms": 129.35589393600821,
+    "gpu_timer": "resident mask and output, synchronize after each transform"
+  },
+  "edt_edge_cases": {
+    "shape": [
+      37,
+      45,
+      23
+    ],
+    "res_m": 0.013,
+    "cases": [
+      {
+        "density": 0.0,
+        "max_abs_err_m": 0.0
+      },
+      {
+        "density": 0.002,
+        "max_abs_err_m": 0.0
+      },
+      {
+        "density": 0.5,
+        "max_abs_err_m": 0.0
+      },
+      {
+        "density": 1.0,
+        "max_abs_err_m": 0.0
+      }
+    ]
+  },
+  "threaded_equivalence": {
+    "queries": 4,
+    "workers": 2,
+    "max_abs_err_m": 0.0
+  },
+  "near_timings": {
+    "shape": [
+      140,
+      150,
+      80
+    ],
+    "res_m": 0.01,
+    "cloud_points": 85050,
+    "struct_cache": "Empty for first N=1 call on each backend, then populated. Medians of seven complete CPU-returned queries.",
+    "results": [
+      {
+        "n": 1,
+        "first_gpu_ms": 16.239269636571407,
+        "first_cpu_ms": 60.93262601643801,
+        "warm_gpu_median_ms": 0.6407122127711773,
+        "warm_cpu_median_ms": 0.19928999245166779,
+        "max_abs_err_m": 0.0
+      },
+      {
+        "n": 37,
+        "first_gpu_ms": 0.7533510215580463,
+        "first_cpu_ms": 0.3057108260691166,
+        "warm_gpu_median_ms": 0.7196208462119102,
+        "warm_cpu_median_ms": 0.2634897828102112,
+        "max_abs_err_m": 0.0
+      },
+      {
+        "n": 512,
+        "first_gpu_ms": 0.6493711844086647,
+        "first_cpu_ms": 0.7528918795287609,
+        "warm_gpu_median_ms": 0.722851138561964,
+        "warm_cpu_median_ms": 0.7844315841794014,
+        "max_abs_err_m": 0.0
+      },
+      {
+        "n": 5120,
+        "first_gpu_ms": 1.1913832277059555,
+        "first_cpu_ms": 6.518241949379444,
+        "warm_gpu_median_ms": 1.1398820206522942,
+        "warm_cpu_median_ms": 5.988320801407099,
+        "max_abs_err_m": 0.0
+      },
+      {
+        "n": 16384,
+        "first_gpu_ms": 2.054964192211628,
+        "first_cpu_ms": 24.288866203278303,
+        "warm_gpu_median_ms": 2.0396136678755283,
+        "warm_cpu_median_ms": 18.545885104686022,
+        "max_abs_err_m": 0.0
+      }
+    ],
+    "query_rows": 178480,
+    "cpu_tie_rows": 0
+  }
+}

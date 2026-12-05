@@ -1,0 +1,36 @@
+{
+  "robot": "robosuite Panda/PandaGripper",
+  "samples": 128,
+  "cases": 32,
+  "warmup_s": 0.3803805159404874,
+  "numpy_fk": {
+    "max_abs_error_Q_ep_er": [
+      2.220446049250313e-15,
+      6.881110904432316e-16,
+      8.417203566091214e-16
+    ],
+    "fallback_count": 7,
+    "original_median_ms": 32.92150213383138,
+    "fused_median_ms": 3.74067691154778,
+    "common_original_ms": 32.64153189957142,
+    "common_fused_ms": 3.433835692703724,
+    "original_total_s": 1.0754975052550435,
+    "fused_total_s": 0.359547505620867
+  },
+  "turbo_fk": {
+    "max_abs_error_Q_ep_er": [
+      1.9984014443252818e-15,
+      6.141231595472625e-16,
+      8.476292584491674e-16
+    ],
+    "fallback_count": 7,
+    "original_median_ms": 10.767960688099265,
+    "fused_median_ms": 3.956387983635068,
+    "common_original_ms": 10.747630149126053,
+    "common_fused_ms": 3.8832868449389935,
+    "original_total_s": 0.38727018889039755,
+    "fused_total_s": 0.19699071859940886
+  },
+  "fresh_numba_cache_warmup_s": 15.118879828136414,
+  "subsequent_same_process_warmup_s": 0.00021461956202983856
+}
