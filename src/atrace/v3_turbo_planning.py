@@ -42,8 +42,19 @@ def _reuse_ik(check, rm, finger):
                 Rs, ps = rm.site_pose(rm.full_q(q_seed[None], finger))
                 # Stricter than the native IK acceptance (2 mm / 0.02 rad).
                 # TRACE still runs the end test and whole-arm path certificate.
-                if np.linalg.norm(ps[0]-p) < .001 and np.linalg.norm(rot_err(R, Rs[0])) < .01:
+                position_error = np.linalg.norm(ps[0] - p)
+                rotation_error = np.linalg.norm(rot_err(R, Rs[0]))
+                if position_error < .001 and rotation_error < .01:
                     cache[key] = (True, q_seed)
+                elif position_error <= .04 and rotation_error < .01 and hasattr(rm, "ik"):
+                    # Sliding a measured goal usually changes only its standoff. Try its
+                    # existing posture as a single DLS seed before the full multistart.
+                    solutions, valid, ep, er = rm.ik(R, p, q_seed[None], q_rest=q_seed,
+                                                    iters=20, finger=finger)
+                    refined = solutions[0]
+                    slack = np.minimum(refined - limits[:, 0], limits[:, 1] - refined).min()
+                    if valid[0] and ep[0] < .001 and er[0] < .01 and slack >= JOINT_SLACK:
+                        cache[key] = (True, refined)
             if key not in cache:
                 cache[key] = check(R, p, q_seed)
         return cache[key]
@@ -137,6 +148,8 @@ class SeedPlanner(Planner):
         # must never expose a half-built seed cache to certification or execution.
         if hasattr(checker, "near"):
             checker.near = copy(checker.near)
+            # Large-query compilation belongs outside the seed's hard wall-clock deadline.
+            checker.near.use_cell_candidates = False
             checker.near._struct = checker.near._struct.copy()
         super().__init__(checker, rng=source.rng, log=source.log)
         self.deadline = deadline
@@ -222,11 +235,17 @@ def setup_turbo_planning(harness, motion):
     parts, tm = harness.turbo_parts, harness.tm
     if "dedup_ends" in parts:
         tm.adapt_ik_check = _reuse_ik
+        tm.svc_cfg["lazy_first_end"] = True
     if "seed_cap" in parts:
         tm.add_seeds = MethodType(_bounded_add_seeds, tm)
+        tm.svc_cfg["certify_seed_first"] = True
     if "no_trace_io" in parts:
         tm.svc_cfg["dump_replay"] = bool(getattr(harness, "trace_dump_snapshots", False))
     if "gpu_esdf" in parts:
         harness.scene.device_esdf = DeviceESDF(tm.svc_cfg["device"])
         harness.checker.near.query_workers = 4
+        harness.checker.near.use_cell_candidates = True
         tm.svc_cfg["cache_exact_queries"] = True
+    if "dedup_ends" in parts:
+        from .v3_turbo_retry import setup_retry_cache
+        setup_retry_cache(tm)

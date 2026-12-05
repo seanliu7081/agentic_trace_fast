@@ -615,3 +615,53 @@ def test_turbo_kinematics_preserves_fk_and_jacobian_for_batched_and_single_queri
         np.testing.assert_allclose(Rt, R, atol=1e-13, rtol=0)
         np.testing.assert_allclose(pt, p, atol=1e-13, rtol=0)
         np.testing.assert_allclose(robot.jacobian(joints), jacobian(joints, R, p), atol=1e-13, rtol=0)
+
+
+def test_plan_callbacks_use_exact_state_and_only_the_immediate_seeded_retry():
+    from atrace.v3_turbo_retry import RetryCache
+    cache = RetryCache()
+    scene = object()
+    request = SimpleNamespace(mode="straight", holding=None, start_q=np.zeros(7),
+                              start_R=np.eye(3), start_p=np.zeros(3))
+    seen = []
+    def query(*args):
+        seen.append(args)
+        return {"value": np.array([len(seen)])}
+    args = (np.eye(3)[None], np.zeros((1, 3)), np.array([0.]), np.zeros((1, 7)))
+    arm, _ = cache.callbacks(request, scene, .04, query, query)
+    arm(*args)["value"][:] = -1
+    request.mode = "trace"
+    cache.following_straight = True
+    arm, _ = cache.callbacks(request, scene, .04, query, query)
+    assert arm(*args)["value"].item() == 1 and len(seen) == 1
+    changed = (*args[:-1], args[-1].copy())
+    changed[-1][0, 0] = np.nextafter(0., 1.)
+    assert arm(*changed)["value"].item() == 2
+    for target, finger, immediate in ((object(), .04, True), (scene, .03, True), (scene, .04, False)):
+        request.mode = "straight"
+        arm, _ = cache.callbacks(request, scene, .04, query, query)
+        arm(*args)
+        n = len(seen)
+        request.mode = "trace"
+        cache.following_straight = immediate
+        arm, _ = cache.callbacks(request, target, finger, query, query)
+        assert arm(*args)["value"].item() == n + 1
+
+
+def test_sliding_end_tries_local_ik_with_native_posture_and_pose_guards():
+    from atrace.v3_turbo_planning import _reuse_ik
+    q = np.zeros(7)
+    rm = SimpleNamespace(limits=np.tile([-1., 1.], (7, 1)), full_q=lambda q, finger: q,
+                         site_pose=lambda q: (np.eye(3)[None], np.array([[0., 0., .6]])))
+    fallback = []
+    def exhaustive(R, p, start):
+        fallback.append(p.copy())
+        return True, start
+    for valid, solution, error, expected in ((True, .3*q + .1, .0009, True),
+                                             (True, q + .98, .0009, False),
+                                             (True, q + .1, .0015, False), (False, q + .1, 0., False)):
+        rm.ik = lambda *args, **kw: (solution[None], np.array([valid]), np.array([error]), np.zeros(1))
+        n = len(fallback)
+        ok, posture = _reuse_ik(exhaustive, rm, .04)(np.eye(3), np.array([0., 0., .62]), q)
+        assert ok and len(fallback) == n + int(not expected)
+        np.testing.assert_array_equal(posture, solution if expected else q)

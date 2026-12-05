@@ -89,6 +89,9 @@ class TraceMotion:
                 if not seeded:
                     self.add_seeds(ends, finger, seed_goal, goal_near)
                     seeded = True
+                if hasattr(self, "retry_cache"):
+                    # The only intervening operation proposes seeds without changing the world or robot.
+                    self.retry_cache.following_straight = True
                 req = self.request(snap, ends, tag, finger, entity, approach, slow, self.mode, keep_ends)
                 resp = self.plan(req, snap, finger)
                 r = resp.result
@@ -221,6 +224,8 @@ class TraceMotion:
         arm, ik = make_arm_check(h, LADDER, ZONE, finger), make_ik_check(h, finger)
         if hasattr(self, "adapt_ik_check"):
             ik = self.adapt_ik_check(ik, h.rm, finger)
+        if hasattr(self, "retry_cache"):
+            arm, ik = self.retry_cache.callbacks(req, snap, finger, arm, ik)
         calls = req.meta.setdefault("callbacks", [])    # the harness's answers, logged with the request for replay
 
         def arm_rec(R, p, s, q_ref):
@@ -236,6 +241,8 @@ class TraceMotion:
         resp = self.svc.plan(req, snap, arm_rec, ik_rec)
         ms = 1e3 * (time.time() - t)
         h._tick("plan", t)
+        if hasattr(self, "retry_cache") and any(self.retry_cache.hits.values()):
+            h.log("turbo_identical_planning_queries", id=req.request_id, **self.retry_cache.hits)
         st = resp.stats
         self.counts["results"][resp.result] += 1
         self.wall_ms.append(ms)

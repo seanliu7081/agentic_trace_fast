@@ -22,6 +22,7 @@ from .diagnose import auto_standoff, conflict, end_window_term, look_rule, windo
 from .objective import LEVELS, Objective
 from .program import Program, fuse, lint, run_program_tests
 from .scene import PlanExactCache, field_distance
+from .retry_certificate import check_straight_cached
 from .search import CFG as SEARCH
 from .search import Cand, continuation, end_test, free_end_candidates, path_seeds, score_candidates
 from .spline import SE3Spline
@@ -101,6 +102,7 @@ class _Plan:
         self.gen = torch.Generator().manual_seed(req.seed)       # CPU draws: identical noise on any device
         self.stats = {"stage": None, "certify_ms": 0.0, "evals": 0, "seeds": 0, "levels_run": 0,
                       "candidates_tried": 0, "budget_exhausted": False}
+        self.failed_certificates = {} if svc.cfg.get("certify_seed_first") else None
         self.dropped = []                                         # ends that left before any search, and why
         self.start = {"R": np.asarray(req.start_R, float), "p": np.asarray(req.start_p, float)}
         self.levels = [dict(L, K=k) for L, k in zip(LEVELS, self.cfg["k_schedule"])]
@@ -189,7 +191,16 @@ class _Plan:
 
     def certify(self, obj, th, c):
         t = time.perf_counter()
+        if self.failed_certificates is not None:
+            # Only this request and candidate can share a result: the live map, program, endpoint,
+            # start joints, and q_reference are then identical. Dense certification evaluates float64.
+            sp = obj.spline
+            key = (c.index, sp.K, sp.pin_end, sp.phi_max, th.detach().cpu().double().numpy().tobytes())
+            if key in self.failed_certificates:
+                return self.failed_certificates[key]
         out = certify(obj, th, self.req, c, self.arm, self.n_dense)
+        if self.failed_certificates is not None and not out[0]:
+            self.failed_certificates[key] = out
         self.stats["certify_ms"] += (time.perf_counter() - t) * 1e3
         arm = out[1].get("arm")
         if not out[0] and arm is not None and not arm.get("ok"):
@@ -214,14 +225,41 @@ class _Plan:
         sp = SE3Spline(self.start["R"], self.start["p"], c.R, c.p, self.levels[-1]["K"], device=self.dev)
         return sp, sp.theta_from_path(c.src.p_path, c.src.R_path)
 
+    def close_window(self, c):
+        if c.flag and c.flag["uncertainty"] <= self.req.margins.get("look_floor", 0.0):
+            c.closed, c.flag = c.flag, None
+
+    def check_straight(self, c):
+        obj, sp = self.objective(c, self.levels[0]["K"])
+        th = sp.straight_theta()
+        shared = getattr(self.req, "_turbo_dense_failures", None)
+        if shared is None:
+            ok, cert = self.certify(obj, th, c)
+        else:
+            ok, cert = check_straight_cached(self, obj, th, c, shared)
+        self.stats["candidates_tried"] += 1
+        if ok:
+            return self.certified(c, sp, th, cert, "fast_path"), None
+        return None, (c, obj, sp, th, cert["report"])
+
+    def check_provided(self, c, sp, th):
+        obj = Objective(c.program, self.snap, self.req.bodies, sp, self.start, c.end(), self.dev,
+                        self.cfg["n_eval"], self.req.margins, flags=c.flags)
+        ok, cert = self.certify(obj, th, c)
+        if ok:
+            return self.certified(c, sp, th, cert, "seed")
+        return None
+
     # ------------------------------------------------------------------ flow
     def run(self):
         req, snap = self.req, self.snap
         found = lint(req.terms, snap)
         if found:
             return self.resp("program_error", findings=found)
+        keep = int(req.meta.get("keep_ends", self.cfg["G"]))
+        lazy = bool(req.ends) and keep > 0 and self.svc.cfg.get("lazy_first_end")
         if req.ends:
-            cands = [self.candidate(i, e) for i, e in enumerate(req.ends)]
+            cands = [self.candidate(i, e) for i, e in enumerate(req.ends[:1] if lazy else req.ends)]
             prog, R_t, p_t, a_t = cands[0].program, cands[0].R, cands[0].p, cands[0].approach
         else:
             fe = req.free_end
@@ -234,6 +272,22 @@ class _Plan:
                                   req.bodies, self.rng, a_t)
         if found:
             return self.resp("program_error", findings=found)
+        first_ranked, first_failure = None, None
+        if lazy:
+            first = cands[0]
+            self.close_window(first)
+            if not first.flag:
+                first_ranked = score_candidates([first], snap, req.bodies, self.start, req.holding, self.ik,
+                                                1, self.dropped)
+                # Candidate scores are nonnegative and sorting is stable. A zero-scored first end
+                # heads the eager ranking regardless of the remaining goals or their slide postures.
+                if first_ranked and first.score == 0:
+                    resp, first_failure = self.check_straight(first)
+                    if resp is not None:
+                        self.stats["ends_dropped"] = []
+                        self.stats["ends_unscreened"] = len(req.ends) - 1
+                        return resp
+            cands.extend(self.candidate(i, e) for i, e in enumerate(req.ends[1:], 1))
         if not req.ends:
             cands = []
             for i, (R, p, q) in enumerate(free_end_candidates(req.free_end, prog, snap, req.bodies, self.start,
@@ -242,15 +296,18 @@ class _Plan:
                 c.program, c.flags = self.program(list(req.terms), c.end())
                 cands.append(c)
         for c in cands:      # at the perception floor a closer look cannot help: the lateral axis is closed by contact
-            if c.flag and c.flag["uncertainty"] <= req.margins.get("look_floor", 0.0):
-                c.closed, c.flag = c.flag, None
+            self.close_window(c)
         flagged = [c for c in cands if c.flag]
         cands = [c for c in cands if not c.flag]
         if flagged and not cands:
             self.stats["stage"] = "terminal"
             return self.resp("not_certifiable", look_at=flagged[0].flag)
-        keep = int(req.meta.get("keep_ends", self.cfg["G"]))
+        if first_ranked is not None:
+            # Merge in original order before stable sorting: a positive first score can be outranked.
+            cands = [c for c in cands if c.index != first.index]
         cands = score_candidates(cands, snap, req.bodies, self.start, req.holding, self.ik, keep, self.dropped)
+        if first_ranked is not None:
+            cands = sorted(first_ranked + cands, key=lambda c: c.score)[:keep]
         self.stats["ends_dropped"] = [_jsonable_test(d) for d in self.dropped]
         if not cands:
             self.stats["stage"] = "terminal"
@@ -258,13 +315,13 @@ class _Plan:
 
         best = None                                   # (cand, obj, spline, theta, rows) of the best failure
         for c in cands[:FAST_PATH_ENDS]:              # fast path: certify the straight line
-            obj, sp = self.objective(c, self.levels[0]["K"])
-            th = sp.straight_theta()
-            ok, cert = self.certify(obj, th, c)
-            self.stats["candidates_tried"] += 1
-            if ok:
-                return self.certified(c, sp, th, cert, "fast_path")
-            best = best or (c, obj, sp, th, cert["report"])
+            if first_failure is not None and c is first_failure[0]:
+                failure = first_failure
+            else:
+                resp, failure = self.check_straight(c)
+                if resp is not None:
+                    return resp
+            best = best or failure
         if req.mode == "straight":
             self.stats["stage"] = "fast_path"
             return self.diagnose(best, search=False)
@@ -272,11 +329,9 @@ class _Plan:
             for c in cands:
                 sp, th = self.provided(c)
                 if sp is not None:
-                    obj = Objective(c.program, snap, req.bodies, sp, self.start, c.end(), self.dev,
-                                    self.cfg["n_eval"], req.margins, flags=c.flags)
-                    ok, cert = self.certify(obj, th, c)
-                    if ok:
-                        return self.certified(c, sp, th, cert, "seed")
+                    resp = self.check_provided(c, sp, th)
+                    if resp is not None:
+                        return resp
             self.stats["stage"] = "seed"
             return self.diagnose(best, search=False)
 
@@ -291,6 +346,15 @@ class _Plan:
                 break
             obj, sp = self.objective(c, self.levels[0]["K"])
             sp_p, th_p = self.provided(c)
+            seed_first = sp_p is not None and self.svc.cfg.get("certify_seed_first")
+            if seed_first:
+                # Preserve the ranking across ends. A later end's seed cannot pre-empt an
+                # earlier end's search. A rejected optional probe keeps the original search budget.
+                t_probe = time.perf_counter()
+                resp = self.check_provided(c, sp_p, th_p)
+                if resp is not None:
+                    return resp
+                self.deadline += time.perf_counter() - t_probe
             if warm is not None and np.linalg.norm(np.asarray(warm["pg"]) - c.p) < 0.01:
                 # closed-loop reuse: refit the previous solution from the current start, rerun the last level
                 spw, thw = SE3Spline.from_dict(warm)
@@ -312,12 +376,10 @@ class _Plan:
                 if ok:
                     return self.certified(c, sp2, th[i], cert, "search")
                 searched = searched or (c, obj, sp2, th[i], cert["report"])
-            if sp_p is not None:                      # then the unrefined provided seed path
-                objp = Objective(c.program, snap, req.bodies, sp_p, self.start, c.end(), self.dev,
-                                 self.cfg["n_eval"], req.margins, flags=c.flags)
-                ok, cert = self.certify(objp, th_p, c)
-                if ok:
-                    return self.certified(c, sp_p, th_p, cert, "seed")
+            if sp_p is not None and not seed_first:
+                resp = self.check_provided(c, sp_p, th_p)
+                if resp is not None:
+                    return resp
         self.stats["stage"] = "search"
         return self.diagnose(searched or best, search=True)
 

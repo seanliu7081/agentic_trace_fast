@@ -854,6 +854,11 @@ class NearField:
         # Each exact KD query is independent. Amortize worker startup only
         # for large batches when an episode opts into parallel queries.
         workers = getattr(self, "query_workers", 1) if len(P) >= 2048 else 1
+        if getattr(self, "use_cell_candidates", False) and len(P) >= 8192 and ins.all():
+            from .v3_turbo_near import cell_distances
+            cached = cell_distances(self, (ct, ut, centers, res, full), scene.lo, P, idx, within, horizon, workers)
+            if cached is not None:
+                return cached
         if ct is not None:
             dc, _ = ct.query(P, k=1, distance_upper_bound=horizon, workers=workers)
             d = np.minimum(d, dc - self.SAMPLING)
