@@ -60,8 +60,8 @@ def _jacobian(R, p, site_body, site_offset, arm, axes, pivots):
     return jac
 
 
-def install_kinematics(robot):
-    """Use the episode's public robot geometry, including its actual hand, base and joint axes."""
+def kinematic_arrays(robot):
+    """Pack the episode robot's joint descriptions for the Numba kinematics kernels."""
     import mujoco
     bodies = len(robot.parent)
     joints = np.full((bodies, 2), -1, dtype=np.int64)
@@ -75,16 +75,54 @@ def install_kinematics(robot):
         axes[i], pivots[i] = axis, pivot
         x, y, z = axis
         skew[i] = [[0, -z, y], [z, 0, -x], [-y, x, 0]]
-    skew2 = skew @ skew
+    return (robot.root_R, robot.root_p, robot.parent, robot.local_R, robot.local_p,
+            joints, axes, pivots, skew, skew @ skew)
+
+
+def install_kinematics(robot):
+    """Use the episode's public robot geometry, including its actual hand, base and joint axes."""
+    arrays = kinematic_arrays(robot)
+    axes, pivots = arrays[6:8]
     arm = np.asarray(robot.arm_body_of_joint)
     def fk(q):
         q = np.atleast_2d(np.asarray(q, dtype=float))
         if q.shape[1] == 7:
             q = robot.full_q(q)
-        return _forward(q, robot.root_R, robot.root_p, robot.parent, robot.local_R, robot.local_p,
-                        joints, axes, pivots, skew, skew2)
+        return _forward(q, *arrays)
     def jacobian(q, R=None, P=None):
         if R is None:
             R, P = fk(q)
         return _jacobian(R, P, robot.site_body, robot.site_p, arm, axes, pivots)
     robot.fk, robot.jacobian = fk, jacobian
+
+
+class CollisionSamples:
+    """Transform only the requested samples, preserving their concatenated body order."""
+
+    def __init__(self, points):
+        self.points = points
+        self.selections = {}
+
+    def __call__(self, rotations, positions, groups=None):
+        key = None if groups is None else tuple(groups)
+        if key not in self.selections:
+            offset = count = 0
+            links = []
+            for body, local in enumerate(self.points.local):
+                end = offset + len(local)
+                if key is not None:
+                    local = local[np.isin(self.points.group[offset:end], key)]
+                if len(local):
+                    links.append((body, local, slice(count, count + len(local))))
+                    count += len(local)
+                offset = end
+            self.selections[key] = links, count
+        links, count = self.selections[key]
+        world = np.empty((len(rotations), count, 3), dtype=rotations.dtype)
+        for body, local, dest in links:
+            # Same three-product contraction as RobotModel.points_world. The sample
+            # dimension is contiguous during evaluation of each output coordinate.
+            coords = np.einsum("nij,kj->nik", rotations[:, body], local)
+            coords += positions[:, body, :, None]
+            world[:, dest] = coords.transpose(0, 2, 1)
+        return world

@@ -40,7 +40,7 @@ def request_stats(run, summary, mode):
         encoded=json.dumps([q["instructions"],q["text"]["format"]],sort_keys=True).encode()
         protocol_digests.add(sha256(encoded).hexdigest())
         properties = q["text"]["format"]["schema"]["properties"]
-        if mode in {"default","default_revised","fast"}:
+        if mode in {"default","default_revised","fast","gpu"}:
             assert set(properties) == {"s","why","meas","ops","boxes"}, request
             assert all(token not in q["instructions"] for token in ("440,137", "378,228", "obj=soup")), request
         assert q["reasoning"]["effort"] == "high" and q["model"] == "gpt-6.2-astra", request
@@ -69,7 +69,7 @@ def request_stats(run, summary, mode):
             stream_ttft.append(rec["first_text_s"])
         if rec.get("request_ttft_s") is not None:
             request_ttft.append(rec["request_ttft_s"])
-        if mode in {"default","default_revised","fast"}:
+        if mode in {"default","default_revised","fast","gpu"}:
             assert rec["requested_service_tier"] == ("fast" if mode=="fast" else "default") and rec["sent_service_tier"] == q["service_tier"], path
             actual_tiers[rec["effective_service_tier"]] += 1
     calls = summary["model"]["calls"]
@@ -87,7 +87,7 @@ def request_stats(run, summary, mode):
 def score(mode, task, ep):
     key = f"{task}/ep{ep:03d}"
     base = PRIOR if mode in {"p22","fast_final"} else RUN
-    run = base/mode/key
+    run = RUN.parent/"v3_turbo_gpu_smoke"/"live"/key if mode == "gpu" else base/mode/key
     args, s, c = [read(run/name) for name in ("args.json","summary.json","collision.json")]
     events = records(run/"events.jsonl")
     manifest_path = matched.BENCH/task/f"episodes/ep{ep:03d}"/"episode.json"
@@ -101,13 +101,14 @@ def score(mode, task, ep):
                     video=True, no_render=True, no_verify=False)
     assert all(args.get(k) == v for k,v in expected.items()), run
     assert s["cap"]["calls"] == 50 and s["cap"]["control_s"] == 600
-    assert args["placement"] == s["placement"] == {"p22":"v3_trace","fast_final":"v3_fast"}.get(mode,"v3_turbo")
+    assert args["placement"] == s["placement"] == {"p22":"v3_trace","fast_final":"v3_fast","gpu":"v3_turbo_gpu"}.get(mode,"v3_turbo")
     if mode == "p22":
         assert s["frozen_snapshot"] == "2262a4b5a668b040" and s["build"] == "581ed78daeb6111b"
     elif mode == "fast_final":
         assert set(s["fast_parts"]) == {"anchors","depth_vis","backoff"}
     else:
-        assert args["service_tier"] == ("fast" if mode=="fast" else "default") and set(s["turbo_parts"]) == DEFAULT_PARTS, run
+        expected_parts = DEFAULT_PARTS | {"gpu_trace", "tilt_dsl"} if mode == "gpu" else DEFAULT_PARTS
+        assert args["service_tier"] == ("fast" if mode=="fast" else "default") and set(s["turbo_parts"]) == expected_parts, run
         assert not args["trace_dump_snapshots"] and not list((run/"trace").glob("req_*.pkl")), run
         assert not list((run/"trace").rglob("*.npz")), run
     assert c["metric_version"] == "scene-contact-v3" and len(c["onset_events"]) == c["distinct_onset_events"], run
@@ -234,7 +235,7 @@ def cohorts(modes):
                        zip(all_rows["default"],all_rows["default_revised"],strict=True))
     for rows in all_rows.values():
         assert len({r["build"] for r in rows})==1, "mixed episode code digests"
-        if rows[0]["mode"] in ("default","default_revised"):
+        if rows[0]["mode"] in ("default","default_revised","gpu"):
             assert sorted(r["args"]["gpu"] for r in rows)==list(range(6)), "turbo physical GPU assignment"
         assert len({tuple(r["thresholds"].values()) for r in rows})==1, "mixed monitor thresholds"
     return all_rows

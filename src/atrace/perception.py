@@ -841,6 +841,8 @@ class NearField:
 
     def distance(self, P, exclude=(), ignore_box=None, horizon=0.08, free_near=None, unknown=True):
         """Exact distance (m) from points (N,3) to the nearest obstacle (capped at `horizon`)."""
+        if getattr(self, "gpu", None) is not None:
+            return self.gpu.query(self, np.asarray(P).reshape(-1, 3), exclude, ignore_box, horizon, free_near, unknown)
         ct, ut, centers, res, full = self._structs(exclude, ignore_box, free_near, unknown)
         P = np.asarray(P, float).reshape(-1, 3)
         d = np.full(len(P), horizon)

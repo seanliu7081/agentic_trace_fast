@@ -121,26 +121,26 @@ def lint(terms, snap):
     return out
 
 
-def _ctx(sp, theta, ts, body, src, approach, holding, allow, xf=None):
+def _ctx(sp, theta, ts, body, src, approach, holding, allow):
     f64 = torch.float64
     R0, p0, Rg, pg = sp.R0, sp.p0, sp.Rg, sp.pg
-    return EvalContext(sp.eval(theta, ts), ts, body, src, pose_tensors(R0, p0, None, f64, "cpu"),
-                       pose_tensors(Rg, pg, approach, f64, "cpu"), holding, allow)
+    return EvalContext(sp.eval(theta, ts), ts, body, src, pose_tensors(R0, p0, None, f64, sp.device),
+                       pose_tensors(Rg, pg, approach, f64, sp.device), holding, allow)
 
 
 def run_program_tests(program, snap, make_spline, bodies, rng, approach=None):
     """[{test, term, detail}] from lint, range, theta-dependence, invariance and start feasibility (§7.1).
-    make_spline() -> a float64 CPU SE3Spline from the start to the (first) end with a free end, so terminal terms
+    make_spline() -> a float64 SE3Spline from the start to the (first) end with a free end, so terminal terms
     can depend on theta; approach: that end's approach axis (for "approach" references)."""
     found = lint(program.terms, snap)
     if found:
         return found
     f64, c = torch.float64, CFG
     sp, ts = make_spline(), np.linspace(0.0, 1.0, c["n_eval"])
-    body, hold, allow = Body(bodies, "cpu", f64), bool(program.holding), program.allow_contact
-    grid = Source(snap, "grid", 0.0, "cpu", f64)
+    body, hold, allow = Body(bodies, sp.device, f64), bool(program.holding), program.allow_contact
+    grid = Source(snap, "grid", 0.0, sp.device, f64)
     checked = [t for t in program.terms if t.role != "safety" and t.src != "regularizer"]
-    mask = {t.id: scope_mask(t.scope, ts) for t in program.terms}
+    idx = {t.id: torch.as_tensor(np.flatnonzero(scope_mask(t.scope, ts)), device=sp.device) for t in checked}
 
     # range: tolerances and parameters in sane bounds per unit; violations on the straight seed not astronomical
     for t in program.terms:
@@ -151,10 +151,12 @@ def run_program_tests(program, snap, make_spline, bodies, rng, approach=None):
         if unit in c["param_bounds"] and p not in (None, "sigma") and p in t.args \
                 and not c["param_bounds"][unit][0] <= t.args[p] <= c["param_bounds"][unit][1]:
             found.append(_f("range", t.id, f"{p} {t.args[p]:g} {unit} outside {c['param_bounds'][unit]}"))
+    if not checked and sp.device.type == "cuda":
+        return found
     th0 = sp.straight_theta()[None]
     ctx = _ctx(sp, th0, ts, body, grid, approach, hold, allow)
     for t in checked:
-        v = float((violation(residual(ctx, t)[0], t.shape, t.sigma).numpy() * mask[t.id]).max())
+        v = float(violation(residual(ctx, t)[0], t.shape, t.sigma).index_select(0, idx[t.id]).max())
         if v >= c["max_violation"]:
             found.append(_f("range", t.id, f"violation {v:.3g} on the straight seed (unit mistake?)"))
 
@@ -162,11 +164,11 @@ def run_program_tests(program, snap, make_spline, bodies, rng, approach=None):
     n = sp.n_ctrl * 3
     noise = np.concatenate([rng.normal(0, c["noise_pos"], (c["n_random"], n)),
                             rng.normal(0, c["noise_rot"], (c["n_random"], n))], 1)
-    th = (th0 + torch.as_tensor(noise)).requires_grad_(True)
+    th = (th0 + torch.as_tensor(noise, device=sp.device)).requires_grad_(True)
     ctx = _ctx(sp, th, ts, body, grid, approach, hold, allow)
     for t in checked:
-        r = residual(ctx, t)[:, torch.as_tensor(mask[t.id])]
-        g = torch.autograd.grad((r * torch.as_tensor(rng.normal(size=r.shape))).sum(), th, retain_graph=True,
+        r = residual(ctx, t).index_select(1, idx[t.id])
+        g = torch.autograd.grad((r * torch.as_tensor(rng.normal(size=r.shape), device=sp.device)).sum(), th, retain_graph=True,
                                 allow_unused=True)[0] if r.requires_grad else None
         if g is None or not bool((g.abs() > 0).any()):
             found.append(_f("theta_dependence", t.id, "the trajectory cannot change this residual (static entities, "
@@ -175,27 +177,28 @@ def run_program_tests(program, snap, make_spline, bodies, rng, approach=None):
     # invariance: scene and trajectory moved together by a yaw and a horizontal shift
     yaw = float(rng.uniform(-np.pi, np.pi))
     shift = np.r_[rng.uniform(-c["inv_shift"], c["inv_shift"], 2), 0.0]
-    Rz, tt = rotz(yaw), torch.as_tensor(shift)
-    Rn = Rz.numpy()
+    yaw_rotation = rotz(yaw)
+    Rn = yaw_rotation.numpy()
+    Rz, tt = yaw_rotation.to(sp.device), torch.as_tensor(shift, device=sp.device)
     sp2 = SE3Spline(Rn @ sp.R0, Rn @ sp.p0 + shift, Rn @ sp.Rg, Rn @ sp.pg + shift, sp.K, sp.pin_end, sp.phi_max,
-                    "cpu", f64)
+                    sp.device, f64)
     thb = th.detach()[:c["n_invariance"]]
     P, F = sp.ctrl(thb)
     th2 = sp2.theta_of(P @ Rz.T + tt, F)
     ctx1 = _ctx(sp, thb, ts, body, grid, approach, hold, allow)
-    ctx2 = _ctx(sp2, th2, ts, body, Source(snap, "grid", 0.0, "cpu", f64, xf=(Rz, tt)),
+    ctx2 = _ctx(sp2, th2, ts, body, Source(snap, "grid", 0.0, sp.device, f64, xf=(Rz, tt)),
                 None if approach is None else Rn @ np.asarray(approach, float), hold, allow)
     for t in checked:      # equality residuals are world vectors that turn with the scene: compare their norms
         r1, r2 = residual(ctx1, t), residual(ctx2, t)
         if t.shape == "eq":
             r1, r2 = r1.norm(dim=-1), r2.norm(dim=-1)
-        d = float((r1 - r2)[:, mask[t.id]].abs().max())
+        d = float((r1 - r2).index_select(1, idx[t.id]).abs().max())
         if d > c["inv_tol"]:
             found.append(_f("invariance", t.id, f"residual changes by {d:.3g} when scene and path move together "
                                                  "(hard-coded world coordinate?)"))
 
     # start feasibility: a path-scope require term must hold at the fixed start pose
-    ctx = _ctx(sp, th0, np.zeros(1), body, Source(snap, "exact", dtype=f64), approach, hold, allow)
+    ctx = _ctx(sp, th0, np.zeros(1), body, Source(snap, "exact", device=sp.device, dtype=f64), approach, hold, allow)
     for t in checked:
         if t.role == "require" and (t.scope == "path" or (not isinstance(t.scope, str) and t.scope[0] == 0.0)):
             v = float(violation(residual(ctx, t)[0], t.shape, t.args.get("sigma_accept", t.sigma))[0])

@@ -243,21 +243,30 @@ def astar_paths(snap, p0, pg, inflate, n, cfg, deadline=math.inf):
     lo, hi = np.maximum(np.minimum(s, g) - m, 0), np.minimum(np.maximum(s, g) + m + 1, shape)
     lo[2], hi[2] = 0, shape[2]
     sub = occ[lo[0]:hi[0], lo[1]:hi[1], lo[2]:hi[2]]
-    C = org + (np.stack(np.meshgrid(*[np.arange(a, b) for a, b in zip(lo, hi)], indexing="ij"), -1) + 0.5) * res
     cost = np.where(sub, cfg["astar_block_cost"], 1.0)
-    # the hand may legitimately start or end next to objects: those surroundings are not blocked for seeding
-    cost[(np.linalg.norm(C - p0, axis=-1) < inflate + res) | (np.linalg.norm(C - pg, axis=-1) < inflate + res)] = 1.0
+    fast = cfg.get("gpu_trace", False)
+    if fast:
+        from .fast_search import astar, adjust_corridor
+        adjust_corridor(cost, np.stack((p0, pg)), org, lo, res, inflate + res, 0.0, True)
+    else:
+        C = org + (np.stack(np.meshgrid(*[np.arange(a, b) for a, b in zip(lo, hi)], indexing="ij"), -1) + 0.5) * res
+        cost[(np.linalg.norm(C - p0, axis=-1) < inflate + res) | (np.linalg.norm(C - pg, axis=-1) < inflate + res)] = 1.0
     paths = []
-    for _ in range(n):
+    for i in range(n):
         if time.perf_counter() >= deadline:
             break
-        cells = _astar(cost, s - lo, g - lo, cfg["astar_weight"], cfg["astar_max_expand"])
+        args = cost, s - lo, g - lo, cfg["astar_weight"], cfg["astar_max_expand"]
+        cells = astar(*args, shell_bound=(i > 0)) if fast else _astar(*args)
         if cells is None:
             break
         pts = np.vstack([p0, org + (cells[1:-1] + lo + 0.5) * res, pg])
         paths.append(pts)
-        d, _ = cKDTree(pts).query(C.reshape(-1, 3))
-        cost = cost + cfg["astar_div_cost"] * (d.reshape(cost.shape) < cfg["astar_div_radius"])
+        if i + 1 < n:
+            if fast:
+                adjust_corridor(cost, pts, org, lo, res, cfg["astar_div_radius"], cfg["astar_div_cost"], False)
+            else:
+                d, _ = cKDTree(pts).query(C.reshape(-1, 3))
+                cost = cost + cfg["astar_div_cost"] * (d.reshape(cost.shape) < cfg["astar_div_radius"])
     return paths
 
 

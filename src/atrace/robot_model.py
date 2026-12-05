@@ -242,6 +242,8 @@ class RobotModel:
     def points_world(self, q, groups=None):
         """Collision sample points for configs q -> (N,M,3) (all bodies concatenated)."""
         R, P = self.fk(q)
+        if (samples := getattr(self, "_collision_samples", None)) is not None and samples.points is self.points:
+            return samples(R, P, groups)
         out = []
         for bi, pts in enumerate(self.points.local):
             if len(pts) == 0:

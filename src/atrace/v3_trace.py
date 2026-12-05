@@ -25,8 +25,11 @@ from .ucs_r1_placement import ArmStrokeCheck
 class _BoxChecker(Checker):
     boxes = ()
 
-    def point_clearance(self, P, *args, **kw):
-        dist = super().point_clearance(P, *args, **kw)
+    def point_clearance(self, P, exclude=(), ignore_box=None, exact=True, unknown=True):
+        if getattr(self.near, "gpu", None) is not None:
+            return self.near.gpu.query(self.near, P, exclude, ignore_box, free_near=self.free_near,
+                                       unknown=unknown, lookup=True, exact=exact, boxes=self.boxes)
+        dist = super().point_clearance(P, exclude, ignore_box, exact=exact, unknown=unknown)
         for lo, hi in self.boxes:
             delta = np.maximum(lo - P, P - hi)
             box_dist = np.linalg.norm(delta.clip(min=0), axis=-1) + np.minimum(delta.max(axis=-1), 0)
@@ -40,6 +43,11 @@ class _V3Transit(TraceMotion):
         snap = build_snapshot(self.h, version_key=self.h.motion_v3.box_revision)
         if not ck.boxes:
             return snap
+        key = (snap.version, self.h.motion_v3.box_revision)
+        reuse = "gpu_trace" in getattr(self.h, "turbo_parts", ())
+        previous = getattr(self, "_box_snapshot", None)
+        if reuse and previous is not None and previous[0] == key:
+            return previous[1]
         occ, labels = snap.occ.copy(), snap.labels.copy()
         for lo, hi in ck.boxes:
             a = np.maximum(self.h.scene.index(lo), 0)
@@ -47,7 +55,10 @@ class _V3Transit(TraceMotion):
             if np.all(a < b):
                 region = tuple(slice(i, j) for i, j in zip(a, b))
                 occ[region], labels[region] = True, 0
-        return replace(snap, occ=occ, labels=labels, unknown=snap.unknown & ~occ)
+        merged = replace(snap, occ=occ, labels=labels, unknown=snap.unknown & ~occ)
+        if reuse:
+            self._box_snapshot = (key, merged)
+        return merged
 
     def look_unseen(self, at, approach=None):
         return False    # Astra owns every camera motion

@@ -191,6 +191,30 @@ def explore(name, J, theta, budget_evals, gen, cfg):
     method = EXPLORERS[name](theta, A, c, S)
     best, best_J = theta.clone(), theta.new_full((M,), math.inf)
     rows = torch.arange(M, device=theta.device)
+    if name == "mppi" and getattr(J, "graph_stats", None) is not None and budget_evals // S > 1:
+        from .cuda_step import CudaStep
+
+        def step(mean, best, best_J, z):
+            method.mean = mean
+            X = method.propose(z)
+            Jb = J(X.reshape(M * S, D)).reshape(M, S)
+            j, i = Jb.min(1)
+            better = j < best_J
+            method.update(z, X, Jb)
+            return method.mean, torch.where(better[:, None], X[rows, i], best), torch.where(better, j, best_J)
+
+        iters = budget_evals // S
+        # Keep the original generator and each call's exact shape (CPU normals
+        # can differ if a draw is reshaped). Transfer the stack once per level.
+        noise = torch.stack([torch.randn((M, S, D), generator=gen, dtype=theta.dtype, device=gen.device)
+                             for _ in range(iters)]).to(theta.device)
+        noise[:, :, 0] = 0
+        run = CudaStep(step, J)
+        mean = theta
+        with torch.no_grad():
+            for z in noise.unbind():
+                mean, best, best_J = run(mean, best, best_J, z)
+        return best
     with torch.no_grad():
         for _ in range(budget_evals // S):
             z = torch.randn((M, S, D), generator=gen, device=gen.device, dtype=theta.dtype).to(theta.device)
@@ -244,7 +268,7 @@ def _lbfgs(J, theta, iters, c):
     rho = theta.new_zeros(M, h)                  # 0 marks an empty slot, which drops out of the recursion
     x = theta.detach().clone()
     f, g = _value_grad(J, x)
-    for _ in range(iters):
+    def step(x, f, g, Sh, Yh, rho):
         q, a = g.clone(), []
         for i in range(h - 1, -1, -1):           # newest pair is last
             a.append(rho[:, i] * (Sh[:, i] * q).sum(1))
@@ -272,7 +296,12 @@ def _lbfgs(J, theta, iters, c):
         Sh = torch.where(keep[:, None, None], torch.cat([Sh[:, 1:], s[:, None]], 1), Sh * found[:, None, None])
         Yh = torch.where(keep[:, None, None], torch.cat([Yh[:, 1:], y[:, None]], 1), Yh * found[:, None, None])
         rho = torch.where(keep[:, None], torch.cat([rho[:, 1:], (1.0 / sy)[:, None]], 1), rho * found[:, None])
-        x, f, g = x_new, f_new, g_new
+        return x_new, f_new, g_new, Sh, Yh, rho
+    if getattr(J, "graph_stats", None) is not None and iters > 1:
+        from .cuda_step import CudaStep
+        step = CudaStep(step, J)
+    for _ in range(iters):
+        x, f, g, Sh, Yh, rho = step(x, f, g, Sh, Yh, rho)
     return x
 
 

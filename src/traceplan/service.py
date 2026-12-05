@@ -36,12 +36,32 @@ class TraceService:
         self.cfg = {**CFG, **(cfg or {})}
         self.scfg = {**SEARCH, **self.cfg["search"]}
         self.device = torch.device(self.cfg["device"])
+        if self.cfg.get("gpu_trace"):
+            from .fast_search import warmup
+            warmup()
+            self.scfg["gpu_trace"] = True
         self.log_dir = None if log_dir is None else Path(log_dir)
+
+    def warmup(self):
+        """Prime CUDA search libraries before the episode clock; write no episode records."""
+        if not self.cfg.get("gpu_trace") or self.device.type != "cuda" or getattr(self, "_warmed", False):
+            return
+        from .scene import device_snapshot
+        from .synthetic import make_request, standard_scenes, trivial_arm_check
+        scene = standard_scenes()["S2"]
+        snap = device_snapshot(scene["snap"], self.device)
+        req = make_request(scene, budget_ms=60_000)
+        _Plan(self, req, snap, trivial_arm_check, None, time.perf_counter(), seed_globals=False).run()
+        torch.cuda.synchronize(self.device)
+        self._warmed = True
 
     def plan(self, request, snapshot, arm_check, ik_check=None):
         t0 = time.perf_counter()
         exact = PlanExactCache(snapshot) if self.cfg.get("cache_exact_queries") else None
         local_snapshot = exact.snapshot() if exact is not None else snapshot
+        if self.cfg.get("gpu_trace") and self.device.type == "cuda":
+            from .scene import device_snapshot
+            local_snapshot = device_snapshot(local_snapshot, self.device)
         resp = _Plan(self, request, local_snapshot, arm_check, ik_check, t0).run()
         if exact is not None:
             resp.stats.update(exact_cache_hits=exact.hits, exact_cache_misses=exact.misses)
@@ -92,17 +112,19 @@ def _jsonable_test(d):
 class _Plan:
     """State of one plan call."""
 
-    def __init__(self, svc, req, snap, arm_check, ik_check, t0):
+    def __init__(self, svc, req, snap, arm_check, ik_check, t0, seed_globals=True):
         self.svc, self.req, self.snap, self.arm, self.ik = svc, req, snap, arm_check, ik_check
         self.cfg, self.dev, self.n_dense = svc.scfg, svc.device, svc.cfg["n_dense"]
         self.deadline = t0 + req.budget_ms / 1e3
-        np.random.seed(req.seed % 2 ** 32)
-        torch.manual_seed(req.seed)
+        if seed_globals:
+            np.random.seed(req.seed % 2 ** 32)
+            torch.manual_seed(req.seed)
         self.rng = np.random.default_rng(req.seed)
         self.gen = torch.Generator().manual_seed(req.seed)       # CPU draws: identical noise on any device
         self.stats = {"stage": None, "certify_ms": 0.0, "evals": 0, "seeds": 0, "levels_run": 0,
                       "candidates_tried": 0, "budget_exhausted": False}
         self.failed_certificates = {} if svc.cfg.get("certify_seed_first") else None
+        self.zone_cache = {} if self.cfg.get("gpu_trace") else None
         self.dropped = []                                         # ends that left before any search, and why
         self.start = {"R": np.asarray(req.start_R, float), "p": np.asarray(req.start_p, float)}
         self.levels = [dict(L, K=k) for L, k in zip(LEVELS, self.cfg["k_schedule"])]
@@ -113,6 +135,8 @@ class _Plan:
 
     # ------------------------------------------------------------------ compile
     def group_clear(self, t, pose):
+        if self.zone_cache is not None:
+            return self.cached_group_clear(t, pose)
         b = self.req.bodies
         sel = np.ones(len(b.radii), bool) if t.args["body"] == "all" else b.groups == GROUPS.index(t.args["body"])
         if not sel.any():
@@ -120,6 +144,29 @@ class _Plan:
         x = b.centers[sel] @ pose["R"].T + pose["p"]
         d = field_distance(self.snap, t.args.get("field"), x) if t.prim == "clearance" else x[:, 2] - t.args["z"]
         return float((d - b.radii[sel]).min())
+
+    def cached_group_clear(self, t, pose):
+        """One batch of exact field queries for all groups sharing this pose and field in this request."""
+        body, spheres = t.args["body"], self.req.bodies
+        field = t.args.get("field") or {}
+        geometry = (tuple(field.get("exclude", ())), field.get("only"), bool(field.get("unknown")))
+        key = (t.prim, t.args.get("z"), geometry, body == "all", pose["R"].tobytes(), pose["p"].tobytes())
+        if key not in self.zone_cache:
+            groups = [("all", np.arange(len(spheres.radii)))] if body == "all" else [
+                (g, np.flatnonzero(spheres.groups == i)) for i, g in enumerate(GROUPS)]
+            groups = [(g, ids) for g, ids in groups if len(ids)]
+            minima = {}
+            if groups:
+                # Keep the original group-wise matrix multiplies, concatenate only
+                # their query rows, and publish one scalar per original reduction.
+                x = np.concatenate([spheres.centers[ids] @ pose["R"].T + pose["p"] for _, ids in groups])
+                d = field_distance(self.snap, field, x) if t.prim == "clearance" else x[:, 2] - t.args["z"]
+                offset = 0
+                for g, ids in groups:
+                    minima[g] = float((d[offset:offset + len(ids)] - spheres.radii[ids]).min())
+                    offset += len(ids)
+            self.zone_cache[key] = minima
+        return self.zone_cache[key].get(body)
 
     def program(self, terms, end):
         """Start/end clearances on the clearance terms (the zone rule), then fusion."""
@@ -187,7 +234,8 @@ class _Plan:
     def objective(self, c, K):
         sp = SE3Spline(self.start["R"], self.start["p"], c.R, c.p, K, pin_end=True, device=self.dev)
         return Objective(c.program, self.snap, self.req.bodies, sp, self.start, c.end(), self.dev,
-                         self.cfg["n_eval"], self.req.margins, self.cfg["hard"], self.levels, flags=c.flags), sp
+                         self.cfg["n_eval"], self.req.margins, self.cfg["hard"], self.levels, flags=c.flags,
+                         graph_stats=self.stats if self.cfg.get("gpu_trace") and self.dev.type == "cuda" else None), sp
 
     def certify(self, obj, th, c):
         t = time.perf_counter()
@@ -267,8 +315,9 @@ class _Plan:
             p_t = ent.keypoint("top_center" if fe["relation"] == "above" else "centroid") + [0, 0, fe.get("height", 0)]
             prog, _ = self.program(list(req.terms), None)
             R_t, a_t = self.start["R"], None
+        test_device = self.dev if self.cfg.get("gpu_trace") else "cpu"
         found = run_program_tests(prog, snap, lambda: SE3Spline(self.start["R"], self.start["p"], R_t, p_t, 4, False,
-                                                                device="cpu", dtype=torch.float64),
+                                                                device=test_device, dtype=torch.float64),
                                   req.bodies, self.rng, a_t)
         if found:
             return self.resp("program_error", findings=found)

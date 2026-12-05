@@ -65,11 +65,24 @@ def _reuse_ik(check, rm, finger):
 class DeviceESDF:
     """Gather the native exact EDT by voxel; Checker still refines close samples with its exact NearField."""
 
-    def __init__(self, device):
+    def __init__(self, device, gpu_transform=True):
         self.device = torch.device(device)
+        self.gpu_transform = gpu_transform
         self.recent = deque(maxlen=4)
+        self.lock = threading.RLock()
 
     def field(self, scene, exclude, include_unknown):
+        with self.lock:
+            field = self._field(scene, exclude, include_unknown)
+            ready = getattr(field, "_edt_ready", None)
+            if ready is not None:
+                stream = torch.cuda.current_stream(self.device)
+                if stream != ready[0]:
+                    stream.wait_event(ready[1])
+                    field.record_stream(stream)
+            return field
+
+    def _field(self, scene, exclude, include_unknown):
         # SceneMap._touch clears both the native and device entries together, including
         # after the temporary target labelling used inside V3Motion._transit.
         key = ("turbo_device_esdf", self.device, tuple(sorted(exclude)), bool(include_unknown))
@@ -82,7 +95,14 @@ class DeviceESDF:
                 if res == scene.res and np.array_equal(mask, occupied):
                     break
             else:
-                device_field = torch.as_tensor(scene.esdf_from(occupied), device=self.device)
+                if self.gpu_transform and self.device.type == "cuda":
+                    from traceplan.gpu_edt import edt_tensor
+                    mask = torch.as_tensor(occupied, device=self.device)
+                    device_field = edt_tensor(mask, scene.res, empty=not occupied.any())
+                    stream = torch.cuda.current_stream(self.device)
+                    device_field._edt_ready = (stream, stream.record_event())
+                else:
+                    device_field = torch.as_tensor(scene.esdf_from(occupied), device=self.device)
                 self.recent.appendleft((scene.res, occupied, device_field))
             scene._cache[key] = device_field
         return scene._cache[key]
@@ -142,17 +162,22 @@ def _seed_watchdog(deadline):
 class SeedPlanner(Planner):
     """One local planner for one seed attempt; relaxation never leaks into the episode planner."""
 
-    def __init__(self, source, deadline):
+    def __init__(self, source, deadline, gpu_trace=False):
         checker = copy(source.ck)
         # Native near-field preparation updates multiple cache fields. A timeout
         # must never expose a half-built seed cache to certification or execution.
         if hasattr(checker, "near"):
             checker.near = copy(checker.near)
             # Large-query compilation belongs outside the seed's hard wall-clock deadline.
-            checker.near.use_cell_candidates = False
+            if not gpu_trace:
+                checker.near.use_cell_candidates = False
             checker.near._struct = checker.near._struct.copy()
-        super().__init__(checker, rng=source.rng, log=source.log)
+        # An expired GPU attempt must also leave the episode's random stream intact.
+        rng = copy(source.rng) if gpu_trace else source.rng
+        super().__init__(checker, rng=rng, log=source.log)
         self.deadline = deadline
+        self.gpu_trace = gpu_trace
+        self.batch_size = 64 if gpu_trace else 4
         self.checked_path = None
 
     def path_ok(self, path, margins, exclude=(), finger=.04, max_step=.03):
@@ -161,10 +186,12 @@ class SeedPlanner(Planner):
         # original set of samples and both start/goal margin relaxations.
         _check(self.deadline)
         dense = densify(path, max_step)
-        for start in range(0, len(dense), 4):
+        for start in range(0, len(dense), self.batch_size):
             _check(self.deadline)
-            group = dense[start:start+4]
+            group = dense[start:start + self.batch_size]
             good, _, _ = self._check_dense(group, margins, exclude, finger)
+            if self.gpu_trace:
+                _check(self.deadline)
             if not good:
                 return False, None, dense
         return True, None, dense
@@ -200,7 +227,7 @@ def _bounded_add_seeds(tm, ends, finger, seed_goal, goal_near):
     goals = [g for _, g in pairs]
     q0 = h.rb.q()[:7]
     # Reserve a small tail for turning any checked joint path into a TRACE seed.
-    planner = SeedPlanner(h.planner, deadline - .025)
+    planner = SeedPlanner(h.planner, deadline - .025, gpu_trace="gpu_trace" in getattr(h, "turbo_parts", ()))
     path, how, prepared = None, "seed_deadline", None
     try:
         with _seed_watchdog(deadline):
@@ -225,6 +252,8 @@ def _bounded_add_seeds(tm, ends, finger, seed_goal, goal_near):
         prepared = None
     if prepared is not None:
         end.q_path, end.p_path, end.R_path = prepared
+        if planner.gpu_trace and how != "seed_deadline":
+            h.planner.rng.bit_generator.state = planner.rng.bit_generator.state
     elapsed = time.perf_counter() - started
     h.timing["plan"] = h.timing.get("plan", 0.) + elapsed
     h.log("trace_seed", how=how, ok=path is not None, seconds=round(elapsed, 4))
@@ -236,13 +265,25 @@ def setup_turbo_planning(harness, motion):
     if "dedup_ends" in parts:
         tm.adapt_ik_check = _reuse_ik
         tm.svc_cfg["lazy_first_end"] = True
-    if "seed_cap" in parts:
+    if "gpu_trace" in parts:
+        from .v3_turbo_kinematics import CollisionSamples
+        from .v3_turbo_rollout import install_fused_rollout
+        harness.rm._collision_samples = CollisionSamples(harness.rm.points)
+        install_fused_rollout(harness.cm)
+    if "seed_cap" in parts or "gpu_trace" in parts:
         tm.add_seeds = MethodType(_bounded_add_seeds, tm)
         tm.svc_cfg["certify_seed_first"] = True
     if "no_trace_io" in parts:
         tm.svc_cfg["dump_replay"] = bool(getattr(harness, "trace_dump_snapshots", False))
-    if "gpu_esdf" in parts:
-        harness.scene.device_esdf = DeviceESDF(tm.svc_cfg["device"])
+    if "gpu_trace" in parts:
+        from .v3_turbo_gpu_near import GPUNearField
+        tm.svc_cfg.update(gpu_trace=True, cache_exact_queries=True)
+        device = torch.device(tm.svc_cfg["device"])
+        if device.type == "cuda":
+            harness.scene.device_esdf = DeviceESDF(device)
+            harness.checker.near.gpu = GPUNearField(device)
+    elif "gpu_esdf" in parts:
+        harness.scene.device_esdf = DeviceESDF(tm.svc_cfg["device"], gpu_transform=False)
         harness.checker.near.query_workers = 4
         harness.checker.near.use_cell_candidates = True
         tm.svc_cfg["cache_exact_queries"] = True

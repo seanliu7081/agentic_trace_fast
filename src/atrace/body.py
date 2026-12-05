@@ -118,7 +118,7 @@ class ControllerModel:
         dq += ((np.eye(7) - Jp @ J) @ (c["null_gain"] * (Qref - Q))[..., None])[..., 0]
         return np.clip(Q + dq, lo, hi)
 
-    def rollout(self, q0, R, p, q_ref):
+    def rollout(self, q0, R, p, q_ref, *, reference=False):
         """Joint configurations the controller reaches along the pose path: DLS warm-started from the previous
         configuration (sequentially on every stride-th sample, which keeps the branch), interpolated between them
         and refined together. Returns (q (N,7), err_p (N,), err_r (N,))."""
@@ -128,6 +128,10 @@ class ControllerModel:
         lim = self.rm.limits[:7]
         lo = np.minimum(self.lo, np.maximum(lim[:, 0] + 0.001, q0_7 - 1e-4))
         hi = np.maximum(self.hi, np.minimum(lim[:, 1] - 0.001, q0_7 + 1e-4))
+        if not reference and getattr(self, "_fused_rollout", None) is not None:
+            fused = self._fused_rollout(q0_7, R, p, q_ref, keys, lo, hi)
+            if fused is not None:
+                return fused
         q = np.clip(q0_7, lo, hi)[None]
         Qk = []
         for k in keys:
@@ -174,8 +178,11 @@ def make_arm_check(h, margins, zone, finger=0.04, cfg=ARM):
     m_arm = margins["guard"]["arm"] + tv + margins["perception"]
     m_plane = margins["guard_plane"]["arm"] + tv
 
-    def arm_check(R, p, s, q_ref):
-        Q, ep, er = cm.rollout(q0, R, p, q_ref)
+    def arm_check(R, p, s, q_ref, *, reference=False):
+        if reference:
+            Q, ep, er = cm.rollout(q0, R, p, q_ref, reference=True)
+        else:
+            Q, ep, er = cm.rollout(q0, R, p, q_ref)
         W = rm.points_world(rm.full_q(Q, finger), groups=[0])
         Cw = ck.point_clearance(W, held, unknown=False) - pr      # observed geometry: the hard check
         c = Cw.min(1)
@@ -196,8 +203,16 @@ def make_arm_check(h, margins, zone, finger=0.04, cfg=ARM):
             gap = np.minimum(Q - cm.lo, cm.hi - Q)
             at_lim = gap.min(1) < cfg["at_limit"]
         jump = np.r_[False, np.abs(np.diff(Q, axis=0)).max(1) > cfg["dq_max"]]
-        close = ((c < _zone_need(m_arm, c, p, zone, end_floor=margins["guard"]["arm"]))
-                 | (cpl < _zone_need(m_plane, cpl, p, zone, end_floor=margins["guard_plane"]["arm"])))
+        need = _zone_need(m_arm, c, p, zone, end_floor=margins["guard"]["arm"])
+        plane_need = _zone_need(m_plane, cpl, p, zone, end_floor=margins["guard_plane"]["arm"])
+        if not reference and getattr(cm, "_fused_rollout", None) is not None:
+            # A rounding-size perturbation must never change a hard arm/plane or joint decision.
+            joint_boundary = gap.min(1) if retreat else gap.min(1) - cfg["at_limit"]
+            boundaries = (c - need, cpl - plane_need, joint_boundary, ep - cfg["err_p"],
+                          er - cfg["err_r"], np.abs(np.diff(Q, axis=0)) - cfg["dq_max"])
+            if any(np.any(np.abs(distance) < 1e-10) for distance in boundaries):
+                return arm_check(R, p, s, q_ref, reference=True)
+        close = (c < need) | (cpl < plane_need)
         bad = unreach | at_lim | jump | close
         slack = np.minimum(np.minimum(c, cu) - margins["guard"]["arm"] - margins["perception"],
                            cpl - margins["guard_plane"]["arm"])

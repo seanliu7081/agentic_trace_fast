@@ -1,4 +1,4 @@
-# Local environment (.venv, third_party and artifacts are symlinks into the CP-5 checkout) and caches
+# Local environment (third_party and artifacts link to the CP-5 checkout) and caches
 .venv
 .venv*/
 third_party

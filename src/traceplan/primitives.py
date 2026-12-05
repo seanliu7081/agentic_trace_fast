@@ -61,10 +61,12 @@ class Source:
         return lambda x: f((x - t) @ Rz)
 
     def value(self, key):
-        gf = self.snap.__dict__.setdefault("_trace_cache", {}).setdefault(
-            ("value", key, str(self.device), self.dtype),
-            GridField(np.asarray(self.snap.meta[key], np.float32), self.snap.origin, self.snap.res, self.device,
-                      self.dtype))
+        cache = self.snap.__dict__.setdefault("_trace_cache", {})
+        cache_key = ("value", key, str(self.device), self.dtype)
+        if cache_key not in cache:
+            cache[cache_key] = GridField(np.asarray(self.snap.meta[key], np.float32), self.snap.origin, self.snap.res,
+                                         self.device, self.dtype)
+        gf = cache[cache_key]
         if self.xf is None:
             return gf
         Rz, t = self.xf
@@ -129,14 +131,11 @@ class EvalContext:
             self._near[which, zone] = (self.p - (self.p0 if which == "s" else self.pe)).norm(dim=-1) < zone
         return self._near[which, zone]
 
-    def _pl(self):
-        return np.nonzero(self.body.groups == GROUPS.index("payload"))[0]
-
     def point(self, name):
         if name == "eef":
             return self.p
-        pl = self._pl()
-        if len(pl) == 0:
+        pl, pl_np = self.body.sel("payload")
+        if len(pl_np) == 0:
             return self.p.new_zeros(1, 1, 3)
         c, r = self.body.c[pl], self.body.r[pl]
         if name == "payload.base":
@@ -220,7 +219,10 @@ def _spheres(ctx, a):
 
 def clearance(ctx, a):
     idx, idx_np = _spheres(ctx, a)
-    x, r = ctx.x.index_select(2, idx), ctx.body.r[idx]
+    if a.get("all_spheres"):
+        x, r = ctx.x, ctx.body.r
+    else:
+        x, r = ctx.x.index_select(2, idx), ctx.body.r[idx]
     spec = a.get("field") or {}
     m = ctx.zone_margin(a["margin"], a)
     res = m + r - ctx.src.field(spec)(x)
@@ -231,14 +233,18 @@ def clearance(ctx, a):
                 continue
             phi_x = ctx.src.field({**spec, "exclude": list(spec.get("exclude", ())) + [e["entity"]]})(x)
             alt = torch.maximum(m + r - phi_x, 0.001 + r - ctx.src.field({"only": e["entity"]})(x))
-            sel = ctx.near("e", e.get("zone", ZONE))[..., None] & torch.as_tensor(g, device=x.device)
+            sel = ctx.near("e", e.get("zone", ZONE))[..., None] & ctx.src.const(g).bool()
             res = torch.where(sel, alt, res)
     return res
 
 
 def plane_clearance(ctx, a):
     idx, _ = _spheres(ctx, a)
-    return ctx.zone_margin(a["margin"], a) + ctx.body.r[idx] - (ctx.x[..., 2].index_select(2, idx) - a["z"])
+    if a.get("all_spheres"):
+        z, r = ctx.x[..., 2], ctx.body.r
+    else:
+        z, r = ctx.x[..., 2].index_select(2, idx), ctx.body.r[idx]
+    return ctx.zone_margin(a["margin"], a) + r - (z - a["z"])
 
 
 def distance_band(ctx, a):

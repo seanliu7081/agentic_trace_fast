@@ -96,11 +96,13 @@ class Harness(ContactMixin, LrlMixin, UCSMixin):
         #             (contact.py); System 1 judges the result.
         #   "lrl":    v2, with the learned contact layer of LRL_PLAN.md (lrl.py): each part named in lrl_parts takes
         #             the place of v2's code for its step; with no part it is v2.
-        assert placement in ("ladder", "v1", "v2", "unified", "lrl", "ucs", "ucs_r1", "portal", "v3_trace", "v3_fast", "v3_turbo"), placement
+        assert placement in ("ladder", "v1", "v2", "unified", "lrl", "ucs", "ucs_r1", "portal", "v3_trace", "v3_fast", "v3_turbo", "v3_turbo_gpu"), placement
         assert in_release in (None, "drop", "place"), in_release
         self.placement = placement
-        if placement == "v3_turbo":
-            from .v3_turbo_protocol import parse_turbo_parts
+        if placement in ("v3_turbo", "v3_turbo_gpu"):
+            from .v3_turbo_protocol import GPU_TURBO_PARTS, parse_turbo_parts
+            if turbo_parts is None and placement == "v3_turbo_gpu":
+                turbo_parts = GPU_TURBO_PARTS
             self.turbo_parts = parse_turbo_parts(turbo_parts)
             self.trace_dump_snapshots = trace_dump_snapshots
         if placement == "v3_fast":
@@ -4902,7 +4904,7 @@ class Harness(ContactMixin, LrlMixin, UCSMixin):
         self.save_img("head0", head.rgb)
         self.build_scene(head)
         self.frames = [head, wrist]
-        if self.placement == "v3_turbo":
+        if self.placement in ("v3_turbo", "v3_turbo_gpu"):
             from .v3_turbo_trace import run_v3_turbo
             return run_v3_turbo(self, head, wrist)
         if self.placement == "v3_fast":

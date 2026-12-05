@@ -130,7 +130,7 @@ def main():
     ap.add_argument("--no-render", action="store_true", help="with --video: record but skip the post-episode videos")
     ap.add_argument("--motion", choices=["trace", "v0", "cp5"], default="trace",
                     help="contact-free segments: TRACE search | TRACE contract with CP-5 seeds only | CP-5 planner")
-    ap.add_argument("--placement", choices=["ladder", "v1", "v2", "unified", "lrl", "ucs", "ucs_r1", "portal", "v3_trace", "v3_fast", "v3_turbo"], default="ladder",
+    ap.add_argument("--placement", choices=["ladder", "v1", "v2", "unified", "lrl", "ucs", "ucs_r1", "portal", "v3_trace", "v3_fast", "v3_turbo", "v3_turbo_gpu"], default="ladder",
                     help="putting the held object down: careful planner with the margin ladder | the same planner "
                          "ranking instead of rejecting (tier 3) | no planner: System 1 points, contact ends the "
                          "descent, System 1 judges the result (r1's mechanism) | unified: System 1 points, geometry "
@@ -145,7 +145,7 @@ def main():
     ap.add_argument("--turbo-parts", default=None,
                     help="v3_turbo features as a comma-separated list; none disables them all. Default: "
                          "dsl,anchors,local_grasp,dedup_ends,seed_cap,no_trace_io,gpu_esdf,contact_fast,fast_grip. "
-                         "Optional: depth_vis,backoff")
+                         "Optional: depth_vis,backoff,tilt_dsl,gpu_trace. v3_turbo_gpu also enables tilt_dsl,gpu_trace.")
     ap.add_argument("--trace-dump-snapshots", action="store_true",
                     help="with v3_turbo, write full TRACE request and map dumps for replay")
     ap.add_argument("--service-tier", choices=["default", "fast"], default="default")
@@ -182,7 +182,7 @@ def main():
                     help="evaluator: stop the episode as a failure when the policy asks for a model call beyond "
                          "this many")
     args = ap.parse_args()
-    native_v3 = args.placement in ("v3_trace", "v3_fast", "v3_turbo")
+    native_v3 = args.placement in ("v3_trace", "v3_fast", "v3_turbo", "v3_turbo_gpu")
     if native_v3:
         args.model = args.model or "gpt-6.2-astra"
         args.effort = args.effort or "high"
@@ -215,12 +215,13 @@ def main():
         minor = GPU_MINOR[args.gpu]
         os.environ["MUJOCO_EGL_DEVICE_ID"] = str(minor)
         os.environ["CUDA_VISIBLE_DEVICES"] = f"{args.gpu},{minor}" if args.gpu != minor else str(args.gpu)
-    if args.placement == "v3_turbo":
-        from atrace.v3_turbo_protocol import DEFAULT_TURBO_PARTS, parse_turbo_parts
+    if args.placement in ("v3_turbo", "v3_turbo_gpu"):
+        from atrace.v3_turbo_protocol import DEFAULT_TURBO_PARTS, GPU_TURBO_PARTS, parse_turbo_parts
         if args.turbo_parts is None:
-            args.turbo_parts = DEFAULT_TURBO_PARTS
+            args.turbo_parts = GPU_TURBO_PARTS if args.placement == "v3_turbo_gpu" else DEFAULT_TURBO_PARTS
         try:
-            parse_turbo_parts(args.turbo_parts)
+            if "gpu_trace" in parse_turbo_parts(args.turbo_parts):
+                os.environ.setdefault("TRITON_CACHE_MANAGER", "traceplan.scoped_cache:EpisodeCacheManager")
         except ValueError as exc:
             ap.error(str(exc))
     if args.placement == "v3_fast":
@@ -265,6 +266,16 @@ def main():
     (out / "args.json").write_text(json.dumps(vars(args), indent=1))
     seg = Sam3Segmenter(device="cuda:0")
     seg.load()
+    if args.placement in ("v3_turbo", "v3_turbo_gpu") and "gpu_trace" in parse_turbo_parts(args.turbo_parts):
+        from atrace.v3_turbo_rollout import warm_rollout
+        from traceplan.service import TraceService
+        from traceplan.scene import warm_gpu_geometry
+
+        started = time.perf_counter()
+        warm_rollout()
+        warm_gpu_geometry(args.trace_device)
+        TraceService({"device": args.trace_device, "gpu_trace": True}).warmup()
+        (out / "planning_warmup.json").write_text(json.dumps({"seconds": time.perf_counter() - started}))
     astra = AstraClient(out / "model", effort=args.effort, max_calls=args.max_calls,
                         service_tier=args.service_tier, **({"model": args.model} if args.model else {}))
     frames = []
@@ -398,7 +409,7 @@ def main():
         "motion": args.motion, "placement": args.placement, "safety": args.safety, "safety_cfg": safety_cfg, "lrl": lrl, "in_release": args.in_release,
         **({"fast_parts": sorted(h.fast_parts)} if args.placement == "v3_fast" else {}),
         **({"turbo_parts": sorted(h.turbo_parts), "service_tier": args.service_tier,
-            "trace_dump_snapshots": args.trace_dump_snapshots} if args.placement == "v3_turbo" else {}),
+            "trace_dump_snapshots": args.trace_dump_snapshots} if args.placement in ("v3_turbo", "v3_turbo_gpu") else {}),
         "status": status,
         "policy_finished": h.finished,
         "success": success, "success_step": success_step,

@@ -50,6 +50,9 @@ class Checker:
     def point_clearance(self, P, exclude=(), ignore_box=None, exact=True, unknown=True):
         """Clearance (m) of world points (...,3) to the scene (no point radius subtracted); unknown=False: unobserved
         space is not an obstacle."""
+        if getattr(self.near, "gpu", None) is not None:
+            return self.near.gpu.query(self.near, P, exclude, ignore_box, free_near=self.free_near,
+                                       unknown=unknown, lookup=True, exact=exact)
         P = np.asarray(P, float)
         shp = P.shape[:-1]
         flat = P.reshape(-1, 3)
@@ -65,11 +68,14 @@ class Checker:
         Q = np.atleast_2d(Q)
         qf = self.rm.full_q(Q[:, :7], finger)
         R, P = self.rm.fk(qf)
-        out = []
-        for bi, pts in enumerate(self.rm.points.local):
-            if len(pts):
-                out.append(P[:, bi, None, :] + np.einsum("nij,kj->nki", R[:, bi], pts))
-        W = np.concatenate(out, axis=1)
+        if (samples := getattr(self.rm, "_collision_samples", None)) is not None and samples.points is self.rm.points:
+            W = samples(R, P)
+        else:
+            out = []
+            for bi, pts in enumerate(self.rm.points.local):
+                if len(pts):
+                    out.append(P[:, bi, None, :] + np.einsum("nij,kj->nki", R[:, bi], pts))
+            W = np.concatenate(out, axis=1)
         att = None
         if self.attached is not None:
             Rs, ps = self.rm.site_pose(qf, R, P)

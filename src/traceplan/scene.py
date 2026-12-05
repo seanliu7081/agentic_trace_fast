@@ -49,6 +49,13 @@ def _cached(snap, key, make):
     return c[key]
 
 
+def device_snapshot(snap, device):
+    view = copy(snap)
+    view._trace_cache = _cache(snap)
+    view._grid_device = device
+    return view
+
+
 def field_mask(snap, exclude=(), only=None, unknown=False):
     ex = list(snap.label_of(exclude))
     if unknown:
@@ -58,37 +65,58 @@ def field_mask(snap, exclude=(), only=None, unknown=False):
     return m & (snap.labels == snap.entities[only].label) if only is not None else m
 
 
-def sdf_grid(snap, exclude=(), only=None, unknown=False):
+def sdf_grid(snap, exclude=(), only=None, unknown=False, tensor=False):
     """Conservative signed distance (m, float32) like CP-5's SceneMap.clearance: one voxel is subtracted outside."""
+    device = getattr(snap, "_grid_device", None)
+    key = ("sdf", tuple(sorted(exclude)), only, bool(unknown))
+    if device is not None:
+        def make_tensor():
+            from .gpu_edt import edt_tensor
+            mask = field_mask(snap, exclude, only, unknown)
+            if not mask.any():
+                return torch.full(mask.shape, CFG["open_air"], dtype=torch.float32, device=device)
+            m = torch.as_tensor(mask, device=device)
+            return torch.where(m, -edt_tensor(~m, empty=bool(mask.all())), edt_tensor(m) - 1) * snap.res
+        dev_key = key + (str(device),)
+        grid = _cached(snap, dev_key, make_tensor)
+        return grid if tensor else _cached(snap, dev_key + ("numpy",), lambda: grid.cpu().numpy())
     def make():
         m = field_mask(snap, exclude, only, unknown)
         if not m.any():                       # nothing of this kind in the scene: free everywhere
             return np.full(m.shape, CFG["open_air"], np.float32)
         return (np.where(m, -edt(~m), edt(m) - 1) * snap.res).astype(np.float32)
-    return _cached(snap, ("sdf", tuple(sorted(exclude)), only, bool(unknown)), make)
+    return _cached(snap, key, make)
 
 
 def blurred(grid, beta, res):
     """Gaussian-blurred copy for the coarse continuation levels (sigma = beta / res voxels)."""
     if beta <= 0:
         return grid
-    if CFG["device"] is None:
+    device = grid.device if torch.is_tensor(grid) else CFG["device"]
+    if device is None:
         return ndimage.gaussian_filter(grid, beta / res, mode="nearest", truncate=3.0)
     sigma = beta / res                        # scipy's kernel (radius int(3 sigma + 0.5)) and "nearest" border
     r = int(3.0 * sigma + 0.5)
-    x = torch.arange(-r, r + 1, device=CFG["device"], dtype=torch.float32)
+    x = torch.arange(-r, r + 1, device=device, dtype=torch.float32)
     k = torch.exp(-0.5 * (x / sigma) ** 2)
     k = (k / k.sum())[None, None]
-    g = torch.as_tensor(grid, device=CFG["device"])
+    g = torch.as_tensor(grid, device=device)
     for ax in range(3):
         h = g.movedim(ax, -1)
         g = F.conv1d(F.pad(h.reshape(-1, 1, h.shape[-1]), (r, r), mode="replicate"), k).reshape(h.shape).movedim(-1, ax)
-    return g.cpu().numpy()
+    return g if torch.is_tensor(grid) else g.cpu().numpy()
 
 
-def field_grid(snap, spec, beta=0.0):
+def field_grid(snap, spec, beta=0.0, tensor=False):
     spec = spec or {}
     key = (tuple(sorted(spec.get("exclude", ()))), spec.get("only"), bool(spec.get("unknown", False)))
+    device = getattr(snap, "_grid_device", None)
+    if device is not None:
+        if beta <= 0:
+            return sdf_grid(snap, *key, tensor=tensor)
+        dev_key = ("blur",) + key + (float(beta), str(device))
+        grid = _cached(snap, dev_key, lambda: blurred(sdf_grid(snap, *key, tensor=True), beta, snap.res))
+        return grid if tensor else _cached(snap, dev_key + ("numpy",), lambda: grid.cpu().numpy())
     return _cached(snap, ("blur",) + key + (float(beta),),
                    lambda: blurred(sdf_grid(snap, *key), beta, snap.res))
 
@@ -115,15 +143,19 @@ class GridField:
 def grid_field(snap, spec, beta, device, dtype=torch.float32):
     spec = spec or {}
     key = ("gf", tuple(sorted(spec.get("exclude", ()))), spec.get("only"), bool(spec.get("unknown", False)),
-           float(beta), str(device), dtype)
-    return _cached(snap, key, lambda: GridField(field_grid(snap, spec, beta), snap.origin, snap.res, device, dtype))
+           float(beta), str(device), dtype, str(getattr(snap, "_grid_device", None)))
+    return _cached(snap, key, lambda: GridField(field_grid(snap, spec, beta, tensor=True), snap.origin, snap.res, device, dtype))
 
 
 def trilinear_np(snap, grid, pts):
     """float64 trilinear value of a snapshot grid at points (N,3), border-clamped, open air above the top."""
     pts = np.asarray(pts, float).reshape(-1, 3)
     idx = (pts - np.asarray(snap.origin, float)) / snap.res - 0.5
-    val = ndimage.map_coordinates(grid.astype(np.float64), idx.T, order=1, mode="nearest")
+    # ndimage accumulates linear interpolation in double. Request that output
+    # directly so small certificate queries never cast the entire scene grid.
+    if getattr(snap, "_grid_device", None) is None:
+        grid = grid.astype(np.float64)
+    val = ndimage.map_coordinates(grid, idx.T, output=np.float64, order=1, mode="nearest")
     return np.where(pts[:, 2] >= snap.origin[2] + grid.shape[2] * snap.res, CFG["open_air"], val)
 
 
@@ -195,7 +227,12 @@ def coarse_occupancy(snap, inflate, res=0.02):
     `inflate` to occupied or unknown space or to the table plane: the A* seeding grid."""
     def make():
         obs = snap.occ | snap.unknown
-        d = (edt(obs) - 1) * snap.res if obs.any() else np.full(obs.shape, 1.0)
+        device = getattr(snap, "_grid_device", None)
+        if device is not None and obs.any():
+            from .gpu_edt import edt_tensor
+            d = ((edt_tensor(torch.as_tensor(obs, device=device)) - 1) * snap.res).cpu().numpy()
+        else:
+            d = (edt(obs) - 1) * snap.res if obs.any() else np.full(obs.shape, 1.0)
         n = np.maximum(np.round(np.array(snap.shape) * snap.res / res).astype(int), 1)
         c = [np.asarray(snap.origin)[i] + (np.arange(n[i]) + 0.5) * res for i in range(3)]
         C = np.stack(np.meshgrid(*c, indexing="ij"), -1).reshape(-1, 3)
@@ -219,3 +256,17 @@ def changed_inside(snap_old, snap_new, pts, radius):
     d, _ = cKDTree(np.asarray(pts, float).reshape(-1, 3)).query(centres, distance_upper_bound=radius
                                                                   + 0.87 * snap_new.res)
     return bool(np.isfinite(d).any())
+
+
+def warm_gpu_geometry(device):
+    """Initialize CUDA geometry kernels before the policy timer starts."""
+    if torch.device(device).type != "cuda":
+        return
+    from atrace.v3_turbo_gpu_near import warm_near
+    from .gpu_edt import edt_tensor
+    with torch.cuda.device(device):
+        # Only the next power-of-two span specializes the EDT kernel. These
+        # cover synthetic fixtures and any real snapshot dimension up to 256.
+        for span in (8, 16, 32, 64, 128, 256):
+            edt_tensor(torch.ones((span, 2, 2), device=device, dtype=torch.bool))
+        warm_near(device)

@@ -56,7 +56,8 @@ def _merge_key(t, a):
 
 class Objective:
     def __init__(self, program, snap, bodies, spline, start, end, device, n_eval=32, margins=None, hard="al",
-                 levels=LEVELS, dtype=torch.float32, flags=None):
+                 levels=LEVELS, dtype=torch.float32, flags=None, graph_stats=None):
+        self.graph_stats = graph_stats
         self.program, self.snap, self.bodies, self.spline = program, snap, bodies, spline
         self.terms = list(program.terms)
         self.start, self.end = start, end                     # numpy poses: {R, p} and {R, p, approach}
@@ -111,6 +112,8 @@ class Objective:
             a = {"idx": torch.cat([s[0] for s in sel]), "idx_np": np.concatenate([s[1] for s in sel]),
                  "margin": torch.cat([full(i, self.args[t.id]["margin"]) for i, t in enumerate(ts)]),
                  "zone": a0.get("zone", ZONE), "field": a0.get("field"), "z": a0.get("z")}
+            if self.graph_stats is not None and np.array_equal(a["idx_np"], np.arange(len(self.body.r))):
+                a["all_spheres"] = True
             for key in ("c_start", "c_end"):
                 if any(key in self.args[t.id] for t in ts):
                     a[key] = torch.cat([full(i, self.args[t.id].get(key, np.inf)) for i, t in enumerate(ts)])

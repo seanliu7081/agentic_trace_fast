@@ -9,14 +9,15 @@ import numpy as np
 
 from . import v3_fast_protocol as fast
 from . import v3_protocol as v3
-from .geometry import mat_to_quat_wxyz, quat_wxyz_to_mat, top_down_rotation
+from .geometry import mat_to_quat_wxyz, quat_wxyz_to_mat, rot_z, rotvec_to_mat, top_down_rotation
 from .llm import image_part, text_part
 from .v3_fast_depth import render_aligned_depth_validity
 
 ProtocolRepairError = v3.ProtocolRepairError
 DEFAULT_TURBO_PARTS = "dsl,anchors,local_grasp,dedup_ends,seed_cap,no_trace_io,gpu_esdf,contact_fast,fast_grip"
+GPU_TURBO_PARTS = DEFAULT_TURBO_PARTS + ",tilt_dsl,gpu_trace"
 _DEFAULTS = frozenset(DEFAULT_TURBO_PARTS.split(","))
-_PARTS = _DEFAULTS | {"depth_vis", "backoff"}
+_PARTS = _DEFAULTS | {"depth_vis", "backoff", "gpu_trace", "tilt_dsl"}
 _STATUS = {"exec": "execute", "meas": "measure", "done": "finish", "block": "blocked"}
 _CHECKPOINT = {"@obs": "observe", "@held": "held", "@rel": "released"}
 _ID = r"[^\s:+@|,=\[\]]{1,64}"
@@ -31,6 +32,9 @@ Each meas line is "id: ext|wrist u,v" to backproject a current material pixel (u
 
 Each ops line is ONE segment. T/C = transit/contact. "T x,y,z" and "C x,y,z" are absolute WORLD grip_site targets in metres. "T d dx,dy,dz" or "C d dx,dy,dz" displace from measured entry in world axes; "C a dx,dy,dz" is a contact approach. Optional orientation: omit or keep to hold orientation; down0 is vertical with initial jaw heading, down90 turns it +90 degrees about WORLD Z; q=w,x,y,z is an absolute unit right_hand quaternion. Transit envelope 1m/3.15rad; contact .08m/.5rad. Other ops: "close", "open", "wait N" (1..120).
 Separate 1..3 alternatives for the same local action with " | ". At line end use obj=name for the interacting object/fixture and optional @obs, @held or @rel to pause for visual review. These suffixes apply to the entire line. Stop on a physical interruption; the next batch can revise pending actions. Local arrival alone cannot certify task success. Prefer concise batches to repeated single waypoints."""
+_TILT = ('tiltAz,El or tiltAz,El,Yaw tilts downYaw (default Yaw=0) by El degrees '
+         '(0..180, 90=horizontal) toward WORLD azimuth Az (0=+X, 90=+Y); prefer down/tilt '
+         'and 1..3 "|" angle candidates when clearance is tight.')
 _ANCHORS = """Prefer s=exec to measure 0..8 current image points and execute bound motions in the SAME response. Read each material pixel from the current view. Unknown world coordinates alone call for an inline anchor. Use a separate s=meas only when the resulting evidence changes which action to take. For an absolute move, write "T @id+dx,dy,dz" or "C @id+dx,dy,dz". The target is the selected surface point plus this WORLD offset (each axis within 0.50m); choose grip_site offsets explicitly. Active anchors remain available throughout the batch. Reuse static destinations in capabilities.active_anchors directly and do not repeat them in meas. At handoff only anchors near successful nonempty closures expire. Unavailable dependent motions pause for a new pixel."""
 _LOCAL = """Stable close uses a local gap>2mm check (close gap>2 is explicit). Empty grasps interrupt immediately; a nonempty close can continue. Batch regular rigid transfers: pregrasp T, descend C, close gap>2, lift C, transfer T, lower C, open, retreat C @rel. Omit a routine @held after close; reserve @held/@obs for uncertain orientation or occlusion. Slip and obstacle guards still interrupt; review the release."""
 _JSON_LOCAL = """A settled close with a gap of at most 2mm interrupts as empty_grasp. A nonempty close can continue through lift, transfer, placement, open and retreat in the same batch. Reserve held/observe checkpoints for visual uncertainty."""
@@ -46,7 +50,7 @@ def parse_turbo_parts(value=None):
     parts = frozenset(x.strip() for x in value)
     if parts - _PARTS:
         raise ValueError(f"unknown turbo parts {sorted(parts - _PARTS)}")
-    return parts
+    return parts | {"dsl"} if "tilt_dsl" in parts else parts
 
 
 def harness_schema():
@@ -86,7 +90,7 @@ def _vector(token, size):
     return [_number(v) for v in axes]
 
 
-def _rotation(token, down0):
+def _rotation(token, down0, *, allow_tilt=True):
     if token == "keep":
         return None
     if token.startswith("down"):
@@ -94,6 +98,22 @@ def _rotation(token, down0):
         c, s = math.cos(angle), math.sin(angle)
         w, x, y, z = map(float, down0)
         return [c*w-s*z, c*x-s*y, c*y+s*x, c*z+s*w]
+    if allow_tilt and token.startswith("tilt"):
+        angles = token[4:]
+        if angles.startswith("(") and angles.endswith(")"):
+            angles = angles[1:-1]
+        fields = angles.split(",")
+        if len(fields) not in (2, 3):
+            raise ValueError("expected tiltAz,El or tiltAz,El,Yaw")
+        az_deg, el_deg, *jaw = map(_number, fields)
+        if not 0. <= el_deg <= 180.:
+            raise ValueError("tilt elevation must be in [0, 180] degrees")
+        az = math.radians(math.remainder(az_deg, 360.))
+        yaw = math.radians(math.remainder(jaw[0], 360.)) if jaw else 0.
+        axis = np.array([math.sin(az), -math.cos(az), 0.])
+        rotation = rotvec_to_mat(math.radians(el_deg) * axis) @ rot_z(yaw) @ quat_wxyz_to_mat(down0)
+        q = mat_to_quat_wxyz(rotation)
+        return (-q if np.dot(q, down0) < 0 else q).tolist()
     if token.startswith("q="):
         q = _vector(token[2:], 4)
         n = math.hypot(*q)
@@ -161,7 +181,7 @@ def _candidate(text, parts, down0):
     else:
         xyz = _vector(target, 3)
     candidate = dict(skill=skill, profile="transit" if cmd == "T" else "contact", xyz_m=xyz,
-                     quaternion_wxyz=_rotation(rot[0], down0) if rot else None)
+                     quaternion_wxyz=_rotation(rot[0], down0, allow_tilt="dsl" in parts) if rot else None)
     if "anchors" in parts:
         candidate.update(anchor_id=anchor, offset_xyz_m=offset)
     return candidate
@@ -251,6 +271,8 @@ class V3TurboProtocol(v3.V3Protocol):
         anchors = "anchors" in self.parts
         if "dsl" in self.parts:
             text = _DSL + ("\n" + _ANCHORS if anchors else "\nWith anchors disabled use s=meas for all measurements.")
+            if "tilt_dsl" in self.parts:
+                text = text.replace(" Transit envelope", " " + _TILT + " Transit envelope")
             if "local_grasp" in self.parts:
                 text += "\n" + _LOCAL
             return text
