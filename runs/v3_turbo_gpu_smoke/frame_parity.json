@@ -1,0 +1,38 @@
+[
+  {
+    "case": "t00/ep004",
+    "physical_gpu": 0,
+    "external": "bd8d8eb42e55c0355ff3ed469f58ad67e2f7a4e1c7c2ea2cb80e95df2973532a",
+    "wrist": "c49dc6eb3199f1bc0427d51a24489c8a0cf348fde923f61d824a0b76c95666e0"
+  },
+  {
+    "case": "t01/ep001",
+    "physical_gpu": 1,
+    "external": "34afbc660a55d1285557bb844a1f73ca91265ab633fc46cea12801529491392b",
+    "wrist": "6b6ac4e25c110ffcbe80a72a25875dcf209059662e1bfd335883ba5e12a4a93d"
+  },
+  {
+    "case": "t04/ep004",
+    "physical_gpu": 2,
+    "external": "1a1cb764696e9b34c9fee6e3a1db24f06378a236d509ea7339b41b108b38458b",
+    "wrist": "01c67d783128fe95a31cfa512a9c21c5dd93363d743f646319744dd377d6a980"
+  },
+  {
+    "case": "t05/ep000",
+    "physical_gpu": 3,
+    "external": "812f21105ed0a7d19e9ede0d2677642d3d1e92606ff40c481da08a9c0ba52c30",
+    "wrist": "dad2e6934675a0526706578ca777cc0256ecda9640a389189d580e12e96c0a40"
+  },
+  {
+    "case": "t06/ep001",
+    "physical_gpu": 4,
+    "external": "cbdd40b7b3b254b24574ff20152cf77751d6751898a997fc950165585f4d03ef",
+    "wrist": "14fe17bae47515572717b0dc634665f8b8fdd8efca9b7ab09ef7e2ad51f4675f"
+  },
+  {
+    "case": "t09/ep001",
+    "physical_gpu": 5,
+    "external": "95e914ce2d03e58a922a6ac0f32f043bcbb13521c832daf55a60bf4da6cd2d36",
+    "wrist": "c9591ad84bde27d73a7dc0524787bd8098728152f409ad1de07b4e7c5a955ef9"
+  }
+]

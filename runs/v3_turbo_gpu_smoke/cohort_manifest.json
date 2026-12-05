@@ -1,0 +1,179 @@
+{
+  "production_commit": "6b1a5fe",
+  "build": "228c79e7c7a1d46d",
+  "benchmark": "fe6a56bb37727e19def44122b5dae9691858725a",
+  "monitor": "scene-contact-v3",
+  "monitor_sha256": "49de4763804ed20a0a70babdddcb8d2b29e51803468584ed5eb8a94f038e8785",
+  "user_rule_sha256": "5c3825c1809a573cde9159da63d3c199d3778c9a183786ceb95ad0327db4699c",
+  "observer_sha256": "affebb923eb122edf53cee5f88b804739c87b4ea9eb1992987810195664a6ef7",
+  "episodes": [
+    {
+      "key": "t00/ep004",
+      "build": "228c79e7c7a1d46d",
+      "initial": [
+        "bd8d8eb42e55c0355ff3ed469f58ad67e2f7a4e1c7c2ea2cb80e95df2973532a",
+        "c49dc6eb3199f1bc0427d51a24489c8a0cf348fde923f61d824a0b76c95666e0"
+      ],
+      "state_hash": "27c343f6ecf5588b5d9fb78d23e445f0c6c23ef97cd03e1e8e33ccd7a6d31678",
+      "thresholds": {
+        "force_threshold_n": 1.0,
+        "displacement_threshold_m": 0.002,
+        "rotation_threshold_deg": 2.0,
+        "container_displacement_limit_m": 0.02,
+        "container_tilt_limit_deg": 5.0
+      },
+      "protocol_digest": "a007a16b0929b1a5f255ca132a9dfd8520f42542d303d7665bc1cb38d3c0ac68",
+      "actual_tiers": {
+        "default": 6
+      },
+      "physical_gpu": 0,
+      "artifact_sha256": {
+        "args.json": "084e57dbc352585883b708fbdaea98548c22bc4b3a84ca2dabc136557ee00819",
+        "summary.json": "dab462c38c7e995d2b56b880e49cde3f6deae0a9e36f706a227e5a37bd1cd38e",
+        "collision.json": "de80587b62f4fb0f4526171c81fd1f084aeae52e19ccf40f1b21ee690de47017",
+        "events.jsonl": "2cadc67230a91d53318438bb3b65991dbdc4feb7e0fcf7d246c77cd701e5690d",
+        "trace/trace.jsonl": "4b93e107a8869d2e1494942fc0a8ccef6d851a9242ca3740f7f1f82fea9c6a21"
+      }
+    },
+    {
+      "key": "t01/ep001",
+      "build": "228c79e7c7a1d46d",
+      "initial": [
+        "34afbc660a55d1285557bb844a1f73ca91265ab633fc46cea12801529491392b",
+        "6b6ac4e25c110ffcbe80a72a25875dcf209059662e1bfd335883ba5e12a4a93d"
+      ],
+      "state_hash": "d76b4146bf14f360d672c1df2fd20ca6ec9c617fc1a70cc91f51e76ae754dfe8",
+      "thresholds": {
+        "force_threshold_n": 1.0,
+        "displacement_threshold_m": 0.002,
+        "rotation_threshold_deg": 2.0,
+        "container_displacement_limit_m": 0.02,
+        "container_tilt_limit_deg": 5.0
+      },
+      "protocol_digest": "a007a16b0929b1a5f255ca132a9dfd8520f42542d303d7665bc1cb38d3c0ac68",
+      "actual_tiers": {
+        "default": 14
+      },
+      "physical_gpu": 1,
+      "artifact_sha256": {
+        "args.json": "7f0d220788ebb0456611a4f86ef1a3908f7766207d15eebb21cb43bdfce0102e",
+        "summary.json": "bc35d9caf87afc3222bfda7c1aed79c0d51239aaa964ff25b452f049b987263f",
+        "collision.json": "b062a37ef2870cb5f9e1e729d7b359a595c18605d7ebe73f3ba5a1fe6a7ef643",
+        "events.jsonl": "a2cb56bb5f6fa6f54c294e422e86dc8891e43f9c20d064d823a0f0d8af0a083d",
+        "trace/trace.jsonl": "a7129334b434530c5b6c7287c243a175d57fdd802ba4426b1d1f600d4db082e9"
+      }
+    },
+    {
+      "key": "t04/ep004",
+      "build": "228c79e7c7a1d46d",
+      "initial": [
+        "1a1cb764696e9b34c9fee6e3a1db24f06378a236d509ea7339b41b108b38458b",
+        "01c67d783128fe95a31cfa512a9c21c5dd93363d743f646319744dd377d6a980"
+      ],
+      "state_hash": "b4590e78b2a6c4ae7e63fca70eee91a45bfde3e22b3857cf41945fcf0a20f58d",
+      "thresholds": {
+        "force_threshold_n": 1.0,
+        "displacement_threshold_m": 0.002,
+        "rotation_threshold_deg": 2.0,
+        "container_displacement_limit_m": 0.02,
+        "container_tilt_limit_deg": 5.0
+      },
+      "protocol_digest": "a007a16b0929b1a5f255ca132a9dfd8520f42542d303d7665bc1cb38d3c0ac68",
+      "actual_tiers": {
+        "default": 24
+      },
+      "physical_gpu": 2,
+      "artifact_sha256": {
+        "args.json": "4d8357d35bf46b76acd67235cb4a12b380816a499d654750ded18437c9690043",
+        "summary.json": "682cd1ae050138645fd62356b525a087a707f8ad9b919a0f63c8e96d95200f0b",
+        "collision.json": "9643d045d8f75ef272d9f7eda67643d3d00f1c03af3c272aa2a6688c8fb09db3",
+        "events.jsonl": "1d5057550a78a62412dc8398c23753feaf529bb41fdfbafb93b3c8faeb6f6b23",
+        "trace/trace.jsonl": "892dbe005e6cffccf1cf89f3103cec2afcc8d9da642741805eb2f55353591178"
+      }
+    },
+    {
+      "key": "t05/ep000",
+      "build": "228c79e7c7a1d46d",
+      "initial": [
+        "812f21105ed0a7d19e9ede0d2677642d3d1e92606ff40c481da08a9c0ba52c30",
+        "dad2e6934675a0526706578ca777cc0256ecda9640a389189d580e12e96c0a40"
+      ],
+      "state_hash": "01cb948cebd06c7f9eb1966df53277043ec59f26fe6f4ab72c91c57c31c6574e",
+      "thresholds": {
+        "force_threshold_n": 1.0,
+        "displacement_threshold_m": 0.002,
+        "rotation_threshold_deg": 2.0,
+        "container_displacement_limit_m": 0.02,
+        "container_tilt_limit_deg": 5.0
+      },
+      "protocol_digest": "a007a16b0929b1a5f255ca132a9dfd8520f42542d303d7665bc1cb38d3c0ac68",
+      "actual_tiers": {
+        "default": 7
+      },
+      "physical_gpu": 3,
+      "artifact_sha256": {
+        "args.json": "99e952f7c2d6c24088bc0828f7dc81652de6f663b36c00328f04bf305619728f",
+        "summary.json": "077bd8df130a421169eb33d7236047d0b12f6a8e949e7b4b702235e39f51c82e",
+        "collision.json": "7acd7ec7be48bcfe6c4b7d586e96e1f2b909ac7518fed2990ef9f8629b5ded4e",
+        "events.jsonl": "24c50b877cde9bfbb5a7f6a0abe124bd8622d434dd8c3f4d81085c69125aec16",
+        "trace/trace.jsonl": "dee5bd48f37907a7d15d8b3708db0a6ad7f08659b723a6ed4dab1fdc30d217d1"
+      }
+    },
+    {
+      "key": "t06/ep001",
+      "build": "228c79e7c7a1d46d",
+      "initial": [
+        "cbdd40b7b3b254b24574ff20152cf77751d6751898a997fc950165585f4d03ef",
+        "14fe17bae47515572717b0dc634665f8b8fdd8efca9b7ab09ef7e2ad51f4675f"
+      ],
+      "state_hash": "57d6f451718d89a597bc2fd49add7f8464c490c5c3809f4eb52f5933ac8ffa9c",
+      "thresholds": {
+        "force_threshold_n": 1.0,
+        "displacement_threshold_m": 0.002,
+        "rotation_threshold_deg": 2.0,
+        "container_displacement_limit_m": 0.02,
+        "container_tilt_limit_deg": 5.0
+      },
+      "protocol_digest": "a007a16b0929b1a5f255ca132a9dfd8520f42542d303d7665bc1cb38d3c0ac68",
+      "actual_tiers": {
+        "default": 7
+      },
+      "physical_gpu": 4,
+      "artifact_sha256": {
+        "args.json": "e4806a3a487520c18212804fc4a1ace4aedda39502bc7a96304ebeff07833a41",
+        "summary.json": "db235db375cb482d74e8a576bcf7911e8097581587dd417779d934e206df28d1",
+        "collision.json": "a9c4f3d8e36ce0fe71696ed6030a09f94259cef30a99472b15a7b46c0e5da1ed",
+        "events.jsonl": "aed54d4191b3f34079210ec748e1510ab98ddc52427ed3e3877f802ff62bfa66",
+        "trace/trace.jsonl": "0975b7eb54022a370af34c68f3f86fed9adba8fca5aa19da42dc8216872e6855"
+      }
+    },
+    {
+      "key": "t09/ep001",
+      "build": "228c79e7c7a1d46d",
+      "initial": [
+        "95e914ce2d03e58a922a6ac0f32f043bcbb13521c832daf55a60bf4da6cd2d36",
+        "c9591ad84bde27d73a7dc0524787bd8098728152f409ad1de07b4e7c5a955ef9"
+      ],
+      "state_hash": "cb3cae26613112533d94127d5e8aca39ddffc02ad4f96e08a0b711d8710079f5",
+      "thresholds": {
+        "force_threshold_n": 1.0,
+        "displacement_threshold_m": 0.002,
+        "rotation_threshold_deg": 2.0,
+        "container_displacement_limit_m": 0.02,
+        "container_tilt_limit_deg": 5.0
+      },
+      "protocol_digest": "a007a16b0929b1a5f255ca132a9dfd8520f42542d303d7665bc1cb38d3c0ac68",
+      "actual_tiers": {
+        "default": 15
+      },
+      "physical_gpu": 5,
+      "artifact_sha256": {
+        "args.json": "13b1930a808dddbd80b2967a660e0c1b91f210cda279f151b262ec175a90e63e",
+        "summary.json": "56b7f66fd5b589f0568acf813cf24065375b425a4c1fe04f9554d0e4c54751d2",
+        "collision.json": "21ff0ace3bb993b62225bb32a58cff9130888d118c88409cbc9518e41e61b5c1",
+        "events.jsonl": "84fae38fc11e8bed0aaed046c727f35538c52f28efe8f154464bcaceb49fa9e9",
+        "trace/trace.jsonl": "31ea851d790591f747c8060aab053b175b241d4fb3ee0d97ef24dbaff200d674"
+      }
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 """Verify paired settings, initial RGB and frozen scores, then report the four cohorts."""
 from collections import Counter
+from hashlib import sha256
 import importlib.util
 import json
 from pathlib import Path
@@ -77,8 +78,44 @@ def main():
             row["orientations"] = orientation_counts(row["run"])
         totals[name] = scorer.total(rows)
         totals[name]["orientations"] = sum((r["orientations"] for r in rows), Counter())
+    for ref, current in zip(cohorts["default_revised"], cohorts["gpu"], strict=True):
+        old = scorer.read(sorted((ref["run"] / "model").glob("*.request.json"))[0])
+        new = scorer.read(sorted((current["run"] / "model").glob("*.request.json"))[0])
+        pattern = r" tiltAz,El or tiltAz,El,Yaw .*? when clearance is tight\."
+        stripped, replacements = re.subn(pattern, "", new["instructions"])
+        assert replacements == 1 and stripped == old["instructions"]
+        assert old["text"]["format"] == new["text"]["format"]
+    execution_count = 0
+    graphs = Counter()
+    for row in cohorts["gpu"]:
+        for call in scorer.records(row["run"] / "trace/trace.jsonl"):
+            stats = call["response"]["stats"]
+            graphs.update({k: stats.get(k, 0) for k in ("graph_captures", "graph_replays", "graph_fallbacks")})
+        certified = set()
+        for event in scorer.records(row["run"] / "events.jsonl"):
+            if event["event"] == "trace_result" and event["result"] == "certified":
+                certified.add(event["id"])
+            if event["event"] == "exec_timed":
+                assert event["request_id"] in certified
+                execution_count += 1
     gpu = totals["gpu"]
     evidence = {m: [{k: v for k, v in r.items() if k != "run"} for r in rows] for m, rows in cohorts.items()}
+    monitor_file = scorer.matched.BENCH.parent / "libero10_collision/collision.py"
+    manifest = {
+        "production_commit": "6b1a5fe", "build": cohorts["gpu"][0]["build"],
+        "benchmark": "fe6a56bb37727e19def44122b5dae9691858725a", "monitor": "scene-contact-v3",
+        "monitor_sha256": sha256(monitor_file.read_bytes()).hexdigest(),
+        "user_rule_sha256": sha256(scorer.matched.RULE_PATH.read_bytes()).hexdigest(),
+        "observer_sha256": "affebb923eb122edf53cee5f88b804739c87b4ea9eb1992987810195664a6ef7",
+        "episodes": [{k: r[k] for k in ("key","build","initial","state_hash","thresholds",
+                                          "protocol_digest","actual_tiers")} |
+                     {"physical_gpu": r["args"]["gpu"], "artifact_sha256": {
+                         name: sha256((r["run"] / name).read_bytes()).hexdigest() for name in
+                         ("args.json","summary.json","collision.json","events.jsonl","trace/trace.jsonl")}}
+                     for r in cohorts["gpu"]]}
+    assert manifest["monitor_sha256"] == "49de4763804ed20a0a70babdddcb8d2b29e51803468584ed5eb8a94f038e8785"
+    assert manifest["build"] == "228c79e7c7a1d46d"
+    (RUN / "cohort_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     (RUN / "paired_metrics.json").write_text(json.dumps(evidence, indent=2) + "\n")
     goal = "达到" if gpu["plan"] < 20 else "未达到"
     text = ["# 六个配对初态的 GPU 规划评测",
@@ -94,6 +131,27 @@ def main():
         speeds.append([LABELS[name], ", ".join(x["key"] for x,_ in pairs) or "—",
                        f"{a:.1f}", f"{b:.1f}", f"{a/b:.2f}×" if b else "—"])
     text.append(table(["基线","共同成功初态","基线 s","GPU s","加速比"], speeds))
+    revised = totals["default_revised"]
+    text.extend(["## 规划耗时与方向选择",
+                 f'相对修订版，六局规划减少 {revised["plan"]-gpu["plan"]:.2f} s。'
+                 f'新配置的 TRACE 请求中，straight 累计求解 {gpu["trace_modes"]["straight"]["solve_s"]:.2f} s，'
+                 f'trace 累计求解 {gpu["trace_modes"]["trace"]["solve_s"]:.2f} s。'
+                 f'另有 {len(gpu["seed"])} 次 seed，合计 {sum(gpu["seed"]):.2f} s。'])
+    text.append(f'求解器记录了 {graphs["graph_captures"]} 次 CUDA 图捕获、{graphs["graph_replays"]} 次重放，'
+                f'另有 {graphs["graph_fallbacks"]} 次回退到 eager 求解。')
+    slowest = max(cohorts["gpu"], key=lambda r: r["plan"])
+    text.append(f'规划耗时最多的是 {slowest["key"]}，共 {slowest["plan"]:.2f} s，'
+                f'占六局的 {100*slowest["plan"]/gpu["plan"]:.1f}%。该局完成 {slowest["solves"]} 次 TRACE 请求，'
+                f'其中 {slowest["no_path"]} 次返回 no_path。')
+    compare = []
+    for old, new in zip(cohorts["default_revised"], cohorts["gpu"], strict=True):
+        if new["key"].split("/")[0] in ("t01", "t09"):
+            for row in (old, new):
+                o = row["orientations"]
+                compare.append([row["key"], LABELS[row["mode"]], o["tilt"], o["down"], o["q="], row["calls"],
+                                fmt(statistics.mean(row["reasoning"])) if row["reasoning"] else "—"])
+    text.extend([table(["初态","配置","tilt","down","q=","模型调用","平均 reasoning tokens"],compare),
+                 "每个初态每组只有一次独立模型采样。方向选择、搜索请求数和动作轨迹都会变化。固定输出回放可单独比较相同模型输出下的规划耗时。"])
     text += ["## 逐局对照"]
     for group in zip(*cohorts.values(),strict=True):
         text.extend(["### " + group[0]["key"], section(group),
@@ -105,9 +163,11 @@ def main():
              "计分沿用 scene-contact-v3、冻结的 User Rule 和历史 T04/T06 原生目标口径。严格成功要求在预算内达成目标，十步保持还要求主动结束并通过保持检查。两种无碰撞成功均以严格成功为前提。",
              "solve_ms 含 certify_ms，timing.plan 含服务和种子耗时。timing.execute 仅记录 TRACE transit 执行。control_s 是各局策略墙钟，包含模型等待。合计取六局之和。"
              "推理与可见 tokens 按有 usage 的完整回执计算。方向统计按模型发出的动作候选计数，包括备选和协议修复前的输出。JSON 列计数原生协议中显式给出的 quaternion_wxyz。",
+             f'正式六局的 {execution_count} 个 exec_timed 记录均能匹配到先前返回 certified 的同一请求。运行代码中 certify 和 retime 与 7cff033 一致。T00/T04 固定回放的独立 CPU 复核见离线报告。',
              f'代码摘要为 `{cohorts["gpu"][0]["build"]}`。预热只用合成输入，每局在计时器启动前执行，用时分别为 '
              + ", ".join(f'{scorer.read(r["run"]/"planning_warmup.json")["seconds"]:.2f}' for r in cohorts["gpu"]) + " s。",
-             "[离线验证](OFFLINE.md) · [逐局数据及配置](paired_metrics.json) · [复算程序](score.py) · [六局启动日志](launcher.log)"]
+             "正式评测冻结提交为 `6b1a5fe`。后续提交 `7e23bf3` 修复通用地图重建时保留 GPU 查询后端的行为。该路径独立于本批六局使用的 V3 观测更新。修复后的完整回归为 213 项通过。[后续回归日志](rebuild_regression.log)",
+             "[离线验证](OFFLINE.md) · [逐局数据及配置](paired_metrics.json) · [复算程序](score.py) · [运行清单与原始文件校验值](cohort_manifest.json) · [六局启动日志](launcher.log)"]
     (RUN / "COMPARISON.md").write_text("\n\n".join(text) + "\n")
 
 
