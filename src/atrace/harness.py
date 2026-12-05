@@ -1230,6 +1230,8 @@ class Harness(ContactMixin, LrlMixin, UCSMixin):
         t = time.time()
         base = self.scene
         self.scene = SceneMap(base.lo, base.hi, base.res, table_z=self.table_z)
+        if getattr(self.checker.near, "gpu", None) is not None:
+            self.scene.device_esdf = base.device_esdf
         self.scene.visual_table_z = getattr(base, "visual_table_z", None)
         self.scene.free_above = self.visual_table_z + 0.30
         self.scene.robot_zone = base.robot_zone

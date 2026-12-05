@@ -116,3 +116,38 @@ def test_sixth_neighbour_tie_with_unequal_cube_distances():
     checker.near.gpu = GPUNearField(DEVICE)
     np.testing.assert_allclose(checker.point_clearance(pts, unknown=False),expected,rtol=0,atol=1e-13)
     assert checker.near.gpu.tie_rows > 0
+
+
+@pytest.mark.parametrize("backend", ["cpu", "gpu_esdf", "gpu_trace"])
+def test_rebuild_map_keeps_gpu_checker_bound_to_new_geometry(backend):
+    from copy import copy
+    from atrace.harness import Harness
+
+    old = SceneMap(np.zeros(3), np.full(3, .20), table_z=0.)
+    a, b = np.array([3, 3, 5]), np.array([15, 3, 5])
+    old.state[tuple(a)] = OCC
+    old._touch()
+    rm = SimpleNamespace(points=SimpleNamespace(group=np.zeros(0), radius=np.zeros(0)))
+    h = object.__new__(Harness)
+    h.scene, h.checker, h.objects = old, _BoxChecker(rm, old, {}), {}
+    h.table_z = h.visual_table_z = 0.
+    h.program, h.recorder, h.held = None, None, None
+    h.ucs_r1, h.swept, h.timing = False, [], {}
+    h.carve_robot = lambda: None
+    if backend != "cpu":
+        old.device_esdf = DeviceESDF(DEVICE, gpu_transform=backend == "gpu_trace")
+    if backend == "gpu_trace":
+        h.checker.near.gpu = GPUNearField(DEVICE)
+    points = old.lo + (np.stack((a, b)) + .5) * old.res
+    before = h.checker.point_clearance(points, unknown=False)
+    h.rebuild_map([])
+    assert h.scene is h.checker.scene and h.scene is not old
+    assert h.scene.device_esdf is (old.device_esdf if backend == "gpu_trace" else None)
+    h.scene.state[tuple(b)] = OCC
+    h.scene._touch()
+    after = h.checker.point_clearance(points, unknown=False)
+    native = copy(h.scene)
+    native.device_esdf, native._cache = None, {}
+    oracle = _BoxChecker(rm, native, {})
+    np.testing.assert_array_equal(after, oracle.point_clearance(points, unknown=False))
+    assert before[0] == after[1] == 0 and before[1] > 0 and after[0] > 0
