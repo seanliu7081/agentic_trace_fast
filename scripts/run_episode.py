@@ -395,10 +395,11 @@ def main():
             cap["armed"] = False
             t_policy = time.time() - t_start
             final_goal = bool(env.check_success())
-            col = monitor.result(raw_goal_success=final_goal)
+            success_step = first_libero_done_step
+            success = success_step is not None
+            col = (monitor.result(raw_goal_success=success, execution_time_s=t_policy, model_queries=len(astra.calls))
+                   if args.suite is None else monitor.result(raw_goal_success=success))
     wall = time.time() - t_start
-    success_step = first_libero_done_step
-    success = success_step is not None
     summary = {
         "task": args.task, "episode": args.episode, "language": language, "language_original": manifest["language"],
         **({} if args.suite is None else {"suite": args.suite, "init": args.init, "goal": manifest["goal"],
