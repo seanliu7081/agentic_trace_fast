@@ -1,0 +1,6215 @@
+{
+ "success_wo_collision": false,
+ "collision_free_success": false,
+ "raw_goal_success": true,
+ "metric_version": "scene-contact-v3",
+ "metric_scope": "scene_inter_object",
+ "obstacle_name": "collision_obstacle_1",
+ "scene_collision_free": false,
+ "added_obstacle_collision_free": false,
+ "scene_collision_count": 306,
+ "added_obstacle_collision_count": 306,
+ "distinct_onset_events": 306,
+ "added_obstacle_distinct_onset_events": 306,
+ "physics_steps": 28750,
+ "inspections_by_phase": {
+  "initial": 1,
+  "physics": 28750,
+  "endpoint": 1150
+ },
+ "physics_contact_samples": 335,
+ "initial_contact_samples": 0,
+ "endpoint_contact_samples": 12,
+ "allowed_table_support_samples_by_phase": {
+  "initial": 56,
+  "physics": 1139375,
+  "endpoint": 45539
+ },
+ "allowed_contacts_by_reason": {
+  "tabletop_support": {
+   "initial": 56,
+   "physics": 1139375,
+   "endpoint": 45539
+  },
+  "target_finger_grasp": {
+   "initial": 0,
+   "physics": 63377,
+   "endpoint": 2536
+  },
+  "goal_destination_cavity": {
+   "initial": 0,
+   "physics": 272321,
+   "endpoint": 10900
+  }
+ },
+ "subthreshold_contact_samples_by_phase": {
+  "initial": 0,
+  "physics": 4558,
+  "endpoint": 187
+ },
+ "ignored_same_owner_contact_samples_by_phase": {
+  "initial": 0,
+  "physics": 0,
+  "endpoint": 0
+ },
+ "colliding_pairs": [
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "physics_contact_samples": 335,
+   "initial_contact_samples": 0,
+   "endpoint_contact_samples": 12,
+   "distinct_onset_events": 306,
+   "max_penetration_m": 0.00021798808402183546,
+   "max_normal_force_n": 4.047079793687948,
+   "geom_pairs": [
+    [
+     "collision_obstacle_1_g1",
+     "porcelain_mug_1_g3"
+    ]
+   ]
+  }
+ ],
+ "onset_events": [
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 14871,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00010740713750409606,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0001564051181635,
+   "contact_position_m": [
+    -0.10751551917653981,
+    -0.10975761302315244,
+    0.5572927095471297
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 14888,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00012420800605035689,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1031004792879726,
+   "contact_position_m": [
+    -0.10727791284038676,
+    -0.110225555226004,
+    0.5572046187948868
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 14912,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00015061594514247792,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2812531549752253,
+   "contact_position_m": [
+    -0.1069228237185772,
+    -0.11094018050990637,
+    0.557100245297294
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 14941,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00016684481069748826,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.36072587985881,
+   "contact_position_m": [
+    -0.10648076237402734,
+    -0.11184588714037105,
+    0.5569846015758936
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "endpoint",
+   "physics_step": 14975,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00020371522721210925,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.4289079562883948,
+   "contact_position_m": [
+    -0.10595695748309533,
+    -0.11298586183404533,
+    0.556870495275724
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 15011,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.0002031119319920065,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.4357006677661668,
+   "contact_position_m": [
+    -0.1054271836029638,
+    -0.11414036478872411,
+    0.5567610618923224
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 15058,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00020271787726951088,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.4382572554181403,
+   "contact_position_m": [
+    -0.10472884935818845,
+    -0.11573569230102584,
+    0.5566447189064686
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 15105,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00020508127152922846,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.442108254011338,
+   "contact_position_m": [
+    -0.10406005754868647,
+    -0.11736360960214148,
+    0.556545143496316
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 15222,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00020595337735706125,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.4487807498935221,
+   "contact_position_m": [
+    -0.10247855753881348,
+    -0.12164709679156024,
+    0.5564428571190492
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 15283,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00020493957595829246,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.4497028840575752,
+   "contact_position_m": [
+    -0.10176182383365426,
+    -0.12392139951425314,
+    0.5564286280390419
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 15352,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00020686482334531978,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.451290655373379,
+   "contact_position_m": [
+    -0.10103800975652363,
+    -0.12656776309381873,
+    0.5564664099588158
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 15469,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.0002050833959012974,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.4402423781834344,
+   "contact_position_m": [
+    -0.10003542928138849,
+    -0.13124394406521656,
+    0.556709155230824
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 15529,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00020507267958162168,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.4361081843490269,
+   "contact_position_m": [
+    -0.09967970202930616,
+    -0.1336715348289671,
+    0.5569203149046137
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 15968,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.781922226182887e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.010726175925249,
+   "contact_position_m": [
+    -0.0959748617341791,
+    -0.15000837040529805,
+    0.5565180271130921
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16069,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00021798808402183546,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1642287350325562,
+   "contact_position_m": [
+    -0.0955121113574359,
+    -0.15460289574902697,
+    0.5563328519008702
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "endpoint",
+   "physics_step": 16125,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00019051159371763428,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2887207246374477,
+   "contact_position_m": [
+    -0.09529295752299924,
+    -0.15719865390268306,
+    0.5562450676066379
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16300,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00020514394463721177,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0457281216709593,
+   "contact_position_m": [
+    -0.0951759451293068,
+    -0.16540305063403044,
+    0.5560868745111703
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16311,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.0002029395879896077,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0415450002380218,
+   "contact_position_m": [
+    -0.09517967211372891,
+    -0.16600646949982328,
+    0.5561302740573447
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16320,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00019595076196776863,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0377217325510306,
+   "contact_position_m": [
+    -0.09518111351668268,
+    -0.16654910579086177,
+    0.5561912735053204
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16327,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00018991318051959303,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0290854061235795,
+   "contact_position_m": [
+    -0.09518214950474144,
+    -0.16702053198162373,
+    0.5562755892894086
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16333,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00018390972580069047,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.019293952187222,
+   "contact_position_m": [
+    -0.0951808687134772,
+    -0.1674711018373491,
+    0.5563735462534187
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16346,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.0001012052731303785,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.3025056985960124,
+   "contact_position_m": [
+    -0.09784050211554071,
+    -0.16531684713996522,
+    0.5535064609677252
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16407,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00010149088963742634,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2004852193511768,
+   "contact_position_m": [
+    -0.097814166223674,
+    -0.16809986795585802,
+    0.5535102396593012
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16424,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.0001080525414043482,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2360631314928185,
+   "contact_position_m": [
+    -0.09774437379083839,
+    -0.1688124654440607,
+    0.5535214943959789
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16471,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00010193082270223974,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2664212729388338,
+   "contact_position_m": [
+    -0.09789116987565029,
+    -0.1710569182942495,
+    0.5535677182246285
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16488,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00012055178496609027,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.3445937721392014,
+   "contact_position_m": [
+    -0.09783864936118399,
+    -0.1717608726694654,
+    0.5535937615665949
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16506,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00012120824442087203,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.336399150833082,
+   "contact_position_m": [
+    -0.0977303027203576,
+    -0.1724559040827972,
+    0.553631429562311
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16550,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00010720498541937312,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0630141673200906,
+   "contact_position_m": [
+    -0.09775464063769154,
+    -0.17440638634386793,
+    0.5537457941629772
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16574,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -9.476817243747994e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1379109079097323,
+   "contact_position_m": [
+    -0.09796707743258241,
+    -0.17563608865628452,
+    0.55381794023066
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16611,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00010353981861892399,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0643062787646185,
+   "contact_position_m": [
+    -0.09838432321321343,
+    -0.17748848420855023,
+    0.5539724986235812
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16630,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00011188379352699705,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1653782003197457,
+   "contact_position_m": [
+    -0.09838664434837785,
+    -0.1781608621412835,
+    0.554088155420481
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16650,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00011932774850766841,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2051469671002535,
+   "contact_position_m": [
+    -0.09829666085432885,
+    -0.17866968054758295,
+    0.5542201170477024
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16673,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -9.96203955261738e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.036844590379125,
+   "contact_position_m": [
+    -0.09845705698184055,
+    -0.17936416320545304,
+    0.5543651181852632
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16683,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.884616656044627e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1183445566065846,
+   "contact_position_m": [
+    -0.09859113688937497,
+    -0.17968697700838743,
+    0.554352287395518
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16715,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00011850355535805777,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.4425201919441162,
+   "contact_position_m": [
+    -0.09752605278657246,
+    -0.1793630961983806,
+    0.5534668942874597
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16732,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -0.00011309125621428943,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.449553444867363,
+   "contact_position_m": [
+    -0.09687885200245669,
+    -0.1790969776953115,
+    0.5528180540540616
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16738,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.519839606547955e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.3737528611252923,
+   "contact_position_m": [
+    -0.09682710710678512,
+    -0.17912197796688514,
+    0.5525758855376658
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16743,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.470074401413833e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.3494997105964641,
+   "contact_position_m": [
+    -0.09681449343007968,
+    -0.17914592882261254,
+    0.5523748166478842
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16748,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.536168009109363e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.3253627891461293,
+   "contact_position_m": [
+    -0.09680433471409193,
+    -0.17916534307373333,
+    0.5521757014707006
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16753,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.63056601542163e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2491701032036386,
+   "contact_position_m": [
+    -0.09679519635299802,
+    -0.17918224193545576,
+    0.5519788189053562
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16758,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.259673660740777e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2336770960035055,
+   "contact_position_m": [
+    -0.0967820095741525,
+    -0.17919605211906658,
+    0.5517726745441944
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16763,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.794164662851722e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2208466244801093,
+   "contact_position_m": [
+    -0.09676824824761246,
+    -0.17920863076667598,
+    0.5515606075633969
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16768,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.936422591909307e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2134754801155492,
+   "contact_position_m": [
+    -0.0967593800544517,
+    -0.17922462928852995,
+    0.5513432336420475
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16773,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.295855780302374e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.177173790725496,
+   "contact_position_m": [
+    -0.09674376455517976,
+    -0.17923653587717583,
+    0.5511250056063608
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16777,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.919648808203328e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.174274021256203,
+   "contact_position_m": [
+    -0.09675032298837571,
+    -0.17925596509364422,
+    0.5509559073914662
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16782,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.748488761995351e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1684377746470844,
+   "contact_position_m": [
+    -0.09673189910052328,
+    -0.1792624552187848,
+    0.5507395192104876
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16786,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.766911946945393e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1649455415394976,
+   "contact_position_m": [
+    -0.09673400045508541,
+    -0.17927763176977804,
+    0.5505618878432937
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16791,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.363519665504734e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1581441088951696,
+   "contact_position_m": [
+    -0.09671432904774482,
+    -0.17928179192320967,
+    0.5503394139717025
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16795,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.487442905205124e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1543968490653365,
+   "contact_position_m": [
+    -0.09671805533065822,
+    -0.1792964309012225,
+    0.550162893698477
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16800,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.375340467551941e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1479212920831798,
+   "contact_position_m": [
+    -0.09670174267852501,
+    -0.1793008057213465,
+    0.549946798942394
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16804,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.562744429729818e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1489887500608351,
+   "contact_position_m": [
+    -0.0967064978045038,
+    -0.17931504605788035,
+    0.5497735365474015
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16809,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.129918635709418e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1447583739707765,
+   "contact_position_m": [
+    -0.09668803061219336,
+    -0.17931687378367966,
+    0.54955094772084
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16813,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.086176193023201e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1422185695452542,
+   "contact_position_m": [
+    -0.09669133820035714,
+    -0.1793291228884351,
+    0.5493704353634282
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16818,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.747080066830968e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.211309761401086,
+   "contact_position_m": [
+    -0.09667424336186967,
+    -0.1793305858324002,
+    0.5491455684292201
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16822,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.965769490648599e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.135782536303859,
+   "contact_position_m": [
+    -0.09668056403405244,
+    -0.1793430583867316,
+    0.5489686311517857
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16827,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.837980790766127e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2073130295131513,
+   "contact_position_m": [
+    -0.09666530446461097,
+    -0.1793455719763018,
+    0.548748877596873
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16831,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.943296845467252e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1328137651203805,
+   "contact_position_m": [
+    -0.09667091564189052,
+    -0.17935706574981397,
+    0.5485707965502373
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16835,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.321585891580587e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1289474354862528,
+   "contact_position_m": [
+    -0.09666984661811742,
+    -0.1793654583676438,
+    0.5483864398043178
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16840,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.539717359207347e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2016741165378577,
+   "contact_position_m": [
+    -0.09664969881511298,
+    -0.17936352015989412,
+    0.5481555268019378
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16844,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.505012584796932e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2016388788767127,
+   "contact_position_m": [
+    -0.0966544555067555,
+    -0.17937377247072006,
+    0.5479727817949683
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16848,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.136255719386242e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1202949810502867,
+   "contact_position_m": [
+    -0.09665645326201579,
+    -0.17938213892675592,
+    0.5477917467012205
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16853,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.629099128237833e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.196544989869182,
+   "contact_position_m": [
+    -0.09663894803480091,
+    -0.1793811876847841,
+    0.5475672785575421
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16857,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.486326790902059e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1988165411199847,
+   "contact_position_m": [
+    -0.09664302472535767,
+    -0.17939051197703063,
+    0.5473839631055425
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16861,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.854278680903873e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1984565985747486,
+   "contact_position_m": [
+    -0.09664303381974483,
+    -0.17939711600111397,
+    0.5471970718054439
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16865,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.004799327424386e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1965769670691777,
+   "contact_position_m": [
+    -0.09664118212861084,
+    -0.1794025899524015,
+    0.5470088343174035
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16869,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.094743628640701e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1938817531466837,
+   "contact_position_m": [
+    -0.09663881408865307,
+    -0.17940774527789494,
+    0.5468211997928192
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16873,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.205633904000034e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.190818241375038,
+   "contact_position_m": [
+    -0.0966366493922088,
+    -0.17941297259097824,
+    0.546635728324502
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16878,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.489485470980924e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.189251846825697,
+   "contact_position_m": [
+    -0.09661845990542799,
+    -0.17940929297807454,
+    0.5464086617117705
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16882,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.1486878150673e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1901183999449059,
+   "contact_position_m": [
+    -0.09662103273546954,
+    -0.1794172999522998,
+    0.5462212707870138
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16886,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.396949592502534e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.189176086593921,
+   "contact_position_m": [
+    -0.09662026639350624,
+    -0.1794229081145592,
+    0.5460305850545608
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16890,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.489584419367434e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1870092077690773,
+   "contact_position_m": [
+    -0.09661827024035685,
+    -0.17942755562791024,
+    0.5458390976636991
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16894,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.565014617799204e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.18430952511942,
+   "contact_position_m": [
+    -0.09661622067195054,
+    -0.17943197329374677,
+    0.5456488226925964
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16898,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.685109941403816e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1813705761978668,
+   "contact_position_m": [
+    -0.09661463766449871,
+    -0.17943649661290115,
+    0.5454612104481521
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16902,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.873256924046225e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1829746585108207,
+   "contact_position_m": [
+    -0.09661371287335584,
+    -0.17944125980129197,
+    0.5452766791674232
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16906,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.819953242543028e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1833351652190522,
+   "contact_position_m": [
+    -0.096610837952516,
+    -0.17944459684240385,
+    0.5450883248971721
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16910,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.64342076981729e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1822280988098164,
+   "contact_position_m": [
+    -0.09660698349740013,
+    -0.17944718208763605,
+    0.5448966414557981
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16914,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.477729779840946e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1802074377863814,
+   "contact_position_m": [
+    -0.09660328393421323,
+    -0.17944973060839947,
+    0.5447039270890176
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16918,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.387916488436159e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1776590170329564,
+   "contact_position_m": [
+    -0.09660029792560497,
+    -0.17945257688251773,
+    0.5445120544808953
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16922,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.399936644204787e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1748623035117989,
+   "contact_position_m": [
+    -0.09659824894671704,
+    -0.1794558537172171,
+    0.5443225328108466
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "endpoint",
+   "physics_step": 16925,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.518375337804434e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1721098691188627,
+   "contact_position_m": [
+    -0.09659717342631771,
+    -0.1794595892252091,
+    0.5441365641069256
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16930,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.50861832914786e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1764502340690783,
+   "contact_position_m": [
+    -0.09659509133922699,
+    -0.17946252460893167,
+    0.5439483664846119
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16934,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.337926352136092e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1757949804246979,
+   "contact_position_m": [
+    -0.09659170584960705,
+    -0.17946451457463558,
+    0.5437562332712041
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16938,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.158876805113358e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1741128333188058,
+   "contact_position_m": [
+    -0.0965882991482687,
+    -0.17946638583862146,
+    0.5435625706914203
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16942,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.047620230797645e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1718140448355598,
+   "contact_position_m": [
+    -0.09658552212535182,
+    -0.17946853483994146,
+    0.5433693497077339
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16946,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.036234697486011e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.169197347111342,
+   "contact_position_m": [
+    -0.09658365070869289,
+    -0.17947112605282048,
+    0.5431781632177216
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16950,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.132511144385231e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.16647749959384,
+   "contact_position_m": [
+    -0.09658274947039985,
+    -0.1794742031560409,
+    0.5429902840189622
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16954,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.200731832910116e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1703150469117627,
+   "contact_position_m": [
+    -0.0965816738719133,
+    -0.17947703703428283,
+    0.5428026160447782
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16958,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.054877102435735e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.170098334368488,
+   "contact_position_m": [
+    -0.09657883957823779,
+    -0.17947865056078927,
+    0.5426103744948837
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16962,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.872377042449799e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1687334285134834,
+   "contact_position_m": [
+    -0.0965757310175654,
+    -0.17948001508843556,
+    0.5424160767948438
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16966,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.744312277069437e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.166659095411477,
+   "contact_position_m": [
+    -0.09657312442866525,
+    -0.17948160818549333,
+    0.5422217947577641
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16970,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.711128427589158e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1641960992141145,
+   "contact_position_m": [
+    -0.09657136790869808,
+    -0.17948363690065006,
+    0.5420292071013078
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16974,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.785147748966766e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1615763118858633,
+   "contact_position_m": [
+    -0.09657056595513525,
+    -0.17948616668172884,
+    0.5418396593579655
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16978,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.9095305376587e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1645651903801912,
+   "contact_position_m": [
+    -0.09657023507799507,
+    -0.17948889823581823,
+    0.5416521330324923
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16982,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.798934854251176e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1648396551352285,
+   "contact_position_m": [
+    -0.09656797005429966,
+    -0.17949029569890654,
+    0.5414601050952226
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16986,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.61818297112318e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1638148573130687,
+   "contact_position_m": [
+    -0.09656513697716365,
+    -0.1794912805361814,
+    0.5412654629187298
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16990,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.475249337468307e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.161975608007339,
+   "contact_position_m": [
+    -0.09656265148100994,
+    -0.1794924257677291,
+    0.541070379238313
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16994,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.420176127530566e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.159673452827571,
+   "contact_position_m": [
+    -0.09656094396091822,
+    -0.17949398802016622,
+    0.5408766182092765
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 16998,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.470672786251731e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1571597600882246,
+   "contact_position_m": [
+    -0.09656016669975223,
+    -0.1794960582252208,
+    0.5406856003323723
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17002,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.62535261949503e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.159190293591293,
+   "contact_position_m": [
+    -0.09656030274673985,
+    -0.17949863684980374,
+    0.5404977477932268
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17006,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.562294315296804e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1599945328196761,
+   "contact_position_m": [
+    -0.09655864875139059,
+    -0.17949997617952188,
+    0.5403062121066209
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17010,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.389415072695945e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.159328617451056,
+   "contact_position_m": [
+    -0.09655608497218188,
+    -0.17950070040392882,
+    0.5401114756218778
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17014,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.234235819698223e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1577386688649822,
+   "contact_position_m": [
+    -0.09655368734727415,
+    -0.17950149440061464,
+    0.5399158156519793
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17018,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.158145545504521e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1556041691379373,
+   "contact_position_m": [
+    -0.09655198299661163,
+    -0.17950267426879415,
+    0.5397210900703656
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17022,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.9389379086723136e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.139492445787903,
+   "contact_position_m": [
+    -0.096549252123704,
+    -0.17950281474415858,
+    0.5395291494326514
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "endpoint",
+   "physics_step": 17025,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.9091711337264314e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1347404468285798,
+   "contact_position_m": [
+    -0.09654815475974168,
+    -0.17950391938897844,
+    0.5393410227069566
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17030,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.7986103524861315e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.138060667828105,
+   "contact_position_m": [
+    -0.09654643952614386,
+    -0.17950449687772946,
+    0.5391504806147231
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17034,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.56661683516087e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1360503734239664,
+   "contact_position_m": [
+    -0.09654371322838123,
+    -0.17950440163680087,
+    0.5389561314869464
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17038,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.336375528798955e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1936378189811256,
+   "contact_position_m": [
+    -0.09654104125868465,
+    -0.17950425794438662,
+    0.5387599823530245
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17042,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.173915977881309e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1891251817779036,
+   "contact_position_m": [
+    -0.09653898879509606,
+    -0.1795044096318546,
+    0.5385636931858855
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17045,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.097801175785941e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1269205779528562,
+   "contact_position_m": [
+    -0.09655440034164373,
+    -0.1795159734547625,
+    0.5384166115325528
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17049,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.380374337679076e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.18306596980119,
+   "contact_position_m": [
+    -0.09654759103805714,
+    -0.17951324764094795,
+    0.5382263405378687
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17053,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.985343272163425e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1844360046169327,
+   "contact_position_m": [
+    -0.09654354536602434,
+    -0.1795121947822011,
+    0.5380368756669238
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17057,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.554214190299457e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1823402409954236,
+   "contact_position_m": [
+    -0.09653910314051473,
+    -0.17951108448190933,
+    0.5378429663918844
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17061,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.1658959775580625e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.178446011119641,
+   "contact_position_m": [
+    -0.09653494117007345,
+    -0.179510324028401,
+    0.5376464934375836
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17064,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.882885563173338e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1788946658748332,
+   "contact_position_m": [
+    -0.09654847038480313,
+    -0.17952097887573804,
+    0.5374975284554185
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17068,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.923184003637453e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1727118411164077,
+   "contact_position_m": [
+    -0.09653968410197639,
+    -0.17951685508290205,
+    0.5373018135419977
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17072,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.401282539343349e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1665167602962243,
+   "contact_position_m": [
+    -0.0965343844924738,
+    -0.17951539161017582,
+    0.5371084979341839
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "endpoint",
+   "physics_step": 17075,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.185060836644163e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1606847507163096,
+   "contact_position_m": [
+    -0.09653152794711808,
+    -0.17951577294125,
+    0.5369188051186116
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17080,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.9651333511530624e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1644590070772602,
+   "contact_position_m": [
+    -0.0965285761919157,
+    -0.17951623026486566,
+    0.536727026219598
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17083,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.645062341914358e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1670237415066222,
+   "contact_position_m": [
+    -0.09654167298699794,
+    -0.17952686456977923,
+    0.5365793069839843
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17087,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.6011376621362694e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.162899486372488,
+   "contact_position_m": [
+    -0.0965320634767215,
+    -0.17952245658687016,
+    0.5363826991373817
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17091,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.943623678365337e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.158081565993917,
+   "contact_position_m": [
+    -0.09652552864299628,
+    -0.17952040077718656,
+    0.5361861277110062
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17094,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.536668637074721e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1582471013185407,
+   "contact_position_m": [
+    -0.09653786446768847,
+    -0.17953060971072016,
+    0.5360385306836737
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17098,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.597047795788141e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1522628080549195,
+   "contact_position_m": [
+    -0.09652903029879994,
+    -0.17952691789906997,
+    0.5358461640200429
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17102,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.14425493160363e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.152414937837836,
+   "contact_position_m": [
+    -0.09652407358102069,
+    -0.17952618421460004,
+    0.535656960294894
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17105,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.690328236632443e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1561678296420659,
+   "contact_position_m": [
+    -0.09653593965979604,
+    -0.17953625082929497,
+    0.5355114784995171
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17109,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.5181904219607676e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1533472332107375,
+   "contact_position_m": [
+    -0.09652510971831507,
+    -0.17953136137970577,
+    0.5353162337834123
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17113,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.730699213155291e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.149430055542342,
+   "contact_position_m": [
+    -0.09651733752638136,
+    -0.17952881769761544,
+    0.5351195205465815
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17116,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.199161953169999e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1499497709306559,
+   "contact_position_m": [
+    -0.09652850625166706,
+    -0.17953853061421043,
+    0.5349710266534473
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17120,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.16030305739287e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1444620057668515,
+   "contact_position_m": [
+    -0.09651870716333232,
+    -0.17953449645805916,
+    0.5347765368051612
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17123,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.564476163336283e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1442776260456786,
+   "contact_position_m": [
+    -0.09652930542087945,
+    -0.1795439058505349,
+    0.5346314286957704
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17127,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.557044139267069e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1440919282477033,
+   "contact_position_m": [
+    -0.09651969074156504,
+    -0.17954016104310522,
+    0.5344425601637174
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17131,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.786700243312927e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1433389873236828,
+   "contact_position_m": [
+    -0.09651191823312606,
+    -0.1795379261930618,
+    0.5342499819206515
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17134,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.146221049425286e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1453723432758651,
+   "contact_position_m": [
+    -0.09652207002542348,
+    -0.17954720008003386,
+    0.5341021389870009
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17138,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.9435654094617896e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.141325744522383,
+   "contact_position_m": [
+    -0.09651079363475953,
+    -0.17954242875775972,
+    0.53390575897561
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17141,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.181731038782399e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1416098333638138,
+   "contact_position_m": [
+    -0.09651993695570195,
+    -0.17955102758407715,
+    0.5337575343611819
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17145,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.9904160561509755e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1361013927745236,
+   "contact_position_m": [
+    -0.09650872009418149,
+    -0.17954637094103157,
+    0.5335633375734621
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17148,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.286837089964389e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1357600343863818,
+   "contact_position_m": [
+    -0.09651828597461551,
+    -0.17955538549119668,
+    0.5334184607332819
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17152,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.23136099939332e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1356509525852219,
+   "contact_position_m": [
+    -0.09650810680730491,
+    -0.17955162028090302,
+    0.5332298359302482
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17156,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.433474928778637e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1350032441963225,
+   "contact_position_m": [
+    -0.09649994432546159,
+    -0.17954947279325084,
+    0.5330374988325852
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17159,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.746422849100467e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1370008528248094,
+   "contact_position_m": [
+    -0.09650957620485674,
+    -0.17955868601097563,
+    0.5328898927259192
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17163,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.548464599129771e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.133146173871031,
+   "contact_position_m": [
+    -0.09649817839052068,
+    -0.179554180442302,
+    0.5326937752327398
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17166,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.7554102687297276e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1334351881768585,
+   "contact_position_m": [
+    -0.09650693346271431,
+    -0.17956279792082638,
+    0.5325457946321189
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17170,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.5810615546642815e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1281388517903919,
+   "contact_position_m": [
+    -0.09649570116846533,
+    -0.17955846925615257,
+    0.5323518554825994
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17173,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.852538280520163e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.127807680865249,
+   "contact_position_m": [
+    -0.09650493507137244,
+    -0.17956753124096272,
+    0.5322072208635148
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17177,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.818928592000525e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1278906599142038,
+   "contact_position_m": [
+    -0.09649477990501291,
+    -0.17956412321229576,
+    0.5320188525248057
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17180,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.989839223150754e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1312599007686694,
+   "contact_position_m": [
+    -0.09650314312018324,
+    -0.1795726785066294,
+    0.5318741221339527
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17184,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.6308110555183394e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1287477578672993,
+   "contact_position_m": [
+    -0.09649027758362592,
+    -0.17956747038163784,
+    0.5316797328133428
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17187,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.68665006187559e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1295080786448741,
+   "contact_position_m": [
+    -0.09649766595286913,
+    -0.1795754133161097,
+    0.5315317683491496
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17191,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.361082260837348e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1247712044377636,
+   "contact_position_m": [
+    -0.09648504944738238,
+    -0.1795704343020427,
+    0.5313363627861349
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17194,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.501412270269841e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1244810191714052,
+   "contact_position_m": [
+    -0.0964931035613408,
+    -0.17957890122161085,
+    0.5311897583074864
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17198,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.3497627180303115e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1189548337793478,
+   "contact_position_m": [
+    -0.0964818637617734,
+    -0.1795749916097911,
+    0.5309984438529674
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "endpoint",
+   "physics_step": 17200,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.6166338169367364e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1185402396289668,
+   "contact_position_m": [
+    -0.09649088747958198,
+    -0.1795842846085094,
+    0.5308563748475308
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17205,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.431114812682201e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.122395266153787,
+   "contact_position_m": [
+    -0.09647924303689807,
+    -0.17958037096563279,
+    0.5306660492611817
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17208,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.4855587474599054e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1243654964400833,
+   "contact_position_m": [
+    -0.09648647762925439,
+    -0.17958851851675173,
+    0.5305196082817119
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17212,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.1280753446033304e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1208599327022386,
+   "contact_position_m": [
+    -0.09647343542945142,
+    -0.17958360180798785,
+    0.5303244356060989
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17215,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.187088667987457e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1210265223686964,
+   "contact_position_m": [
+    -0.09648070580835867,
+    -0.17959177782785568,
+    0.5301769291446131
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17218,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.92191568151454e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1205164665711995,
+   "contact_position_m": [
+    -0.09648535516972258,
+    -0.1795980421427372,
+    0.5300303624211916
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17222,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.451770542150484e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1149268067082716,
+   "contact_position_m": [
+    -0.09647138237176153,
+    -0.1795924903221824,
+    0.529838766490027
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17225,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.532490926968129e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1140985291870453,
+   "contact_position_m": [
+    -0.09647876071180445,
+    -0.1796008951032236,
+    0.5296962983988417
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17229,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.309772354585363e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.116929059743028,
+   "contact_position_m": [
+    -0.09646668261964368,
+    -0.17959696034880565,
+    0.5295077721824898
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17232,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.3026195860687766e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1191084378717446,
+   "contact_position_m": [
+    -0.09647329418147607,
+    -0.17960493129538255,
+    0.5293622727339453
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17236,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.911535740082003e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1159855826729896,
+   "contact_position_m": [
+    -0.09645982927122053,
+    -0.17960004195291984,
+    0.5291678322413355
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17239,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.915915266174762e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.116235524549925,
+   "contact_position_m": [
+    -0.09646653244020548,
+    -0.17960808312415943,
+    0.5290206032268628
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17242,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.604719526258349e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1158144672836505,
+   "contact_position_m": [
+    -0.09647068228669367,
+    -0.17961426629483362,
+    0.5288740735315195
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17246,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.120055885245338e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1104599559585284,
+   "contact_position_m": [
+    -0.09645644724147853,
+    -0.17960884516176062,
+    0.5286821914452622
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17249,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.161154014789301e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1096175685796414,
+   "contact_position_m": [
+    -0.0964633916344572,
+    -0.17961718583582806,
+    0.5285393791816011
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17253,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.00644166167574e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1113180997622405,
+   "contact_position_m": [
+    -0.0964517294500454,
+    -0.17961385192715368,
+    0.5283521363105314
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17256,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.008509964447025e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.113999312880405,
+   "contact_position_m": [
+    -0.09645830109988088,
+    -0.17962204815850646,
+    0.5282077440009944
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17259,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.610614559046069e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1152830743339912,
+   "contact_position_m": [
+    -0.09646162926761107,
+    -0.17962790050741548,
+    0.5280617653584401
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17263,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.96262691106093e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1115215171585937,
+   "contact_position_m": [
+    -0.09644592875247227,
+    -0.17962173298734052,
+    0.5278676068115267
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17266,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.8399967571121716e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1112174204043104,
+   "contact_position_m": [
+    -0.09645146167964269,
+    -0.17962923918767637,
+    0.5277212134275923
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17269,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.459519400960542e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1104408778219317,
+   "contact_position_m": [
+    -0.09645490288095032,
+    -0.17963523546269364,
+    0.5275759457244384
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17273,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.9761656247920725e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1049695480800352,
+   "contact_position_m": [
+    -0.09644048075154428,
+    -0.17963011716298694,
+    0.5273862733414704
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "endpoint",
+   "physics_step": 17275,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.002736962707419e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.104093007633836,
+   "contact_position_m": [
+    -0.09644712597094797,
+    -0.17963864350973674,
+    0.5272454961560485
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17279,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.662844438435351e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1113689827110793,
+   "contact_position_m": [
+    -0.09645075543676601,
+    -0.17964508815467617,
+    0.5271034366154524
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17283,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.9998339155893764e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1096524127834688,
+   "contact_position_m": [
+    -0.09643472501690813,
+    -0.1796391433947811,
+    0.526911895027188
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17286,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.790099286631523e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.110258610914789,
+   "contact_position_m": [
+    -0.09643939881142516,
+    -0.17964636731500963,
+    0.5267658351828244
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17289,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.305246941959439e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1100991699946257,
+   "contact_position_m": [
+    -0.09644185542032671,
+    -0.17965195825761196,
+    0.5266197140628486
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17293,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.697469425819927e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1053456655875145,
+   "contact_position_m": [
+    -0.09642629378118073,
+    -0.17964630566498382,
+    0.526427317194722
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17296,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.610960722398151e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.104482107360423,
+   "contact_position_m": [
+    -0.09643195485714993,
+    -0.17965426952015695,
+    0.5262835355547132
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17299,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.291712863697367e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1033987888201007,
+   "contact_position_m": [
+    -0.0964356943293372,
+    -0.17966092065222347,
+    0.526141792255178
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17303,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.898781866025101e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1052947994013909,
+   "contact_position_m": [
+    -0.09642173192566189,
+    -0.17965674083066366,
+    0.5259559080743561
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17306,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.743477483539686e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1078510737546083,
+   "contact_position_m": [
+    -0.09642673632818563,
+    -0.17966444934090475,
+    0.5258125959678538
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17309,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.2423236804643395e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1091694874165055,
+   "contact_position_m": [
+    -0.09642894853133714,
+    -0.1796701124804003,
+    0.5256677122692124
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17312,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.543820974753867e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.109505172184954,
+   "contact_position_m": [
+    -0.09642956587713655,
+    -0.1796746107602214,
+    0.5255222072178802
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17316,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.754315042155945e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1053190093609662,
+   "contact_position_m": [
+    -0.09641239473010903,
+    -0.17966809606359904,
+    0.5253298524056104
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17319,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.54643004677163e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1044322541374991,
+   "contact_position_m": [
+    -0.09641697183308648,
+    -0.1796754974755182,
+    0.5251856440331149
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17322,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.131605564072622e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1033261706741782,
+   "contact_position_m": [
+    -0.09641984257763508,
+    -0.17968172831651855,
+    0.525043138079764
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "endpoint",
+   "physics_step": 17325,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.713994278238867e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.098092758126003,
+   "contact_position_m": [
+    -0.09640553014721517,
+    -0.17967762754793531,
+    0.5248578263817412
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17329,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.6197889533062e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1056135665406714,
+   "contact_position_m": [
+    -0.09641087777950579,
+    -0.17968592139653924,
+    0.5247168416772491
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17332,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.136351713874005e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1077584278710702,
+   "contact_position_m": [
+    -0.09641309424457059,
+    -0.17969189656363435,
+    0.5245735859541326
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17335,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.42854185848372e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1087385905793976,
+   "contact_position_m": [
+    -0.09641350844655122,
+    -0.17969653098066943,
+    0.5244290962792449
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17339,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.625855902451153e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.105325629030484,
+   "contact_position_m": [
+    -0.09639607381352391,
+    -0.17969017293549425,
+    0.5242372591332478
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17342,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.377039307814669e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1047118848338582,
+   "contact_position_m": [
+    -0.09640021295427981,
+    -0.17969749285765838,
+    0.5240929444197978
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17345,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.9209121514872745e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.103803171031649,
+   "contact_position_m": [
+    -0.09640265260394842,
+    -0.17970362525862252,
+    0.5239499656735723
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17348,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.348109089053552e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1026488324454258,
+   "contact_position_m": [
+    -0.09640409657114751,
+    -0.17970914783046785,
+    0.5238088557368097
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17352,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.830567010104061e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1032132023879073,
+   "contact_position_m": [
+    -0.09638876400184844,
+    -0.17970477469712762,
+    0.5236248914347037
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17355,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.607822365659646e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1062387996356262,
+   "contact_position_m": [
+    -0.09639294813641472,
+    -0.1797124961916081,
+    0.5234837297122907
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17358,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.0512359381898325e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.10795895541399,
+   "contact_position_m": [
+    -0.0963944530174759,
+    -0.1797182194210627,
+    0.5233406788213445
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17361,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.3066964986027984e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1086578817238364,
+   "contact_position_m": [
+    -0.09639445084370803,
+    -0.17972281552406805,
+    0.5231967247550892
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17365,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.513015437012906e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1051612308664676,
+   "contact_position_m": [
+    -0.09637690461396892,
+    -0.17971678588772774,
+    0.523006018224417
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17368,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.262347604237684e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.104410893722969,
+   "contact_position_m": [
+    -0.09638087427173489,
+    -0.17972432564508944,
+    0.5228628506062464
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17371,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.813451959925167e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1034457453754563,
+   "contact_position_m": [
+    -0.09638320249714574,
+    -0.17973075438562763,
+    0.5227212184737083
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17374,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.252955314436554e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1023359472724779,
+   "contact_position_m": [
+    -0.09638456457330505,
+    -0.1797366204080459,
+    0.5225816165805265
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17378,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.7293582943301144e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1048039647928094,
+   "contact_position_m": [
+    -0.09636895462898319,
+    -0.17973255276351546,
+    0.5223985027509288
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17381,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.4667318913468954e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.10738114182497,
+   "contact_position_m": [
+    -0.09637267256227408,
+    -0.17974025377879946,
+    0.5222574009090056
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17384,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.897849020382987e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1088192171931095,
+   "contact_position_m": [
+    -0.09637393105580402,
+    -0.179746123966329,
+    0.5221147928214391
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17387,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.158145793205879e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1093440038266695,
+   "contact_position_m": [
+    -0.09637380911832308,
+    -0.17975098581244625,
+    0.5219716116578652
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17390,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.33294756313201e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1091123642846155,
+   "contact_position_m": [
+    -0.09637297853860918,
+    -0.17975536943987855,
+    0.5218286523608388
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17394,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.5494622405492443e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1049178822768884,
+   "contact_position_m": [
+    -0.09635521745190949,
+    -0.17974984377870404,
+    0.5216407194705767
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17397,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.3217250858318835e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1037932950281044,
+   "contact_position_m": [
+    -0.09635911596542043,
+    -0.17975790184476337,
+    0.5215005761740367
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17400,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.914528849609117e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1026692189403962,
+   "contact_position_m": [
+    -0.09636150769047712,
+    -0.17976498513479894,
+    0.5213626118881265
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17403,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.357401811728439e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1089770793103364,
+   "contact_position_m": [
+    -0.09636264630798352,
+    -0.17977124552047366,
+    0.5212252308013599
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17407,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.6244607484006404e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1091381684228412,
+   "contact_position_m": [
+    -0.09634508902124221,
+    -0.17976632409496043,
+    0.5210393978707034
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17410,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.2931151922991724e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1101585779510341,
+   "contact_position_m": [
+    -0.09634806776754322,
+    -0.17977389397576823,
+    0.5208974562975867
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17413,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.723949461177897e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1104703242907352,
+   "contact_position_m": [
+    -0.09634912311814364,
+    -0.1797800623430502,
+    0.520755269453996
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17416,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.0250384184486905e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.110243157358193,
+   "contact_position_m": [
+    -0.09634910163518282,
+    -0.1797855071476862,
+    0.5206135903622308
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17419,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.263364107463376e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1095719693173423,
+   "contact_position_m": [
+    -0.09634852693359248,
+    -0.1797906501655281,
+    0.5204730488053538
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17423,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.600344996874884e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1052375475674234,
+   "contact_position_m": [
+    -0.0963313455882798,
+    -0.17978642355035,
+    0.5202894801521676
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "endpoint",
+   "physics_step": 17425,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.442367953141121e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1041851622917387,
+   "contact_position_m": [
+    -0.09633550932669503,
+    -0.1797953392557073,
+    0.5201533403594306
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17429,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.987305038808127e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1117941909791575,
+   "contact_position_m": [
+    -0.0963372703108801,
+    -0.1798025044642229,
+    0.520016038770349
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17432,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.272236896451698e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.114100792006395,
+   "contact_position_m": [
+    -0.09633692389639611,
+    -0.1798081443168506,
+    0.5198766303408545
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17436,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.4980634088947575e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.11269440026986,
+   "contact_position_m": [
+    -0.09631871362912774,
+    -0.17980345692924105,
+    0.5196902823138377
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17439,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.1882912506520245e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1127800724834591,
+   "contact_position_m": [
+    -0.09632160737900358,
+    -0.17981154138039282,
+    0.5195493893063412
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17442,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.672817582117078e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1125175124846316,
+   "contact_position_m": [
+    -0.0963228141517628,
+    -0.1798184484699201,
+    0.5194092657214249
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17445,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.0438781455575685e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1119716248685638,
+   "contact_position_m": [
+    -0.09632306036564903,
+    -0.17982475094050138,
+    0.519270497023164
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17449,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.519671494248058e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1080056228059438,
+   "contact_position_m": [
+    -0.09630663997590065,
+    -0.17982188253397507,
+    0.5190895254689565
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17452,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.4241968040942964e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1126562023526632,
+   "contact_position_m": [
+    -0.09631103881927885,
+    -0.17983157045672515,
+    0.5189548757177611
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17455,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.955777917869941e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1160788285780001,
+   "contact_position_m": [
+    -0.09631240647630801,
+    -0.1798390831280643,
+    0.5188181574085805
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17458,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.248276473129496e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1182310482430629,
+   "contact_position_m": [
+    -0.09631183726458716,
+    -0.17984519169727287,
+    0.5186797464033638
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17462,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.514062648429339e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1169028372482896,
+   "contact_position_m": [
+    -0.09629355110859866,
+    -0.1798413357376864,
+    0.5184952371563805
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17465,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.228652967361063e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1169708554258015,
+   "contact_position_m": [
+    -0.0962963568279424,
+    -0.17984998951789358,
+    0.518356069810326
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17468,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.7398652891152094e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1167528782133516,
+   "contact_position_m": [
+    -0.0962974911495912,
+    -0.1798574844161032,
+    0.5182179038805622
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17471,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.137608756804646e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1162983704352256,
+   "contact_position_m": [
+    -0.09629766031425689,
+    -0.1798643815030896,
+    0.5180812794400449
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17475,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.657115852472828e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1126225602010882,
+   "contact_position_m": [
+    -0.09628117088033691,
+    -0.1798624017984111,
+    0.5179033669246471
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17478,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.537827083293854e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1189857527595886,
+   "contact_position_m": [
+    -0.09628509376661487,
+    -0.17987237267335077,
+    0.5177699306697526
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17481,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.0457048069822924e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1220128478367388,
+   "contact_position_m": [
+    -0.09628598548456567,
+    -0.17988017014465954,
+    0.5176342323540205
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17485,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.4763926620224716e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1218614654820345,
+   "contact_position_m": [
+    -0.09626862653816173,
+    -0.17987789299246074,
+    0.5174525270737604
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17488,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.246362367379421e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.122575288024507,
+   "contact_position_m": [
+    -0.09627159156504234,
+    -0.1798873041884003,
+    0.5173149629253369
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17491,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.78238094881742e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1228921843410784,
+   "contact_position_m": [
+    -0.09627263965148813,
+    -0.17989537373934567,
+    0.5171780182051282
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17494,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.1857257939305536e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1228722565214853,
+   "contact_position_m": [
+    -0.09627256992706397,
+    -0.17990272829802903,
+    0.5170422775294867
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17498,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.699898188659037e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1197947729148097,
+   "contact_position_m": [
+    -0.09625563768087214,
+    -0.17990131403990184,
+    0.5168650661255287
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "endpoint",
+   "physics_step": 17500,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.609137609750953e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1192378886116665,
+   "contact_position_m": [
+    -0.09625950505341259,
+    -0.1799118804861244,
+    0.5167337304998302
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17504,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.212095111949665e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1270246411966238,
+   "contact_position_m": [
+    -0.09626086779432153,
+    -0.17992068322464677,
+    0.516601483616718
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17508,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.705223010953937e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1281333925284691,
+   "contact_position_m": [
+    -0.09624355043275272,
+    -0.1799194661226251,
+    0.5164235599538184
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17511,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.484681224794628e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1295065927680408,
+   "contact_position_m": [
+    -0.0962462499398144,
+    -0.17992944444012565,
+    0.5162883160893794
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17514,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.01415338235191e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.130365781091465,
+   "contact_position_m": [
+    -0.0962468996027751,
+    -0.17993799140010178,
+    0.5161532960706445
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17518,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.588746108564391e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1284428581154655,
+   "contact_position_m": [
+    -0.09623005661620397,
+    -0.1799375297109742,
+    0.5159757219871923
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17521,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.4974677884242805e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.8891037582461903,
+   "contact_position_m": [
+    -0.09623366506771958,
+    -0.17994847358397342,
+    0.5158432961151851
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17528,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -1.4707348057467918e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.772770125641116,
+   "contact_position_m": [
+    -0.09633055415475714,
+    -0.18012625465112284,
+    0.5158640527823658
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17530,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.688018467007219e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.151049087762858,
+   "contact_position_m": [
+    -0.09643845087099925,
+    -0.18024161799955718,
+    0.5158884517223062
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17532,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.574341707775698e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.5710226484306746,
+   "contact_position_m": [
+    -0.09653397327218545,
+    -0.1803443108399517,
+    0.5159092278741695
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17534,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -1.8031707263804547e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.1018149003020667,
+   "contact_position_m": [
+    -0.09666388051215667,
+    -0.18047415388237892,
+    0.5159332449309112
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17536,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -2.4124612321732748e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.011518060188823,
+   "contact_position_m": [
+    -0.09678269159444278,
+    -0.1805957952780387,
+    0.5159541624193005
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17538,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -2.8076890023791354e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.015589306602257,
+   "contact_position_m": [
+    -0.09690272701532586,
+    -0.180717943655451,
+    0.5159735536647149
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17541,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -1.1752404168360094e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.9819515377732566,
+   "contact_position_m": [
+    -0.09709617269251813,
+    -0.18090835949159823,
+    0.5159998646097702
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17543,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.30831704984302e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.9924775849557248,
+   "contact_position_m": [
+    -0.09722657382764226,
+    -0.18103676752744957,
+    0.5160164978353311
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17546,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.0560828339312105e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.9097472000457894,
+   "contact_position_m": [
+    -0.09743236882981403,
+    -0.18124192558274077,
+    0.5160421793622696
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17554,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.414700604677267e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.890447483146158,
+   "contact_position_m": [
+    -0.09753396151017385,
+    -0.18143832953127836,
+    0.5161070678644257
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17558,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.2966815609361674e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.6328978716175282,
+   "contact_position_m": [
+    -0.09768499723033743,
+    -0.18161247385985368,
+    0.5161407784878592
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17561,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -2.3572751419767904e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.5817753300112727,
+   "contact_position_m": [
+    -0.0977914532536412,
+    -0.1817345689082991,
+    0.5161639962067406
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17564,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -1.5589065447156256e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.5606922689368319,
+   "contact_position_m": [
+    -0.0978929240398836,
+    -0.18185283385486703,
+    0.5161866838164219
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17566,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -2.2653660913551834e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.637397537190113,
+   "contact_position_m": [
+    -0.09796965109231283,
+    -0.18194016064374519,
+    0.516201518570391
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17573,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -4.803182700972896e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.6855068580540513,
+   "contact_position_m": [
+    -0.09803191694696137,
+    -0.18208031104956698,
+    0.5162522657220814
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17577,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.504850191202304e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.6649947073627847,
+   "contact_position_m": [
+    -0.09807323594506379,
+    -0.18216511809531688,
+    0.5162822021435423
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17583,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.834941708755646e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.7457545354993316,
+   "contact_position_m": [
+    -0.09813337671407478,
+    -0.1822961800305046,
+    0.5163243585954973
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17587,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.71657806476682e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.2310532483914756,
+   "contact_position_m": [
+    -0.0982007932439836,
+    -0.18240904777018863,
+    0.5163558182822501
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17591,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -1.3894930105856672e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 4.047079793687948,
+   "contact_position_m": [
+    -0.09826620492266169,
+    -0.18252396008082283,
+    0.5163896020501992
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17606,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.467288934966682e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.3414157787039933,
+   "contact_position_m": [
+    -0.09841295638594602,
+    -0.18287670699251135,
+    0.5165481666411164
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17610,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.687317788296642e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.412463029214768,
+   "contact_position_m": [
+    -0.09846290840173906,
+    -0.18297710598355932,
+    0.5165897658937632
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17614,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -2.3710180013605288e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.132933188446586,
+   "contact_position_m": [
+    -0.09851236217236171,
+    -0.18307546836659416,
+    0.5166324611189731
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17617,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.775234353819566e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.697074711727024,
+   "contact_position_m": [
+    -0.09854565259496223,
+    -0.1831452318461326,
+    0.5166658402157865
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17620,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.1262558280143685e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.7716287761119704,
+   "contact_position_m": [
+    -0.09857777186456576,
+    -0.1832116334143114,
+    0.5166973900850996
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17624,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -2.762667266952533e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.3166509645371205,
+   "contact_position_m": [
+    -0.0986226259177507,
+    -0.1832998202104367,
+    0.5167402049560769
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17628,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -9.425204243593364e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.9973766929535017,
+   "contact_position_m": [
+    -0.098665130664823,
+    -0.18338448213297762,
+    0.5167823758975768
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17632,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.864836330035563e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.8222474774909894,
+   "contact_position_m": [
+    -0.09870499276510916,
+    -0.1834639682570728,
+    0.5168207477202008
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17635,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.4168419023019705e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.9971583396941486,
+   "contact_position_m": [
+    -0.09874134045811349,
+    -0.18352784055651714,
+    0.5168513314755521
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17643,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.104061346545947e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1980627282412517,
+   "contact_position_m": [
+    -0.09876265114926426,
+    -0.18363679924302037,
+    0.5169240281044507
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17646,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -1.7017863544654867e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1719265421812615,
+   "contact_position_m": [
+    -0.09879517297966614,
+    -0.18369349739782076,
+    0.5169526581856155
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17657,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.704173357208233e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1854905461673562,
+   "contact_position_m": [
+    -0.09889507621669805,
+    -0.18388197178480017,
+    0.5170505830016243
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17660,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.681611533955554e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2515666827589513,
+   "contact_position_m": [
+    -0.09892544017546316,
+    -0.18393385034274395,
+    0.517075907030937
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17663,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.290340502010245e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.254344072382275,
+   "contact_position_m": [
+    -0.098956705020624,
+    -0.18398481859128127,
+    0.5170999722396449
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17665,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.7124266636320586e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.5299427289742893,
+   "contact_position_m": [
+    -0.09897833287375973,
+    -0.18401929916946522,
+    0.5171161201212965
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17671,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.579612015473636e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.241127377856782,
+   "contact_position_m": [
+    -0.0990014931613711,
+    -0.18408938359156515,
+    0.5171595127953539
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17674,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.185922920327449e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2112912511489669,
+   "contact_position_m": [
+    -0.09902862098142062,
+    -0.1841349294459539,
+    0.5171825005047459
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17677,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.2934073044938676e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2474930389191354,
+   "contact_position_m": [
+    -0.09905733121655681,
+    -0.1841810871056439,
+    0.517205337434505
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17679,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.3822901951948217e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2806256494385058,
+   "contact_position_m": [
+    -0.09907728824139042,
+    -0.18421215931529034,
+    0.5172203517650925
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17681,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -1.8505250964063157e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2821318483858442,
+   "contact_position_m": [
+    -0.09909716774874243,
+    -0.1842426480050779,
+    0.5172348577879983
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17684,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -1.1787172585385952e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.748675938121554,
+   "contact_position_m": [
+    -0.09912845541391632,
+    -0.18429010388199024,
+    0.5172576685065468
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17688,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.25229815424221e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.7733742073710572,
+   "contact_position_m": [
+    -0.09916750840419876,
+    -0.18434824545511294,
+    0.517284412770096
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17690,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -2.183476985041094e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1597130407401635,
+   "contact_position_m": [
+    -0.09917771654703968,
+    -0.1843703102409622,
+    0.5172962035878087
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17699,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -9.47469286677197e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.179108764742252,
+   "contact_position_m": [
+    -0.09922004255941512,
+    -0.18445958732504444,
+    0.5173459173880244
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17706,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.204390382722383e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.149519908509822,
+   "contact_position_m": [
+    -0.0992538686667736,
+    -0.184525570756779,
+    0.517382018007054
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17713,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.679872022326245e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2129497624714909,
+   "contact_position_m": [
+    -0.09927433695992194,
+    -0.18457907542362167,
+    0.5174147830847821
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17717,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.567055849762956e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.212260197781055,
+   "contact_position_m": [
+    -0.09929280673897128,
+    -0.1846135923740136,
+    0.5174334648115163
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17720,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.693336793385255e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1149147453170556,
+   "contact_position_m": [
+    -0.0993078463134674,
+    -0.18463963609030873,
+    0.5174469167378357
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17724,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -5.772950005228589e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1982108931583313,
+   "contact_position_m": [
+    -0.09932505460153714,
+    -0.1846711213628537,
+    0.5174633551267813
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17727,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -3.4131943940785957e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1536403454812312,
+   "contact_position_m": [
+    -0.09933973532926625,
+    -0.18469537060180133,
+    0.517475454700415
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17735,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -9.267340924706303e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1633421715512866,
+   "contact_position_m": [
+    -0.09935424177907456,
+    -0.1847378597380792,
+    0.5175021100576254
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17740,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.962404645457495e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0391694949763053,
+   "contact_position_m": [
+    -0.09936920521695122,
+    -0.1847678548950669,
+    0.517518911175494
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17747,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.1601728508521e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0643302006551616,
+   "contact_position_m": [
+    -0.09938791754635634,
+    -0.1848050334246998,
+    0.5175396647545277
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17752,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.631641387410845e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0854767782528878,
+   "contact_position_m": [
+    -0.09940222085162662,
+    -0.1848313574557713,
+    0.517553560048875
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17762,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -6.833814210083829e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0219847734103225,
+   "contact_position_m": [
+    -0.09941671365012683,
+    -0.18486792052902465,
+    0.5175759341036231
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17782,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -8.299463207583208e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0080886801063753,
+   "contact_position_m": [
+    -0.0994360433769921,
+    -0.18492335413865305,
+    0.5176117973600374
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "porcelain_mug_1"
+   ],
+   "collision_kind": "object_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 17920,
+   "geom1": "collision_obstacle_1_g1",
+   "geom2": "porcelain_mug_1_g3",
+   "distance_m": -7.673304017453064e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1998625622181567,
+   "contact_position_m": [
+    -0.09944538730470498,
+    -0.18501969224596793,
+    0.5176994047708392
+   ]
+  }
+ ],
+ "max_penetration_m": 0.00021798808402183546,
+ "max_forbidden_force_n": 4.047079793687948,
+ "max_obstacle_force_n": 4.047079793687948,
+ "obstacle_max_displacement_m": 0.03875952929693158,
+ "obstacle_max_rotation_deg": 39.90249098317386,
+ "distractor_max_displacement_m": 0.0,
+ "distractor_max_rotation_deg": 0.0,
+ "displaced_distractors": {},
+ "force_threshold_n": 1.0,
+ "displacement_threshold_m": 0.002,
+ "rotation_threshold_deg": 2.0,
+ "container_displacement_limit_m": 0.02,
+ "scope_exclusions": [
+  "same-owner contacts, including robot self-contact and internal fixture mechanics"
+ ],
+ "execution_time_s": 241.19045996665955,
+ "model_queries": 14.0
+}

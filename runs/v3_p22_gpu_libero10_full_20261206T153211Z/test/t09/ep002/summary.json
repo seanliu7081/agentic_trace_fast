@@ -1,0 +1,863 @@
+{
+ "task": "t09",
+ "episode": 2,
+ "language": "put the yellow and white mug in the microwave and close it",
+ "language_original": "put the yellow and white mug in the microwave and close it",
+ "build": "a16c8b25cc76001a",
+ "motion": "trace",
+ "placement": "v3_p22_gpu",
+ "safety": "default",
+ "safety_cfg": {
+  "mode": "default"
+ },
+ "lrl": null,
+ "in_release": "program",
+ "turbo_parts": [
+  "anchors",
+  "dedup_ends",
+  "dsl",
+  "gpu_esdf",
+  "gpu_trace",
+  "no_trace_io",
+  "p22_instructions"
+ ],
+ "service_tier": "default",
+ "trace_dump_snapshots": false,
+ "status": "finished",
+ "policy_finished": true,
+ "success": true,
+ "success_step": 1796,
+ "first_libero_done_step": 1796,
+ "settle_steps": 10,
+ "post_retreat_settled_goal": true,
+ "cap": {
+  "control_s": 600.0,
+  "calls": 50,
+  "reached": null,
+  "at_s": null,
+  "calls_at_stop": null
+ },
+ "scene_collision_free": false,
+ "added_obstacle_collision_free": false,
+ "collision_free_success": false,
+ "colliding_pairs": [
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "onsets": 1,
+   "max_pen": 8.686158578286562e-05,
+   "first": {
+    "owners": [
+     "collision_obstacle_1",
+     "robot"
+    ],
+    "collision_kind": "object_robot",
+    "trigger": "contact_force",
+    "phase": "physics",
+    "physics_step": 13131,
+    "geom1": "collision_obstacle_1_g2",
+    "geom2": "robot0_link6_collision",
+    "distance_m": -4.415274834470434e-06,
+    "includemargin_m": 0.0,
+    "normal_force_n": 1.77516643021071,
+    "contact_position_m": [
+     0.007802767529302509,
+     -0.10011126342421112,
+     0.9965490113054041
+    ]
+   }
+  },
+  {
+   "owners": [
+    "kitchen_table",
+    "robot"
+   ],
+   "onsets": 157,
+   "max_pen": 2.1627611600072427e-05,
+   "first": {
+    "owners": [
+     "kitchen_table",
+     "robot"
+    ],
+    "collision_kind": "robot_world",
+    "trigger": "contact_force",
+    "phase": "physics",
+    "physics_step": 11437,
+    "geom1": "table_collision",
+    "geom2": "gripper0_hand_collision",
+    "distance_m": -8.048083470324485e-06,
+    "includemargin_m": 0.0,
+    "normal_force_n": 14.1165505180935,
+    "contact_position_m": [
+     0.017901696286809765,
+     0.15702608019901548,
+     0.8999984083066809
+    ]
+   }
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "robot"
+   ],
+   "onsets": 86,
+   "max_pen": 0.0,
+   "first": {
+    "owners": [
+     "microwave_1",
+     "robot"
+    ],
+    "collision_kind": "fixture_robot",
+    "trigger": "contact_force",
+    "phase": "physics",
+    "physics_step": 20495,
+    "geom1": "microwave_1_g8",
+    "geom2": "gripper0_hand_collision",
+    "distance_m": 0.0009998374202685237,
+    "includemargin_m": 0.001,
+    "normal_force_n": 7.041233339286974,
+    "contact_position_m": [
+     0.0956241776843276,
+     0.2299957407878328,
+     1.0352749230109957
+    ]
+   }
+  }
+ ],
+ "allowed_contacts_by_reason": {
+  "tabletop_support": {
+   "initial": 48,
+   "physics": 1199749,
+   "endpoint": 47969
+  },
+  "target_finger_grasp": {
+   "initial": 0,
+   "physics": 105311,
+   "endpoint": 4211
+  },
+  "goal_destination_cavity": {
+   "initial": 0,
+   "physics": 62146,
+   "endpoint": 2489
+  },
+  "fixture_manipulation": {
+   "initial": 0,
+   "physics": 2163,
+   "endpoint": 77
+  }
+ },
+ "wall_s_policy": 486.6,
+ "wall_s_total": 486.9,
+ "sim_steps": 1892,
+ "sim_time_s": 94.6,
+ "model": {
+  "name": "gpt-6.2-astra",
+  "effort": "high",
+  "calls": 29,
+  "ok": 29,
+  "latency_s": [
+   5.57,
+   6.42,
+   23.52,
+   39.41,
+   11.97,
+   9.9,
+   12.26,
+   27.35,
+   9.7,
+   5.16,
+   5.74,
+   5.92,
+   4.5,
+   6.55,
+   6.61,
+   10.69,
+   23.26,
+   8.36,
+   17.83,
+   11.59,
+   6.42,
+   8.29,
+   10.13,
+   7.04,
+   11.05,
+   11.39,
+   14.8,
+   5.53,
+   4.03
+  ],
+  "kinds": [
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract"
+  ],
+  "output_tokens": 7353,
+  "reasoning_tokens": 3606
+ },
+ "timing": {
+  "model": 331.6980871167034,
+  "measure": 0.06862463243305683,
+  "plan": 12.565,
+  "execute": 7.149
+ },
+ "segmenter": {
+  "calls": 6,
+  "s": 0.9
+ },
+ "program": {
+  "status": "finish",
+  "why": "The fingertips are clear, and the microwave door remains flush with the housing after release, with the yellow and white mug inside.",
+  "obstacle_map": null,
+  "segments": [],
+  "measurements": []
+ },
+ "ledger": [
+  {
+   "step": 41,
+   "queue": 1,
+   "segment_id": "segment_01",
+   "object": "yellow-and-white mug",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 41,
+   "measured_gap_mm": 78.61
+  },
+  {
+   "step": 100,
+   "queue": 1,
+   "segment_id": "segment_02",
+   "object": "yellow-and-white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 59,
+   "measured_gap_mm": 78.97
+  },
+  {
+   "step": 114,
+   "queue": 1,
+   "segment_id": "segment_03",
+   "object": "yellow-and-white mug",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 14,
+   "measured_gap_mm": 12.17
+  },
+  {
+   "step": 175,
+   "queue": 1,
+   "segment_id": "segment_04",
+   "object": "yellow-and-white mug",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 61,
+   "measured_gap_mm": 9.6
+  },
+  {
+   "step": 252,
+   "queue": 3,
+   "segment_id": "segment_01",
+   "object": "yellow-and-white mug",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 77,
+   "measured_gap_mm": 9.58
+  },
+  {
+   "step": 257,
+   "queue": 3,
+   "segment_id": "segment_02",
+   "object": "yellow-and-white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 5,
+   "measured_gap_mm": 9.58
+  },
+  {
+   "step": 305,
+   "queue": 4,
+   "segment_id": "segment_01",
+   "object": "yellow-and-white mug",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 48,
+   "measured_gap_mm": 9.57
+  },
+  {
+   "step": 305,
+   "queue": 4,
+   "segment_id": "segment_02",
+   "object": "yellow-and-white mug",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "interrupted",
+   "reason": "no_path",
+   "actions": 0,
+   "measured_gap_mm": 9.57
+  },
+  {
+   "step": 334,
+   "queue": 5,
+   "segment_id": "segment_01",
+   "object": "yellow-and-white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 29,
+   "measured_gap_mm": 9.61
+  },
+  {
+   "step": 364,
+   "queue": 5,
+   "segment_id": "segment_02",
+   "object": "yellow-and-white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 30,
+   "measured_gap_mm": 9.61
+  },
+  {
+   "step": 398,
+   "queue": 5,
+   "segment_id": "segment_03",
+   "object": "yellow-and-white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 34,
+   "measured_gap_mm": 9.73
+  },
+  {
+   "step": 485,
+   "queue": 5,
+   "segment_id": "segment_04",
+   "object": "yellow-and-white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 87,
+   "measured_gap_mm": 10.68
+  },
+  {
+   "step": 502,
+   "queue": 6,
+   "segment_id": "segment_01",
+   "object": "yellow-and-white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 17,
+   "measured_gap_mm": 11.07
+  },
+  {
+   "step": 527,
+   "queue": 7,
+   "segment_id": "segment_01",
+   "object": "yellow-and-white mug",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 25,
+   "measured_gap_mm": 9.61
+  },
+  {
+   "step": 547,
+   "queue": 8,
+   "segment_id": "segment_01",
+   "object": "yellow-and-white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 20,
+   "measured_gap_mm": 9.58
+  },
+  {
+   "step": 568,
+   "queue": 8,
+   "segment_id": "segment_02",
+   "object": "yellow-and-white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 21,
+   "measured_gap_mm": 9.58
+  },
+  {
+   "step": 588,
+   "queue": 8,
+   "segment_id": "segment_03",
+   "object": "yellow-and-white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 20,
+   "measured_gap_mm": 9.57
+  },
+  {
+   "step": 601,
+   "queue": 8,
+   "segment_id": "segment_04",
+   "object": "yellow-and-white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 13,
+   "measured_gap_mm": 10.59
+  },
+  {
+   "step": 659,
+   "queue": 8,
+   "segment_id": "segment_05",
+   "object": "yellow-and-white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 58,
+   "measured_gap_mm": 10.58
+  },
+  {
+   "step": 661,
+   "queue": 8,
+   "segment_id": "segment_06",
+   "object": "yellow-and-white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 2,
+   "measured_gap_mm": 10.57
+  },
+  {
+   "step": 673,
+   "queue": 9,
+   "segment_id": "segment_01",
+   "object": "yellow-and-white mug",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 12,
+   "measured_gap_mm": 10.28
+  },
+  {
+   "step": 729,
+   "queue": 9,
+   "segment_id": "segment_02",
+   "object": "yellow-and-white mug",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 56,
+   "measured_gap_mm": 13.3
+  },
+  {
+   "step": 754,
+   "queue": 10,
+   "segment_id": "segment_01",
+   "object": "yellow-and-white mug",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 25,
+   "measured_gap_mm": 9.69
+  },
+  {
+   "step": 893,
+   "queue": 12,
+   "segment_id": "segment_01",
+   "object": "yellow-and-white mug",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 139,
+   "measured_gap_mm": 11.54
+  },
+  {
+   "step": 912,
+   "queue": 13,
+   "segment_id": "segment_01",
+   "object": "yellow-and-white mug",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 19,
+   "measured_gap_mm": 77.36
+  },
+  {
+   "step": 963,
+   "queue": 14,
+   "segment_id": "segment_01",
+   "object": null,
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 51,
+   "measured_gap_mm": 78.86
+  },
+  {
+   "step": 993,
+   "queue": 14,
+   "segment_id": "segment_02",
+   "object": "yellow-and-white mug",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 30,
+   "measured_gap_mm": 78.95
+  },
+  {
+   "step": 1012,
+   "queue": 16,
+   "segment_id": "segment_01",
+   "object": null,
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 19,
+   "measured_gap_mm": 0.92
+  },
+  {
+   "step": 1040,
+   "queue": 16,
+   "segment_id": "segment_02",
+   "object": "yellow-and-white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 28,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1094,
+   "queue": 16,
+   "segment_id": "segment_03",
+   "object": "yellow-and-white mug",
+   "skill": "approach",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 54,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1150,
+   "queue": 17,
+   "segment_id": "segment_01",
+   "object": null,
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 56,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1150,
+   "queue": 21,
+   "segment_id": "segment_01",
+   "object": "microwave door",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "interrupted",
+   "reason": "no_path",
+   "actions": 0,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1150,
+   "queue": 22,
+   "segment_id": "segment_01",
+   "object": null,
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 0,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1171,
+   "queue": 23,
+   "segment_id": "segment_01",
+   "object": null,
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 21,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1225,
+   "queue": 23,
+   "segment_id": "segment_02",
+   "object": null,
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 54,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1284,
+   "queue": 23,
+   "segment_id": "segment_03",
+   "object": null,
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 59,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1325,
+   "queue": 23,
+   "segment_id": "segment_04",
+   "object": null,
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "interrupted",
+   "reason": "tube_exit",
+   "actions": 41,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1357,
+   "queue": 24,
+   "segment_id": "segment_01",
+   "object": null,
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 32,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1414,
+   "queue": 24,
+   "segment_id": "segment_02",
+   "object": "microwave door",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 57,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1456,
+   "queue": 24,
+   "segment_id": "segment_03",
+   "object": "microwave door",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 42,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1473,
+   "queue": 25,
+   "segment_id": "segment_01",
+   "object": null,
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 17,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1531,
+   "queue": 25,
+   "segment_id": "segment_02",
+   "object": "microwave door",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 58,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1588,
+   "queue": 25,
+   "segment_id": "segment_03",
+   "object": "microwave door",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 57,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1642,
+   "queue": 26,
+   "segment_id": "segment_01",
+   "object": "microwave door",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 54,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1697,
+   "queue": 26,
+   "segment_id": "segment_02",
+   "object": "microwave door",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 55,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1750,
+   "queue": 26,
+   "segment_id": "segment_03",
+   "object": "microwave door",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 53,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1778,
+   "queue": 27,
+   "segment_id": "segment_01",
+   "object": "microwave door",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 28,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1814,
+   "queue": 27,
+   "segment_id": "segment_02",
+   "object": "microwave door",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 36,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1834,
+   "queue": 28,
+   "segment_id": "segment_01",
+   "object": null,
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 20,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1882,
+   "queue": 28,
+   "segment_id": "segment_02",
+   "object": null,
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 48,
+   "measured_gap_mm": -0.0
+  }
+ ],
+ "repairs": 0,
+ "trace": {
+  "mode": "trace",
+  "requests": 10,
+  "results": {
+   "no_path": 6,
+   "certified": 4
+  },
+  "reactions": {
+   "next_candidate": 2
+  },
+  "executions": 4,
+  "fast_path_share": 0.2,
+  "solve_ms_p50": 481.4,
+  "solve_ms_p95": 2386.9,
+  "guard_stops": {
+   "tube_exit": 1
+  }
+ }
+}

@@ -1,0 +1,435 @@
+{
+ "success_wo_collision": false,
+ "collision_free_success": false,
+ "raw_goal_success": true,
+ "metric_version": "scene-contact-v3",
+ "metric_scope": "scene_inter_object",
+ "obstacle_name": "collision_obstacle_1",
+ "scene_collision_free": false,
+ "added_obstacle_collision_free": false,
+ "scene_collision_count": 17,
+ "added_obstacle_collision_count": 17,
+ "distinct_onset_events": 17,
+ "added_obstacle_distinct_onset_events": 17,
+ "physics_steps": 11725,
+ "inspections_by_phase": {
+  "initial": 1,
+  "physics": 11725,
+  "endpoint": 469
+ },
+ "physics_contact_samples": 141,
+ "initial_contact_samples": 0,
+ "endpoint_contact_samples": 7,
+ "allowed_table_support_samples_by_phase": {
+  "initial": 20,
+  "physics": 197303,
+  "endpoint": 7894
+ },
+ "allowed_contacts_by_reason": {
+  "tabletop_support": {
+   "initial": 20,
+   "physics": 197303,
+   "endpoint": 7894
+  },
+  "target_finger_grasp": {
+   "initial": 0,
+   "physics": 53328,
+   "endpoint": 2135
+  },
+  "goal_destination_cavity": {
+   "initial": 0,
+   "physics": 8072,
+   "endpoint": 324
+  }
+ },
+ "subthreshold_contact_samples_by_phase": {
+  "initial": 0,
+  "physics": 357,
+  "endpoint": 15
+ },
+ "ignored_same_owner_contact_samples_by_phase": {
+  "initial": 0,
+  "physics": 0,
+  "endpoint": 0
+ },
+ "colliding_pairs": [
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "physics_contact_samples": 141,
+   "initial_contact_samples": 0,
+   "endpoint_contact_samples": 7,
+   "distinct_onset_events": 17,
+   "max_penetration_m": 0.00026734045699437867,
+   "max_normal_force_n": 8.760519597306748,
+   "geom_pairs": [
+    [
+     "collision_obstacle_1_g3",
+     "gripper0_hand_collision"
+    ]
+   ]
+  }
+ ],
+ "onset_events": [
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 2249,
+   "geom1": "collision_obstacle_1_g3",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -2.7034713864825463e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 8.665089403382497,
+   "contact_position_m": [
+    -0.24710348907716587,
+    0.09960218496300456,
+    1.0537820577082544
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 2502,
+   "geom1": "collision_obstacle_1_g3",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -2.497087599767655e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.3110409523251008,
+   "contact_position_m": [
+    -0.24677342157479093,
+    0.09973748185888358,
+    1.0507745130093638
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 2506,
+   "geom1": "collision_obstacle_1_g3",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -2.6593457347559852e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.5907125228711314,
+   "contact_position_m": [
+    -0.24675300655726587,
+    0.09973007751394306,
+    1.0506489715516685
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 2511,
+   "geom1": "collision_obstacle_1_g3",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -1.0303854747258831e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.4668432195250247,
+   "contact_position_m": [
+    -0.24669631477642523,
+    0.09969104975449104,
+    1.05050482932393
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 2518,
+   "geom1": "collision_obstacle_1_g3",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -1.4817352645563166e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.4072943998916831,
+   "contact_position_m": [
+    -0.2465591078947479,
+    0.09965981727332274,
+    1.0503535006305436
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 2524,
+   "geom1": "collision_obstacle_1_g3",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -3.547158856006318e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.4116789735224877,
+   "contact_position_m": [
+    -0.24640068744734409,
+    0.09964711948533828,
+    1.0502623111574136
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "endpoint",
+   "physics_step": 2525,
+   "geom1": "collision_obstacle_1_g3",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -5.079372036309317e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2144896964647263,
+   "contact_position_m": [
+    -0.24638924771881843,
+    0.09961598760720732,
+    1.0502017766193337
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 2532,
+   "geom1": "collision_obstacle_1_g3",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -3.0947925252368294e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1065125992621405,
+   "contact_position_m": [
+    -0.2463561607150838,
+    0.09960793772257473,
+    1.0500533427528522
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 2539,
+   "geom1": "collision_obstacle_1_g3",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -3.484350292075006e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.5056055726887214,
+   "contact_position_m": [
+    -0.24627048848533317,
+    0.09958218665187737,
+    1.0499166218319749
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 2545,
+   "geom1": "collision_obstacle_1_g3",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -3.198928233240236e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.2561266678835996,
+   "contact_position_m": [
+    -0.24619804186835714,
+    0.09953779427589099,
+    1.0498041929006
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "endpoint",
+   "physics_step": 2550,
+   "geom1": "collision_obstacle_1_g3",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -1.5690826556942588e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1820827519569193,
+   "contact_position_m": [
+    -0.24610273951887282,
+    0.09952618682177491,
+    1.049726292252909
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 2556,
+   "geom1": "collision_obstacle_1_g3",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -3.216416938176907e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.3447537353238836,
+   "contact_position_m": [
+    -0.24600275325277063,
+    0.09952118250555862,
+    1.0496828551374071
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 2562,
+   "geom1": "collision_obstacle_1_g3",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -2.6785369375151836e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.259672379965047,
+   "contact_position_m": [
+    -0.24592685918625784,
+    0.09949871358303444,
+    1.0496092557648318
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 2568,
+   "geom1": "collision_obstacle_1_g3",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -3.0244770309521465e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1126247698031713,
+   "contact_position_m": [
+    -0.24587294075967997,
+    0.09948396635230072,
+    1.0495349778969132
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 2573,
+   "geom1": "collision_obstacle_1_g3",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -8.853075121735258e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.030947570758432,
+   "contact_position_m": [
+    -0.2458349078279895,
+    0.0994549396159817,
+    1.0494708348839432
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 2577,
+   "geom1": "collision_obstacle_1_g3",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -1.7181919202625437e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1013433852044479,
+   "contact_position_m": [
+    -0.24581145548624406,
+    0.09945044077760631,
+    1.0494256023097919
+   ]
+  },
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 2582,
+   "geom1": "collision_obstacle_1_g3",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -3.333294921977753e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0113145690377703,
+   "contact_position_m": [
+    -0.24578737802014866,
+    0.09942807886919762,
+    1.049365922472636
+   ]
+  }
+ ],
+ "max_penetration_m": 0.00026734045699437867,
+ "max_forbidden_force_n": 8.760519597306748,
+ "max_obstacle_force_n": 8.760519597306748,
+ "obstacle_max_displacement_m": 0.000994786214194581,
+ "obstacle_max_rotation_deg": 1.3672255602652266,
+ "distractor_max_displacement_m": 0.0,
+ "distractor_max_rotation_deg": 0.0,
+ "displaced_distractors": {},
+ "force_threshold_n": 1.0,
+ "displacement_threshold_m": 0.002,
+ "rotation_threshold_deg": 2.0,
+ "container_displacement_limit_m": 0.02,
+ "scope_exclusions": [
+  "same-owner contacts, including robot self-contact and internal fixture mechanics"
+ ],
+ "execution_time_s": 74.51731634140015,
+ "model_queries": 5.0
+}

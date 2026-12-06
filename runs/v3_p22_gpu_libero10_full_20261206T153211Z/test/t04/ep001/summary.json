@@ -1,0 +1,405 @@
+{
+ "task": "t04",
+ "episode": 1,
+ "language": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+ "language_original": "put the white mug on the left plate and put the yellow and white mug on the right plate",
+ "build": "a16c8b25cc76001a",
+ "motion": "trace",
+ "placement": "v3_p22_gpu",
+ "safety": "default",
+ "safety_cfg": {
+  "mode": "default"
+ },
+ "lrl": null,
+ "in_release": "program",
+ "turbo_parts": [
+  "anchors",
+  "dedup_ends",
+  "dsl",
+  "gpu_esdf",
+  "gpu_trace",
+  "no_trace_io",
+  "p22_instructions"
+ ],
+ "service_tier": "default",
+ "trace_dump_snapshots": false,
+ "status": "finished",
+ "policy_finished": true,
+ "success": true,
+ "success_step": 849,
+ "first_libero_done_step": 849,
+ "settle_steps": 10,
+ "post_retreat_settled_goal": true,
+ "cap": {
+  "control_s": 600.0,
+  "calls": 50,
+  "reached": null,
+  "at_s": null,
+  "calls_at_stop": null
+ },
+ "scene_collision_free": true,
+ "added_obstacle_collision_free": true,
+ "collision_free_success": true,
+ "colliding_pairs": [],
+ "allowed_contacts_by_reason": {
+  "tabletop_support": {
+   "initial": 56,
+   "physics": 865803,
+   "endpoint": 34627
+  },
+  "target_finger_grasp": {
+   "initial": 0,
+   "physics": 58457,
+   "endpoint": 2344
+  },
+  "goal_destination_cavity": {
+   "initial": 0,
+   "physics": 62309,
+   "endpoint": 2500
+  }
+ },
+ "wall_s_policy": 199.7,
+ "wall_s_total": 200.0,
+ "sim_steps": 978,
+ "sim_time_s": 48.9,
+ "model": {
+  "name": "gpt-6.2-astra",
+  "effort": "high",
+  "calls": 13,
+  "ok": 13,
+  "latency_s": [
+   7.19,
+   11.35,
+   8.96,
+   8.43,
+   12.86,
+   13.46,
+   5.15,
+   7.46,
+   11.35,
+   4.42,
+   11.92,
+   5.06,
+   3.47
+  ],
+  "kinds": [
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract"
+  ],
+  "output_tokens": 2751,
+  "reasoning_tokens": 1002
+ },
+ "timing": {
+  "model": 111.50017477665097,
+  "measure": 0.014711840078234673,
+  "plan": 5.787,
+  "execute": 9.707
+ },
+ "segmenter": {
+  "calls": 10,
+  "s": 1.4
+ },
+ "program": {
+  "status": "finish",
+  "why": "The white mug rests upright on the left plate. The yellow-and-white mug remains upright on the right plate after the gripper opened and lifted clear.",
+  "obstacle_map": null,
+  "segments": [],
+  "measurements": []
+ },
+ "ledger": [
+  {
+   "step": 37,
+   "queue": 1,
+   "segment_id": "segment_01",
+   "object": "white mug",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 37,
+   "measured_gap_mm": 78.54
+  },
+  {
+   "step": 101,
+   "queue": 1,
+   "segment_id": "segment_02",
+   "object": "white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 64,
+   "measured_gap_mm": 78.97
+  },
+  {
+   "step": 116,
+   "queue": 1,
+   "segment_id": "segment_03",
+   "object": "white mug",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 15,
+   "measured_gap_mm": 5.02
+  },
+  {
+   "step": 178,
+   "queue": 1,
+   "segment_id": "segment_04",
+   "object": "white mug",
+   "skill": "approach",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 62,
+   "measured_gap_mm": 4.72
+  },
+  {
+   "step": 211,
+   "queue": 2,
+   "segment_id": "segment_01",
+   "object": "white mug",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 33,
+   "measured_gap_mm": 4.72
+  },
+  {
+   "step": 259,
+   "queue": 2,
+   "segment_id": "segment_02",
+   "object": "white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 48,
+   "measured_gap_mm": 4.72
+  },
+  {
+   "step": 278,
+   "queue": 2,
+   "segment_id": "segment_03",
+   "object": "white mug",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 19,
+   "measured_gap_mm": 77.08
+  },
+  {
+   "step": 332,
+   "queue": 2,
+   "segment_id": "segment_04",
+   "object": "white mug",
+   "skill": "approach",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 54,
+   "measured_gap_mm": 78.82
+  },
+  {
+   "step": 397,
+   "queue": 3,
+   "segment_id": "segment_01",
+   "object": "yellow and white mug",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "interrupted",
+   "reason": "contact",
+   "actions": 65,
+   "measured_gap_mm": 78.69
+  },
+  {
+   "step": 459,
+   "queue": 4,
+   "segment_id": "segment_01",
+   "object": "yellow and white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 62,
+   "measured_gap_mm": 78.93
+  },
+  {
+   "step": 471,
+   "queue": 5,
+   "segment_id": "segment_01",
+   "object": "yellow and white mug",
+   "skill": "approach",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 12,
+   "measured_gap_mm": 78.94
+  },
+  {
+   "step": 524,
+   "queue": 6,
+   "segment_id": "segment_01",
+   "object": "yellow and white mug",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 53,
+   "measured_gap_mm": 78.93
+  },
+  {
+   "step": 524,
+   "queue": 7,
+   "segment_id": "segment_01",
+   "object": "yellow and white mug",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "interrupted",
+   "reason": "no_path",
+   "actions": 0,
+   "measured_gap_mm": 78.93
+  },
+  {
+   "step": 627,
+   "queue": 8,
+   "segment_id": "segment_01",
+   "object": "yellow and white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 103,
+   "measured_gap_mm": 78.87
+  },
+  {
+   "step": 665,
+   "queue": 9,
+   "segment_id": "segment_01",
+   "object": "yellow and white mug",
+   "skill": "approach",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 38,
+   "measured_gap_mm": 78.86
+  },
+  {
+   "step": 679,
+   "queue": 10,
+   "segment_id": "segment_01",
+   "object": "yellow and white mug",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 14,
+   "measured_gap_mm": 10.49
+  },
+  {
+   "step": 722,
+   "queue": 10,
+   "segment_id": "segment_02",
+   "object": "yellow and white mug",
+   "skill": "approach",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 43,
+   "measured_gap_mm": 10.34
+  },
+  {
+   "step": 766,
+   "queue": 11,
+   "segment_id": "segment_01",
+   "object": "yellow and white mug",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 44,
+   "measured_gap_mm": 10.19
+  },
+  {
+   "step": 803,
+   "queue": 11,
+   "segment_id": "segment_02",
+   "object": "yellow and white mug",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 37,
+   "measured_gap_mm": 10.06
+  },
+  {
+   "step": 895,
+   "queue": 11,
+   "segment_id": "segment_03",
+   "object": "yellow and white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 92,
+   "measured_gap_mm": 12.2
+  },
+  {
+   "step": 914,
+   "queue": 12,
+   "segment_id": "segment_01",
+   "object": "yellow and white mug",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 19,
+   "measured_gap_mm": 77.08
+  },
+  {
+   "step": 968,
+   "queue": 12,
+   "segment_id": "segment_02",
+   "object": "yellow and white mug",
+   "skill": "approach",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 54,
+   "measured_gap_mm": 78.78
+  }
+ ],
+ "repairs": 0,
+ "trace": {
+  "mode": "trace",
+  "requests": 9,
+  "results": {
+   "certified": 5,
+   "no_path": 4
+  },
+  "reactions": {
+   "next_candidate": 1
+  },
+  "executions": 5,
+  "fast_path_share": 0.333,
+  "solve_ms_p50": 505.6,
+  "solve_ms_p95": 1104.1,
+  "guard_stops": {
+   "contact": 1
+  }
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "success_wo_collision": false,
+ "collision_free_success": false,
+ "raw_goal_success": false,
+ "metric_version": "scene-contact-v3",
+ "metric_scope": "scene_inter_object",
+ "obstacle_name": "collision_obstacle_1",
+ "scene_collision_free": false,
+ "added_obstacle_collision_free": true,
+ "scene_collision_count": 3,
+ "added_obstacle_collision_count": 0,
+ "distinct_onset_events": 3,
+ "added_obstacle_distinct_onset_events": 0,
+ "physics_steps": 53800,
+ "inspections_by_phase": {
+  "initial": 1,
+  "physics": 53800,
+  "endpoint": 2152
+ },
+ "physics_contact_samples": 5426,
+ "initial_contact_samples": 0,
+ "endpoint_contact_samples": 216,
+ "allowed_table_support_samples_by_phase": {
+  "initial": 48,
+  "physics": 1499799,
+  "endpoint": 59973
+ },
+ "allowed_contacts_by_reason": {
+  "tabletop_support": {
+   "initial": 48,
+   "physics": 1499799,
+   "endpoint": 59973
+  },
+  "target_finger_grasp": {
+   "initial": 0,
+   "physics": 347662,
+   "endpoint": 13902
+  },
+  "goal_destination_cavity": {
+   "initial": 0,
+   "physics": 18793,
+   "endpoint": 751
+  }
+ },
+ "subthreshold_contact_samples_by_phase": {
+  "initial": 0,
+  "physics": 1215,
+  "endpoint": 50
+ },
+ "ignored_same_owner_contact_samples_by_phase": {
+  "initial": 0,
+  "physics": 0,
+  "endpoint": 0
+ },
+ "colliding_pairs": [
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "physics_contact_samples": 2216,
+   "initial_contact_samples": 0,
+   "endpoint_contact_samples": 88,
+   "distinct_onset_events": 2,
+   "max_penetration_m": 0.0009440893123308303,
+   "max_normal_force_n": 5.6822524551450435,
+   "geom_pairs": [
+    [
+     "microwave_1_g8",
+     "white_yellow_mug_1_g11"
+    ],
+    [
+     "microwave_1_g8",
+     "white_yellow_mug_1_g12"
+    ],
+    [
+     "microwave_1_g8",
+     "white_yellow_mug_1_g13"
+    ]
+   ]
+  },
+  {
+   "owners": [
+    "robot",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "object_robot",
+   "physics_contact_samples": 3210,
+   "initial_contact_samples": 0,
+   "endpoint_contact_samples": 128,
+   "distinct_onset_events": 1,
+   "max_penetration_m": 0.000969062289929265,
+   "max_normal_force_n": 10.430449199285215,
+   "geom_pairs": [
+    [
+     "gripper0_hand_collision",
+     "white_yellow_mug_1_g1"
+    ],
+    [
+     "gripper0_hand_collision",
+     "white_yellow_mug_1_g3"
+    ]
+   ]
+  }
+ ],
+ "onset_events": [
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 39610,
+   "geom1": "white_yellow_mug_1_g13",
+   "geom2": "microwave_1_g8",
+   "distance_m": 0.0009679429391844174,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.3995017426086052,
+   "contact_position_m": [
+    0.09603485439269005,
+    0.22952231584862987,
+    1.0445088859032934
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 41580,
+   "geom1": "white_yellow_mug_1_g11",
+   "geom2": "microwave_1_g8",
+   "distance_m": 0.0009958859588906242,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.6727611827897728,
+   "contact_position_m": [
+    0.09576384369699217,
+    0.22965425799641204,
+    1.0556421764826307
+   ]
+  },
+  {
+   "owners": [
+    "robot",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 49405,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -5.2514980942775744e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0200264167102113,
+   "contact_position_m": [
+    0.06294082513373297,
+    0.028255617700224906,
+    0.9748066778161697
+   ]
+  }
+ ],
+ "max_penetration_m": 0.000969062289929265,
+ "max_forbidden_force_n": 10.430449199285215,
+ "max_obstacle_force_n": 0.0,
+ "obstacle_max_displacement_m": 5.094744889751122e-13,
+ "obstacle_max_rotation_deg": 2.4148365394514667e-06,
+ "distractor_max_displacement_m": 7.113057453604889e-13,
+ "distractor_max_rotation_deg": 2.4148365394514667e-06,
+ "displaced_distractors": {},
+ "force_threshold_n": 1.0,
+ "displacement_threshold_m": 0.002,
+ "rotation_threshold_deg": 2.0,
+ "container_displacement_limit_m": 0.02,
+ "scope_exclusions": [
+  "same-owner contacts, including robot self-contact and internal fixture mechanics"
+ ],
+ "execution_time_s": 600.0027544498444,
+ "model_queries": 38.0
+}

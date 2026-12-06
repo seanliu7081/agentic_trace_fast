@@ -1,0 +1,420 @@
+{
+ "task": "t07",
+ "episode": 7,
+ "language": "put both the alphabet soup and the cream cheese box in the basket",
+ "language_original": "put both the alphabet soup and the cream cheese box in the basket",
+ "build": "a16c8b25cc76001a",
+ "motion": "trace",
+ "placement": "v3_p22_gpu",
+ "safety": "default",
+ "safety_cfg": {
+  "mode": "default"
+ },
+ "lrl": null,
+ "in_release": "program",
+ "turbo_parts": [
+  "anchors",
+  "dedup_ends",
+  "dsl",
+  "gpu_esdf",
+  "gpu_trace",
+  "no_trace_io",
+  "p22_instructions"
+ ],
+ "service_tier": "default",
+ "trace_dump_snapshots": false,
+ "status": "finished",
+ "policy_finished": true,
+ "success": true,
+ "success_step": 788,
+ "first_libero_done_step": 788,
+ "settle_steps": 10,
+ "post_retreat_settled_goal": true,
+ "cap": {
+  "control_s": 600.0,
+  "calls": 50,
+  "reached": null,
+  "at_s": null,
+  "calls_at_stop": null
+ },
+ "scene_collision_free": true,
+ "added_obstacle_collision_free": true,
+ "collision_free_success": true,
+ "colliding_pairs": [],
+ "allowed_contacts_by_reason": {
+  "tabletop_support": {
+   "initial": 46,
+   "physics": 867279,
+   "endpoint": 34686
+  },
+  "target_finger_grasp": {
+   "initial": 0,
+   "physics": 99004,
+   "endpoint": 3958
+  },
+  "goal_destination_cavity": {
+   "initial": 0,
+   "physics": 37811,
+   "endpoint": 1529
+  },
+  "container_gripper_insertion": {
+   "initial": 0,
+   "physics": 872,
+   "endpoint": 38
+  },
+  "target_object_contact": {
+   "initial": 0,
+   "physics": 748,
+   "endpoint": 25
+  }
+ },
+ "wall_s_policy": 153.5,
+ "wall_s_total": 153.8,
+ "sim_steps": 833,
+ "sim_time_s": 41.7,
+ "model": {
+  "name": "gpt-6.2-astra",
+  "effort": "high",
+  "calls": 11,
+  "ok": 11,
+  "latency_s": [
+   8.97,
+   5.32,
+   4.46,
+   8.21,
+   12.82,
+   3.73,
+   7.72,
+   15.12,
+   4.93,
+   6.07,
+   5.19
+  ],
+  "kinds": [
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract"
+  ],
+  "output_tokens": 1928,
+  "reasoning_tokens": 634
+ },
+ "timing": {
+  "model": 82.88226543460041,
+  "measure": 0.0147976940497756,
+  "plan": 9.109,
+  "execute": 14.469
+ },
+ "segmenter": {
+  "calls": 8,
+  "s": 1.1
+ },
+ "program": {
+  "status": "finish",
+  "why": "The wrist view shows the alphabet soup can and cream cheese box side by side inside the basket rim. The open pads are clear of the box; no further motion is needed.",
+  "obstacle_map": null,
+  "segments": [],
+  "measurements": []
+ },
+ "ledger": [
+  {
+   "step": 27,
+   "queue": 1,
+   "segment_id": "segment_01",
+   "object": "alphabet soup",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 27,
+   "measured_gap_mm": 78.28
+  },
+  {
+   "step": 85,
+   "queue": 1,
+   "segment_id": "segment_02",
+   "object": "alphabet soup",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 58,
+   "measured_gap_mm": 78.94
+  },
+  {
+   "step": 88,
+   "queue": 1,
+   "segment_id": "segment_03",
+   "object": "alphabet soup",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "wrist_force_jump",
+   "actions": 3,
+   "measured_gap_mm": 66.76
+  },
+  {
+   "step": 89,
+   "queue": 2,
+   "segment_id": "segment_01",
+   "object": "alphabet soup",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "wrist_force_jump",
+   "actions": 1,
+   "measured_gap_mm": 62.93
+  },
+  {
+   "step": 101,
+   "queue": 3,
+   "segment_id": "segment_01",
+   "object": "alphabet soup",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 12,
+   "measured_gap_mm": 62.75
+  },
+  {
+   "step": 146,
+   "queue": 3,
+   "segment_id": "segment_02",
+   "object": "alphabet soup",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 45,
+   "measured_gap_mm": 62.73
+  },
+  {
+   "step": 178,
+   "queue": 4,
+   "segment_id": "segment_01",
+   "object": "alphabet soup",
+   "skill": "move_relative",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 32,
+   "measured_gap_mm": 62.72
+  },
+  {
+   "step": 222,
+   "queue": 4,
+   "segment_id": "segment_02",
+   "object": "alphabet soup",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 44,
+   "measured_gap_mm": 62.72
+  },
+  {
+   "step": 281,
+   "queue": 4,
+   "segment_id": "segment_03",
+   "object": "alphabet soup",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 59,
+   "measured_gap_mm": 62.68
+  },
+  {
+   "step": 325,
+   "queue": 4,
+   "segment_id": "segment_04",
+   "object": "alphabet soup",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 44,
+   "measured_gap_mm": 61.68
+  },
+  {
+   "step": 343,
+   "queue": 4,
+   "segment_id": "segment_05",
+   "object": "alphabet soup",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 18,
+   "measured_gap_mm": 77.08
+  },
+  {
+   "step": 405,
+   "queue": 4,
+   "segment_id": "segment_06",
+   "object": "alphabet soup",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 62,
+   "measured_gap_mm": 78.87
+  },
+  {
+   "step": 448,
+   "queue": 5,
+   "segment_id": "segment_01",
+   "object": "cream cheese box",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 43,
+   "measured_gap_mm": 78.83
+  },
+  {
+   "step": 497,
+   "queue": 5,
+   "segment_id": "segment_02",
+   "object": "cream cheese box",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 49,
+   "measured_gap_mm": 78.98
+  },
+  {
+   "step": 509,
+   "queue": 6,
+   "segment_id": "segment_01",
+   "object": "cream cheese box",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 12,
+   "measured_gap_mm": 41.16
+  },
+  {
+   "step": 561,
+   "queue": 6,
+   "segment_id": "segment_02",
+   "object": "cream cheese box",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 52,
+   "measured_gap_mm": 41.22
+  },
+  {
+   "step": 593,
+   "queue": 7,
+   "segment_id": "segment_01",
+   "object": "cream cheese box",
+   "skill": "move_relative",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 32,
+   "measured_gap_mm": 41.22
+  },
+  {
+   "step": 657,
+   "queue": 7,
+   "segment_id": "segment_02",
+   "object": "cream cheese box",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 64,
+   "measured_gap_mm": 41.22
+  },
+  {
+   "step": 721,
+   "queue": 8,
+   "segment_id": "segment_01",
+   "object": "cream cheese box",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 64,
+   "measured_gap_mm": 41.22
+  },
+  {
+   "step": 782,
+   "queue": 8,
+   "segment_id": "segment_02",
+   "object": "cream cheese box",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 61,
+   "measured_gap_mm": 41.22
+  },
+  {
+   "step": 807,
+   "queue": 8,
+   "segment_id": "segment_03",
+   "object": "cream cheese box",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 25,
+   "measured_gap_mm": 41.19
+  },
+  {
+   "step": 822,
+   "queue": 9,
+   "segment_id": "segment_01",
+   "object": "cream cheese box",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "wrist_force_jump",
+   "actions": 15,
+   "measured_gap_mm": 69.15
+  },
+  {
+   "step": 823,
+   "queue": 10,
+   "segment_id": "segment_01",
+   "object": "cream cheese box",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "wrist_force_jump",
+   "actions": 1,
+   "measured_gap_mm": 70.69
+  }
+ ],
+ "repairs": 0,
+ "trace": {
+  "mode": "trace",
+  "requests": 11,
+  "results": {
+   "no_path": 3,
+   "certified": 7,
+   "not_certifiable": 1
+  },
+  "reactions": {},
+  "executions": 7,
+  "fast_path_share": 0.273,
+  "solve_ms_p50": 317.8,
+  "solve_ms_p95": 761.6,
+  "guard_stops": {}
+ }
+}

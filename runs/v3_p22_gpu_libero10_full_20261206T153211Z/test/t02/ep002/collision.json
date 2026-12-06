@@ -1,0 +1,79 @@
+{
+ "success_wo_collision": true,
+ "collision_free_success": true,
+ "raw_goal_success": true,
+ "metric_version": "scene-contact-v3",
+ "metric_scope": "scene_inter_object",
+ "obstacle_name": "collision_obstacle_1",
+ "scene_collision_free": true,
+ "added_obstacle_collision_free": true,
+ "scene_collision_count": 0,
+ "added_obstacle_collision_count": 0,
+ "distinct_onset_events": 0,
+ "added_obstacle_distinct_onset_events": 0,
+ "physics_steps": 19975,
+ "inspections_by_phase": {
+  "initial": 1,
+  "physics": 19975,
+  "endpoint": 799
+ },
+ "physics_contact_samples": 0,
+ "initial_contact_samples": 0,
+ "endpoint_contact_samples": 0,
+ "allowed_table_support_samples_by_phase": {
+  "initial": 36,
+  "physics": 233813,
+  "endpoint": 9331
+ },
+ "allowed_contacts_by_reason": {
+  "tabletop_support": {
+   "initial": 36,
+   "physics": 233813,
+   "endpoint": 9331
+  },
+  "target_finger_grasp": {
+   "initial": 0,
+   "physics": 90407,
+   "endpoint": 3612
+  },
+  "goal_destination_cavity": {
+   "initial": 0,
+   "physics": 313346,
+   "endpoint": 12549
+  },
+  "fixture_manipulation": {
+   "initial": 0,
+   "physics": 2945,
+   "endpoint": 121
+  }
+ },
+ "subthreshold_contact_samples_by_phase": {
+  "initial": 0,
+  "physics": 0,
+  "endpoint": 0
+ },
+ "ignored_same_owner_contact_samples_by_phase": {
+  "initial": 0,
+  "physics": 3840,
+  "endpoint": 159
+ },
+ "colliding_pairs": [],
+ "onset_events": [],
+ "max_penetration_m": 0.0,
+ "max_forbidden_force_n": 0.0,
+ "max_obstacle_force_n": 0.0,
+ "obstacle_max_displacement_m": 8.071431360577021e-12,
+ "obstacle_max_rotation_deg": 0.0,
+ "distractor_max_displacement_m": 6.022255649627237e-13,
+ "distractor_max_rotation_deg": 2.4148365394514667e-06,
+ "displaced_distractors": {},
+ "force_threshold_n": 1.0,
+ "displacement_threshold_m": 0.002,
+ "rotation_threshold_deg": 2.0,
+ "container_displacement_limit_m": 0.02,
+ "scope_exclusions": [
+  "same-owner contacts, including robot self-contact and internal fixture mechanics"
+ ],
+ "execution_time_s": 165.67627382278442,
+ "model_queries": 12.0
+}

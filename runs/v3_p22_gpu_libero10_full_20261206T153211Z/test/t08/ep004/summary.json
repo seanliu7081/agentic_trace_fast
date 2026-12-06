@@ -1,0 +1,450 @@
+{
+ "task": "t08",
+ "episode": 4,
+ "language": "put both moka pots on the stove",
+ "language_original": "put both moka pots on the stove",
+ "build": "a16c8b25cc76001a",
+ "motion": "trace",
+ "placement": "v3_p22_gpu",
+ "safety": "default",
+ "safety_cfg": {
+  "mode": "default"
+ },
+ "lrl": null,
+ "in_release": "program",
+ "turbo_parts": [
+  "anchors",
+  "dedup_ends",
+  "dsl",
+  "gpu_esdf",
+  "gpu_trace",
+  "no_trace_io",
+  "p22_instructions"
+ ],
+ "service_tier": "default",
+ "trace_dump_snapshots": false,
+ "status": "finished",
+ "policy_finished": true,
+ "success": true,
+ "success_step": 841,
+ "first_libero_done_step": 841,
+ "settle_steps": 10,
+ "post_retreat_settled_goal": false,
+ "cap": {
+  "control_s": 600.0,
+  "calls": 50,
+  "reached": null,
+  "at_s": null,
+  "calls_at_stop": null
+ },
+ "scene_collision_free": false,
+ "added_obstacle_collision_free": false,
+ "collision_free_success": false,
+ "colliding_pairs": [
+  {
+   "owners": [
+    "collision_obstacle_1",
+    "moka_pot_2"
+   ],
+   "onsets": 1,
+   "max_pen": 5.212820960965019e-05,
+   "first": {
+    "owners": [
+     "collision_obstacle_1",
+     "moka_pot_2"
+    ],
+    "collision_kind": "object_object",
+    "trigger": "contact_force",
+    "phase": "physics",
+    "physics_step": 21258,
+    "geom1": "collision_obstacle_1_g1",
+    "geom2": "moka_pot_2_g16",
+    "distance_m": -5.212820960965019e-05,
+    "includemargin_m": 0.0,
+    "normal_force_n": 15.829235945115979,
+    "contact_position_m": [
+     0.007515975131603774,
+     -0.04656111866693863,
+     0.9682652116592381
+    ]
+   }
+  }
+ ],
+ "allowed_contacts_by_reason": {
+  "tabletop_support": {
+   "initial": 60,
+   "physics": 584703,
+   "endpoint": 23371
+  },
+  "target_finger_grasp": {
+   "initial": 0,
+   "physics": 229796,
+   "endpoint": 9190
+  },
+  "goal_destination_cavity": {
+   "initial": 0,
+   "physics": 386407,
+   "endpoint": 15465
+  }
+ },
+ "wall_s_policy": 197.3,
+ "wall_s_total": 197.5,
+ "sim_steps": 927,
+ "sim_time_s": 46.4,
+ "model": {
+  "name": "gpt-6.2-astra",
+  "effort": "high",
+  "calls": 10,
+  "ok": 10,
+  "latency_s": [
+   9.41,
+   19.0,
+   6.4,
+   5.5,
+   7.65,
+   6.42,
+   34.7,
+   16.91,
+   25.81,
+   7.37
+  ],
+  "kinds": [
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract"
+  ],
+  "output_tokens": 3544,
+  "reasoning_tokens": 1914
+ },
+ "timing": {
+  "model": 139.4473675629124,
+  "measure": 0.014866756275296211,
+  "plan": 5.067,
+  "execute": 14.406
+ },
+ "segmenter": {
+  "calls": 10,
+  "s": 1.4
+ },
+ "program": {
+  "status": "finish",
+  "why": "Both moka pots are on the stovetop, clear of the open gripper. The rear pot is upright; the front pot is resting on its side.",
+  "obstacle_map": null,
+  "segments": [],
+  "measurements": []
+ },
+ "ledger": [
+  {
+   "step": 38,
+   "queue": 1,
+   "segment_id": "segment_01",
+   "object": "rear moka pot",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 38,
+   "measured_gap_mm": 78.56
+  },
+  {
+   "step": 94,
+   "queue": 1,
+   "segment_id": "segment_02",
+   "object": "rear moka pot",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 56,
+   "measured_gap_mm": 78.96
+  },
+  {
+   "step": 113,
+   "queue": 1,
+   "segment_id": "segment_03",
+   "object": "rear moka pot",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 19,
+   "measured_gap_mm": 78.98
+  },
+  {
+   "step": 126,
+   "queue": 1,
+   "segment_id": "segment_04",
+   "object": "rear moka pot",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 13,
+   "measured_gap_mm": 14.08
+  },
+  {
+   "step": 190,
+   "queue": 1,
+   "segment_id": "segment_05",
+   "object": "rear moka pot",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 64,
+   "measured_gap_mm": 13.07
+  },
+  {
+   "step": 225,
+   "queue": 3,
+   "segment_id": "segment_01",
+   "object": "rear moka pot",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 35,
+   "measured_gap_mm": 13.07
+  },
+  {
+   "step": 285,
+   "queue": 3,
+   "segment_id": "segment_02",
+   "object": "rear moka pot",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 60,
+   "measured_gap_mm": 13.07
+  },
+  {
+   "step": 317,
+   "queue": 3,
+   "segment_id": "segment_03",
+   "object": "rear moka pot",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 32,
+   "measured_gap_mm": 13.07
+  },
+  {
+   "step": 379,
+   "queue": 3,
+   "segment_id": "segment_04",
+   "object": "rear moka pot",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 62,
+   "measured_gap_mm": 13.07
+  },
+  {
+   "step": 398,
+   "queue": 4,
+   "segment_id": "segment_01",
+   "object": "rear moka pot",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 19,
+   "measured_gap_mm": 77.08
+  },
+  {
+   "step": 458,
+   "queue": 4,
+   "segment_id": "segment_02",
+   "object": "rear moka pot",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 60,
+   "measured_gap_mm": 78.86
+  },
+  {
+   "step": 498,
+   "queue": 6,
+   "segment_id": "segment_01",
+   "object": "front moka pot",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 40,
+   "measured_gap_mm": 78.95
+  },
+  {
+   "step": 519,
+   "queue": 6,
+   "segment_id": "segment_02",
+   "object": "front moka pot",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 21,
+   "measured_gap_mm": 78.98
+  },
+  {
+   "step": 573,
+   "queue": 6,
+   "segment_id": "segment_03",
+   "object": "front moka pot",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 54,
+   "measured_gap_mm": 78.99
+  },
+  {
+   "step": 586,
+   "queue": 6,
+   "segment_id": "segment_04",
+   "object": "front moka pot",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 13,
+   "measured_gap_mm": 17.13
+  },
+  {
+   "step": 628,
+   "queue": 6,
+   "segment_id": "segment_05",
+   "object": "front moka pot",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 42,
+   "measured_gap_mm": 14.47
+  },
+  {
+   "step": 628,
+   "queue": 7,
+   "segment_id": "segment_01",
+   "object": "front moka pot",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "interrupted",
+   "reason": "no_path",
+   "actions": 0,
+   "measured_gap_mm": 14.47
+  },
+  {
+   "step": 687,
+   "queue": 8,
+   "segment_id": "segment_01",
+   "object": "front moka pot",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 59,
+   "measured_gap_mm": 13.07
+  },
+  {
+   "step": 713,
+   "queue": 8,
+   "segment_id": "segment_02",
+   "object": "front moka pot",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 26,
+   "measured_gap_mm": 13.07
+  },
+  {
+   "step": 768,
+   "queue": 8,
+   "segment_id": "segment_03",
+   "object": "front moka pot",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 55,
+   "measured_gap_mm": 13.08
+  },
+  {
+   "step": 791,
+   "queue": 8,
+   "segment_id": "segment_04",
+   "object": "front moka pot",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 23,
+   "measured_gap_mm": 13.08
+  },
+  {
+   "step": 838,
+   "queue": 8,
+   "segment_id": "segment_05",
+   "object": "front moka pot",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 47,
+   "measured_gap_mm": 13.08
+  },
+  {
+   "step": 857,
+   "queue": 9,
+   "segment_id": "segment_01",
+   "object": "front moka pot",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 19,
+   "measured_gap_mm": 77.08
+  },
+  {
+   "step": 917,
+   "queue": 9,
+   "segment_id": "segment_02",
+   "object": "front moka pot",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 60,
+   "measured_gap_mm": 78.86
+  }
+ ],
+ "repairs": 0,
+ "trace": {
+  "mode": "trace",
+  "requests": 13,
+  "results": {
+   "certified": 10,
+   "no_path": 3
+  },
+  "reactions": {
+   "next_candidate": 1
+  },
+  "executions": 10,
+  "fast_path_share": 0.615,
+  "solve_ms_p50": 187.7,
+  "solve_ms_p95": 822.1,
+  "guard_stops": {}
+ }
+}

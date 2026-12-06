@@ -1,0 +1,359 @@
+{
+ "task": "t01",
+ "episode": 9,
+ "language": "put both the cream cheese box and the butter in the basket",
+ "language_original": "put both the cream cheese box and the butter in the basket",
+ "build": "a16c8b25cc76001a",
+ "motion": "trace",
+ "placement": "v3_p22_gpu",
+ "safety": "default",
+ "safety_cfg": {
+  "mode": "default"
+ },
+ "lrl": null,
+ "in_release": "program",
+ "turbo_parts": [
+  "anchors",
+  "dedup_ends",
+  "dsl",
+  "gpu_esdf",
+  "gpu_trace",
+  "no_trace_io",
+  "p22_instructions"
+ ],
+ "service_tier": "default",
+ "trace_dump_snapshots": false,
+ "status": "blocked",
+ "policy_finished": false,
+ "success": false,
+ "success_step": null,
+ "first_libero_done_step": null,
+ "settle_steps": 10,
+ "post_retreat_settled_goal": false,
+ "cap": {
+  "control_s": 600.0,
+  "calls": 50,
+  "reached": null,
+  "at_s": null,
+  "calls_at_stop": null
+ },
+ "scene_collision_free": true,
+ "added_obstacle_collision_free": true,
+ "collision_free_success": false,
+ "colliding_pairs": [],
+ "allowed_contacts_by_reason": {
+  "tabletop_support": {
+   "initial": 32,
+   "physics": 373776,
+   "endpoint": 14955
+  },
+  "fingertip_table_contact": {
+   "initial": 0,
+   "physics": 1670,
+   "endpoint": 67
+  },
+  "target_finger_grasp": {
+   "initial": 0,
+   "physics": 7132,
+   "endpoint": 285
+  }
+ },
+ "wall_s_policy": 261.7,
+ "wall_s_total": 261.9,
+ "sim_steps": 472,
+ "sim_time_s": 23.6,
+ "model": {
+  "name": "gpt-6.2-astra",
+  "effort": "high",
+  "calls": 14,
+  "ok": 14,
+  "latency_s": [
+   10.53,
+   7.06,
+   24.53,
+   25.3,
+   5.76,
+   5.03,
+   20.14,
+   10.11,
+   12.44,
+   27.04,
+   14.58,
+   9.26,
+   17.94,
+   20.28
+  ],
+  "kinds": [
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract"
+  ],
+  "output_tokens": 5027,
+  "reasoning_tokens": 3004
+ },
+ "timing": {
+  "model": 210.4402672238648,
+  "measure": 0.020116550847887993,
+  "plan": 6.511,
+  "execute": 2.392
+ },
+ "segmenter": {
+  "calls": 6,
+  "s": 1.0
+ },
+ "program": {
+  "status": "blocked",
+  "why": "The arm\u2019s measured clearance beside the can is \u22121.4 mm. The guarded retreat stopped before moving, and the transit planner found no path from this pose. The butter remains on the table with the gripper open.",
+  "obstacle_map": null,
+  "segments": [],
+  "measurements": []
+ },
+ "ledger": [
+  {
+   "step": 36,
+   "queue": 1,
+   "segment_id": "segment_01",
+   "object": "butter",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 36,
+   "measured_gap_mm": 78.52
+  },
+  {
+   "step": 36,
+   "queue": 1,
+   "segment_id": "segment_02",
+   "object": "butter",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "target_exceeds_profile_envelope",
+   "actions": 0,
+   "measured_gap_mm": 78.52
+  },
+  {
+   "step": 58,
+   "queue": 2,
+   "segment_id": "segment_01",
+   "object": "butter",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 22,
+   "measured_gap_mm": 78.82
+  },
+  {
+   "step": 107,
+   "queue": 3,
+   "segment_id": "segment_01",
+   "object": "butter",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 49,
+   "measured_gap_mm": 78.98
+  },
+  {
+   "step": 125,
+   "queue": 3,
+   "segment_id": "segment_02",
+   "object": "butter",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "interrupted",
+   "reason": "tube_exit",
+   "actions": 18,
+   "measured_gap_mm": 78.85
+  },
+  {
+   "step": 196,
+   "queue": 4,
+   "segment_id": "segment_01",
+   "object": "butter",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 71,
+   "measured_gap_mm": 72.68
+  },
+  {
+   "step": 282,
+   "queue": 5,
+   "segment_id": "segment_01",
+   "object": "butter",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 86,
+   "measured_gap_mm": 5.24
+  },
+  {
+   "step": 313,
+   "queue": 6,
+   "segment_id": "segment_01",
+   "object": "butter",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 31,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 332,
+   "queue": 7,
+   "segment_id": "segment_01",
+   "object": "butter",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 19,
+   "measured_gap_mm": 77.08
+  },
+  {
+   "step": 332,
+   "queue": 7,
+   "segment_id": "segment_02",
+   "object": "butter",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "anchor_measurement_unavailable",
+   "actions": 0,
+   "measured_gap_mm": 77.08
+  },
+  {
+   "step": 332,
+   "queue": 8,
+   "segment_id": "segment_01",
+   "object": "butter",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "anchor_measurement_unavailable",
+   "actions": 0,
+   "measured_gap_mm": 77.08
+  },
+  {
+   "step": 357,
+   "queue": 9,
+   "segment_id": "segment_01",
+   "object": "butter",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 25,
+   "measured_gap_mm": 78.36
+  },
+  {
+   "step": 410,
+   "queue": 9,
+   "segment_id": "segment_02",
+   "object": "butter",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 53,
+   "measured_gap_mm": 70.43
+  },
+  {
+   "step": 433,
+   "queue": 10,
+   "segment_id": "segment_01",
+   "object": "butter",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 23,
+   "measured_gap_mm": 78.42
+  },
+  {
+   "step": 459,
+   "queue": 10,
+   "segment_id": "segment_02",
+   "object": "butter",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 26,
+   "measured_gap_mm": 78.69
+  },
+  {
+   "step": 462,
+   "queue": 11,
+   "segment_id": "segment_01",
+   "object": "butter",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 3,
+   "measured_gap_mm": 78.72
+  },
+  {
+   "step": 462,
+   "queue": 12,
+   "segment_id": "segment_01",
+   "object": "butter",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "interrupted",
+   "reason": "no_path",
+   "actions": 0,
+   "measured_gap_mm": 78.72
+  },
+  {
+   "step": 462,
+   "queue": 13,
+   "segment_id": "segment_01",
+   "object": "butter",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 0,
+   "measured_gap_mm": 78.72
+  }
+ ],
+ "repairs": 0,
+ "trace": {
+  "mode": "trace",
+  "requests": 5,
+  "results": {
+   "no_path": 3,
+   "certified": 2
+  },
+  "reactions": {
+   "next_candidate": 1
+  },
+  "executions": 2,
+  "fast_path_share": 0.2,
+  "solve_ms_p50": 646.1,
+  "solve_ms_p95": 1953.1,
+  "guard_stops": {
+   "tube_exit": 1
+  }
+ }
+}

@@ -1,0 +1,456 @@
+{
+ "task": "t00",
+ "episode": 2,
+ "language": "put both the alphabet soup and the tomato sauce in the basket",
+ "language_original": "put both the alphabet soup and the tomato sauce in the basket",
+ "build": "a16c8b25cc76001a",
+ "motion": "trace",
+ "placement": "v3_p22_gpu",
+ "safety": "default",
+ "safety_cfg": {
+  "mode": "default"
+ },
+ "lrl": null,
+ "in_release": "program",
+ "turbo_parts": [
+  "anchors",
+  "dedup_ends",
+  "dsl",
+  "gpu_esdf",
+  "gpu_trace",
+  "no_trace_io",
+  "p22_instructions"
+ ],
+ "service_tier": "default",
+ "trace_dump_snapshots": false,
+ "status": "finished",
+ "policy_finished": true,
+ "success": true,
+ "success_step": 1034,
+ "first_libero_done_step": 1034,
+ "settle_steps": 10,
+ "post_retreat_settled_goal": true,
+ "cap": {
+  "control_s": 600.0,
+  "calls": 50,
+  "reached": null,
+  "at_s": null,
+  "calls_at_stop": null
+ },
+ "scene_collision_free": true,
+ "added_obstacle_collision_free": true,
+ "collision_free_success": true,
+ "colliding_pairs": [],
+ "allowed_contacts_by_reason": {
+  "tabletop_support": {
+   "initial": 34,
+   "physics": 834922,
+   "endpoint": 33389
+  },
+  "target_finger_grasp": {
+   "initial": 0,
+   "physics": 211575,
+   "endpoint": 8472
+  },
+  "goal_destination_cavity": {
+   "initial": 0,
+   "physics": 62391,
+   "endpoint": 2482
+  },
+  "target_object_contact": {
+   "initial": 0,
+   "physics": 2385,
+   "endpoint": 94
+  }
+ },
+ "wall_s_policy": 142.9,
+ "wall_s_total": 143.2,
+ "sim_steps": 1126,
+ "sim_time_s": 56.3,
+ "model": {
+  "name": "gpt-6.2-astra",
+  "effort": "high",
+  "calls": 8,
+  "ok": 8,
+  "latency_s": [
+   7.41,
+   11.45,
+   12.21,
+   12.59,
+   9.2,
+   4.23,
+   5.15,
+   6.14
+  ],
+  "kinds": [
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract"
+  ],
+  "output_tokens": 1774,
+  "reasoning_tokens": 512
+ },
+ "timing": {
+  "model": 68.64167481008917,
+  "measure": 0.011558138765394688,
+  "plan": 1.975,
+  "execute": 9.511
+ },
+ "segmenter": {
+  "calls": 10,
+  "s": 1.4
+ },
+ "program": {
+  "status": "finish",
+  "why": "Both the alphabet soup can and the tomato sauce can are visible inside the basket, and the open gripper is clear of both.",
+  "obstacle_map": null,
+  "segments": [],
+  "measurements": []
+ },
+ "ledger": [
+  {
+   "step": 43,
+   "queue": 1,
+   "segment_id": "segment_01",
+   "object": "alphabet soup",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 43,
+   "measured_gap_mm": 78.64
+  },
+  {
+   "step": 97,
+   "queue": 1,
+   "segment_id": "segment_02",
+   "object": "alphabet soup",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 54,
+   "measured_gap_mm": 78.97
+  },
+  {
+   "step": 109,
+   "queue": 1,
+   "segment_id": "segment_03",
+   "object": "alphabet soup",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 12,
+   "measured_gap_mm": 62.52
+  },
+  {
+   "step": 170,
+   "queue": 1,
+   "segment_id": "segment_04",
+   "object": "alphabet soup",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 61,
+   "measured_gap_mm": 62.15
+  },
+  {
+   "step": 206,
+   "queue": 2,
+   "segment_id": "segment_01",
+   "object": "alphabet soup",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 36,
+   "measured_gap_mm": 62.08
+  },
+  {
+   "step": 269,
+   "queue": 2,
+   "segment_id": "segment_02",
+   "object": "alphabet soup",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 63,
+   "measured_gap_mm": 61.98
+  },
+  {
+   "step": 295,
+   "queue": 2,
+   "segment_id": "segment_03",
+   "object": "alphabet soup",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 26,
+   "measured_gap_mm": 61.94
+  },
+  {
+   "step": 350,
+   "queue": 2,
+   "segment_id": "segment_04",
+   "object": "alphabet soup",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 55,
+   "measured_gap_mm": 61.86
+  },
+  {
+   "step": 368,
+   "queue": 2,
+   "segment_id": "segment_05",
+   "object": "alphabet soup",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 18,
+   "measured_gap_mm": 77.08
+  },
+  {
+   "step": 428,
+   "queue": 2,
+   "segment_id": "segment_06",
+   "object": "alphabet soup",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 60,
+   "measured_gap_mm": 78.86
+  },
+  {
+   "step": 456,
+   "queue": 3,
+   "segment_id": "segment_01",
+   "object": "tomato sauce",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 28,
+   "measured_gap_mm": 78.9
+  },
+  {
+   "step": 474,
+   "queue": 3,
+   "segment_id": "segment_02",
+   "object": "tomato sauce",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 18,
+   "measured_gap_mm": 78.95
+  },
+  {
+   "step": 524,
+   "queue": 3,
+   "segment_id": "segment_03",
+   "object": "tomato sauce",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 50,
+   "measured_gap_mm": 78.99
+  },
+  {
+   "step": 536,
+   "queue": 3,
+   "segment_id": "segment_04",
+   "object": "tomato sauce",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 12,
+   "measured_gap_mm": 61.55
+  },
+  {
+   "step": 597,
+   "queue": 3,
+   "segment_id": "segment_05",
+   "object": "tomato sauce",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 61,
+   "measured_gap_mm": 61.51
+  },
+  {
+   "step": 597,
+   "queue": 4,
+   "segment_id": "segment_01",
+   "object": "tomato sauce",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "interrupted",
+   "reason": "payload_not_visible",
+   "actions": 0,
+   "measured_gap_mm": 61.51
+  },
+  {
+   "step": 655,
+   "queue": 5,
+   "segment_id": "segment_01",
+   "object": "tomato sauce",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 58,
+   "measured_gap_mm": 61.46
+  },
+  {
+   "step": 714,
+   "queue": 5,
+   "segment_id": "segment_02",
+   "object": "tomato sauce",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 59,
+   "measured_gap_mm": 61.31
+  },
+  {
+   "step": 771,
+   "queue": 5,
+   "segment_id": "segment_03",
+   "object": "tomato sauce",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 57,
+   "measured_gap_mm": 61.28
+  },
+  {
+   "step": 829,
+   "queue": 5,
+   "segment_id": "segment_04",
+   "object": "tomato sauce",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 58,
+   "measured_gap_mm": 61.27
+  },
+  {
+   "step": 886,
+   "queue": 5,
+   "segment_id": "segment_05",
+   "object": "tomato sauce",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 57,
+   "measured_gap_mm": 61.26
+  },
+  {
+   "step": 943,
+   "queue": 5,
+   "segment_id": "segment_06",
+   "object": "tomato sauce",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 57,
+   "measured_gap_mm": 61.25
+  },
+  {
+   "step": 998,
+   "queue": 5,
+   "segment_id": "segment_07",
+   "object": "tomato sauce",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 55,
+   "measured_gap_mm": 61.24
+  },
+  {
+   "step": 1039,
+   "queue": 5,
+   "segment_id": "segment_08",
+   "object": "tomato sauce",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "wrist_force_jump",
+   "actions": 41,
+   "measured_gap_mm": 61.31
+  },
+  {
+   "step": 1040,
+   "queue": 6,
+   "segment_id": "segment_01",
+   "object": "tomato sauce",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "wrist_force_jump",
+   "actions": 1,
+   "measured_gap_mm": 61.24
+  },
+  {
+   "step": 1057,
+   "queue": 7,
+   "segment_id": "segment_01",
+   "object": "tomato sauce",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 17,
+   "measured_gap_mm": 77.08
+  },
+  {
+   "step": 1116,
+   "queue": 7,
+   "segment_id": "segment_02",
+   "object": "tomato sauce",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 59,
+   "measured_gap_mm": 78.86
+  }
+ ],
+ "repairs": 0,
+ "trace": {
+  "mode": "trace",
+  "requests": 7,
+  "results": {
+   "no_path": 1,
+   "certified": 6
+  },
+  "reactions": {},
+  "executions": 6,
+  "fast_path_share": 0.714,
+  "solve_ms_p50": 188.2,
+  "solve_ms_p95": 482.6,
+  "guard_stops": {}
+ }
+}

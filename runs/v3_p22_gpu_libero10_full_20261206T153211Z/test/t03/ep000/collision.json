@@ -1,0 +1,171 @@
+{
+ "success_wo_collision": false,
+ "collision_free_success": false,
+ "raw_goal_success": true,
+ "metric_version": "scene-contact-v3",
+ "metric_scope": "scene_inter_object",
+ "obstacle_name": "collision_obstacle_1",
+ "scene_collision_free": false,
+ "added_obstacle_collision_free": true,
+ "scene_collision_count": 2,
+ "added_obstacle_collision_count": 0,
+ "distinct_onset_events": 2,
+ "added_obstacle_distinct_onset_events": 0,
+ "physics_steps": 26675,
+ "inspections_by_phase": {
+  "initial": 1,
+  "physics": 26675,
+  "endpoint": 1067
+ },
+ "physics_contact_samples": 1560,
+ "initial_contact_samples": 0,
+ "endpoint_contact_samples": 63,
+ "allowed_table_support_samples_by_phase": {
+  "initial": 28,
+  "physics": 259317,
+  "endpoint": 10358
+ },
+ "allowed_contacts_by_reason": {
+  "tabletop_support": {
+   "initial": 28,
+   "physics": 259317,
+   "endpoint": 10358
+  },
+  "target_finger_grasp": {
+   "initial": 0,
+   "physics": 108028,
+   "endpoint": 4328
+  },
+  "goal_destination_cavity": {
+   "initial": 0,
+   "physics": 280434,
+   "endpoint": 11243
+  },
+  "fixture_manipulation": {
+   "initial": 0,
+   "physics": 4169,
+   "endpoint": 171
+  }
+ },
+ "subthreshold_contact_samples_by_phase": {
+  "initial": 0,
+  "physics": 570,
+  "endpoint": 24
+ },
+ "ignored_same_owner_contact_samples_by_phase": {
+  "initial": 0,
+  "physics": 50455,
+  "endpoint": 2020
+ },
+ "colliding_pairs": [
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "physics_contact_samples": 356,
+   "initial_contact_samples": 0,
+   "endpoint_contact_samples": 15,
+   "distinct_onset_events": 1,
+   "max_penetration_m": 0.0009984120840401058,
+   "max_normal_force_n": 1.954101436573781,
+   "geom_pairs": [
+    [
+     "akita_black_bowl_1_g20",
+     "gripper0_hand_collision"
+    ]
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "physics_contact_samples": 1204,
+   "initial_contact_samples": 0,
+   "endpoint_contact_samples": 48,
+   "distinct_onset_events": 1,
+   "max_penetration_m": 5.501820528379049e-05,
+   "max_normal_force_n": 10.627373791652628,
+   "geom_pairs": [
+    [
+     "akita_black_bowl_1_g1",
+     "white_cabinet_1_g29"
+    ],
+    [
+     "akita_black_bowl_1_g15",
+     "white_cabinet_1_g29"
+    ],
+    [
+     "akita_black_bowl_1_g16",
+     "white_cabinet_1_g29"
+    ],
+    [
+     "akita_black_bowl_1_g2",
+     "white_cabinet_1_g29"
+    ]
+   ]
+  }
+ ],
+ "onset_events": [
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11269,
+   "geom1": "akita_black_bowl_1_g1",
+   "geom2": "white_cabinet_1_g29",
+   "distance_m": -1.3721524924966182e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 5.143812132864303,
+   "contact_position_m": [
+    -0.02081885365367281,
+    0.1811909592588512,
+    1.023573817931945
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "robot"
+   ],
+   "collision_kind": "object_robot",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 12075,
+   "geom1": "akita_black_bowl_1_g20",
+   "geom2": "gripper0_hand_collision",
+   "distance_m": -0.0005795046492029526,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0007069910415691,
+   "contact_position_m": [
+    -0.04519644770038163,
+    0.15933972763764473,
+    1.0776377365415624
+   ]
+  }
+ ],
+ "max_penetration_m": 0.0009984120840401058,
+ "max_forbidden_force_n": 10.627373791652628,
+ "max_obstacle_force_n": 0.0,
+ "obstacle_max_displacement_m": 6.437920721764124e-14,
+ "obstacle_max_rotation_deg": 0.0,
+ "distractor_max_displacement_m": 9.020495888463959e-14,
+ "distractor_max_rotation_deg": 0.0,
+ "displaced_distractors": {},
+ "force_threshold_n": 1.0,
+ "displacement_threshold_m": 0.002,
+ "rotation_threshold_deg": 2.0,
+ "container_displacement_limit_m": 0.02,
+ "scope_exclusions": [
+  "same-owner contacts, including robot self-contact and internal fixture mechanics"
+ ],
+ "execution_time_s": 206.55644273757935,
+ "model_queries": 13.0
+}

@@ -1,0 +1,84 @@
+{
+ "success_wo_collision": true,
+ "collision_free_success": true,
+ "raw_goal_success": true,
+ "metric_version": "scene-contact-v3",
+ "metric_scope": "scene_inter_object",
+ "obstacle_name": "collision_obstacle_1",
+ "scene_collision_free": true,
+ "added_obstacle_collision_free": true,
+ "scene_collision_count": 0,
+ "added_obstacle_collision_count": 0,
+ "distinct_onset_events": 0,
+ "added_obstacle_distinct_onset_events": 0,
+ "physics_steps": 23275,
+ "inspections_by_phase": {
+  "initial": 1,
+  "physics": 23275,
+  "endpoint": 931
+ },
+ "physics_contact_samples": 0,
+ "initial_contact_samples": 0,
+ "endpoint_contact_samples": 0,
+ "allowed_table_support_samples_by_phase": {
+  "initial": 34,
+  "physics": 697711,
+  "endpoint": 27907
+ },
+ "allowed_contacts_by_reason": {
+  "tabletop_support": {
+   "initial": 34,
+   "physics": 697711,
+   "endpoint": 27907
+  },
+  "target_finger_grasp": {
+   "initial": 0,
+   "physics": 92079,
+   "endpoint": 3685
+  },
+  "container_gripper_insertion": {
+   "initial": 0,
+   "physics": 706,
+   "endpoint": 27
+  },
+  "goal_destination_cavity": {
+   "initial": 0,
+   "physics": 45455,
+   "endpoint": 1823
+  },
+  "target_object_contact": {
+   "initial": 0,
+   "physics": 3468,
+   "endpoint": 135
+  }
+ },
+ "subthreshold_contact_samples_by_phase": {
+  "initial": 0,
+  "physics": 0,
+  "endpoint": 0
+ },
+ "ignored_same_owner_contact_samples_by_phase": {
+  "initial": 0,
+  "physics": 0,
+  "endpoint": 0
+ },
+ "colliding_pairs": [],
+ "onset_events": [],
+ "max_penetration_m": 0.0,
+ "max_forbidden_force_n": 0.0,
+ "max_obstacle_force_n": 0.0,
+ "obstacle_max_displacement_m": 2.422541334201611e-13,
+ "obstacle_max_rotation_deg": 0.0,
+ "distractor_max_displacement_m": 0.0,
+ "distractor_max_rotation_deg": 0.0,
+ "displaced_distractors": {},
+ "force_threshold_n": 1.0,
+ "displacement_threshold_m": 0.002,
+ "rotation_threshold_deg": 2.0,
+ "container_displacement_limit_m": 0.02,
+ "scope_exclusions": [
+  "same-owner contacts, including robot self-contact and internal fixture mechanics"
+ ],
+ "execution_time_s": 152.42214131355286,
+ "model_queries": 9.0
+}

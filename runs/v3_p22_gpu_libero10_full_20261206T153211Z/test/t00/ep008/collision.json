@@ -1,0 +1,79 @@
+{
+ "success_wo_collision": true,
+ "collision_free_success": true,
+ "raw_goal_success": true,
+ "metric_version": "scene-contact-v3",
+ "metric_scope": "scene_inter_object",
+ "obstacle_name": "collision_obstacle_1",
+ "scene_collision_free": true,
+ "added_obstacle_collision_free": true,
+ "scene_collision_count": 0,
+ "added_obstacle_collision_count": 0,
+ "distinct_onset_events": 0,
+ "added_obstacle_distinct_onset_events": 0,
+ "physics_steps": 22825,
+ "inspections_by_phase": {
+  "initial": 1,
+  "physics": 22825,
+  "endpoint": 913
+ },
+ "physics_contact_samples": 0,
+ "initial_contact_samples": 0,
+ "endpoint_contact_samples": 0,
+ "allowed_table_support_samples_by_phase": {
+  "initial": 33,
+  "physics": 664014,
+  "endpoint": 26556
+ },
+ "allowed_contacts_by_reason": {
+  "tabletop_support": {
+   "initial": 33,
+   "physics": 664014,
+   "endpoint": 26556
+  },
+  "target_finger_grasp": {
+   "initial": 0,
+   "physics": 87656,
+   "endpoint": 3497
+  },
+  "goal_destination_cavity": {
+   "initial": 0,
+   "physics": 47710,
+   "endpoint": 1900
+  },
+  "target_object_contact": {
+   "initial": 0,
+   "physics": 2446,
+   "endpoint": 97
+  }
+ },
+ "subthreshold_contact_samples_by_phase": {
+  "initial": 0,
+  "physics": 0,
+  "endpoint": 0
+ },
+ "ignored_same_owner_contact_samples_by_phase": {
+  "initial": 0,
+  "physics": 0,
+  "endpoint": 0
+ },
+ "colliding_pairs": [],
+ "onset_events": [],
+ "max_penetration_m": 0.0,
+ "max_forbidden_force_n": 0.0,
+ "max_obstacle_force_n": 0.0,
+ "obstacle_max_displacement_m": 1.1910473244422944e-11,
+ "obstacle_max_rotation_deg": 0.0,
+ "distractor_max_displacement_m": 0.0,
+ "distractor_max_rotation_deg": 0.0,
+ "displaced_distractors": {},
+ "force_threshold_n": 1.0,
+ "displacement_threshold_m": 0.002,
+ "rotation_threshold_deg": 2.0,
+ "container_displacement_limit_m": 0.02,
+ "scope_exclusions": [
+  "same-owner contacts, including robot self-contact and internal fixture mechanics"
+ ],
+ "execution_time_s": 171.62606263160706,
+ "model_queries": 11.0
+}

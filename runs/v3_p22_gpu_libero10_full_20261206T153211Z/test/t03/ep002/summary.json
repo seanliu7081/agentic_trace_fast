@@ -1,0 +1,599 @@
+{
+ "task": "t03",
+ "episode": 2,
+ "language": "put the black bowl in the bottom drawer of the cabinet and close it",
+ "language_original": "put the black bowl in the bottom drawer of the cabinet and close it",
+ "build": "a16c8b25cc76001a",
+ "motion": "trace",
+ "placement": "v3_p22_gpu",
+ "safety": "default",
+ "safety_cfg": {
+  "mode": "default"
+ },
+ "lrl": null,
+ "in_release": "program",
+ "turbo_parts": [
+  "anchors",
+  "dedup_ends",
+  "dsl",
+  "gpu_esdf",
+  "gpu_trace",
+  "no_trace_io",
+  "p22_instructions"
+ ],
+ "service_tier": "default",
+ "trace_dump_snapshots": false,
+ "status": "finished",
+ "policy_finished": true,
+ "success": true,
+ "success_step": 1055,
+ "first_libero_done_step": 1055,
+ "settle_steps": 10,
+ "post_retreat_settled_goal": true,
+ "cap": {
+  "control_s": 600.0,
+  "calls": 50,
+  "reached": null,
+  "at_s": null,
+  "calls_at_stop": null
+ },
+ "scene_collision_free": false,
+ "added_obstacle_collision_free": true,
+ "collision_free_success": false,
+ "colliding_pairs": [
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "onsets": 255,
+   "max_pen": 0.0002509384864352868,
+   "first": {
+    "owners": [
+     "akita_black_bowl_1",
+     "white_cabinet_1"
+    ],
+    "collision_kind": "fixture_object",
+    "trigger": "contact_force",
+    "phase": "physics",
+    "physics_step": 10417,
+    "geom1": "akita_black_bowl_1_g26",
+    "geom2": "white_cabinet_1_g18",
+    "distance_m": -1.5091471385732036e-05,
+    "includemargin_m": 0.0,
+    "normal_force_n": 4.90987916889597,
+    "contact_position_m": [
+     -0.012578083240267624,
+     0.18119541305839704,
+     1.097098674539354
+    ]
+   }
+  },
+  {
+   "owners": [
+    "robot",
+    "wine_rack_1"
+   ],
+   "onsets": 1,
+   "max_pen": 0.00029850895389990905,
+   "first": {
+    "owners": [
+     "robot",
+     "wine_rack_1"
+    ],
+    "collision_kind": "fixture_robot",
+    "trigger": "contact_force",
+    "phase": "physics",
+    "physics_step": 23091,
+    "geom1": "wine_rack_1_g5",
+    "geom2": "robot0_link6_collision",
+    "distance_m": -0.00012896371355774263,
+    "includemargin_m": 0.0,
+    "normal_force_n": 582.9664431578644,
+    "contact_position_m": [
+     0.0009226218770601946,
+     -0.19109766045307078,
+     1.024370536902353
+    ]
+   }
+  }
+ ],
+ "allowed_contacts_by_reason": {
+  "tabletop_support": {
+   "initial": 28,
+   "physics": 264757,
+   "endpoint": 10580
+  },
+  "target_finger_grasp": {
+   "initial": 0,
+   "physics": 106380,
+   "endpoint": 4260
+  },
+  "goal_destination_cavity": {
+   "initial": 0,
+   "physics": 43028,
+   "endpoint": 1722
+  },
+  "fixture_manipulation": {
+   "initial": 0,
+   "physics": 4189,
+   "endpoint": 161
+  }
+ },
+ "wall_s_policy": 229.0,
+ "wall_s_total": 229.3,
+ "sim_steps": 1083,
+ "sim_time_s": 54.2,
+ "model": {
+  "name": "gpt-6.2-astra",
+  "effort": "high",
+  "calls": 14,
+  "ok": 14,
+  "latency_s": [
+   7.75,
+   10.94,
+   15.16,
+   16.02,
+   9.06,
+   20.17,
+   11.78,
+   17.35,
+   14.33,
+   8.38,
+   13.15,
+   7.79,
+   8.17,
+   4.54
+  ],
+  "kinds": [
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract"
+  ],
+  "output_tokens": 4042,
+  "reasoning_tokens": 1780
+ },
+ "timing": {
+  "model": 164.97010967694223,
+  "measure": 0.021063792519271374,
+  "plan": 5.142,
+  "execute": 1.744
+ },
+ "segmenter": {
+  "calls": 6,
+  "s": 0.9
+ },
+ "program": {
+  "status": "finish",
+  "why": "The black bowl was observed upright in the bottom drawer after release. The drawer is now closed: its front is within 2 mm of the middle drawer face, with no interior visible.",
+  "obstacle_map": null,
+  "segments": [],
+  "measurements": []
+ },
+ "ledger": [
+  {
+   "step": 27,
+   "queue": 1,
+   "segment_id": "segment_01",
+   "object": "black bowl",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 27,
+   "measured_gap_mm": 78.28
+  },
+  {
+   "step": 85,
+   "queue": 1,
+   "segment_id": "segment_02",
+   "object": "black bowl",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 58,
+   "measured_gap_mm": 78.94
+  },
+  {
+   "step": 99,
+   "queue": 1,
+   "segment_id": "segment_03",
+   "object": "black bowl",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 14,
+   "measured_gap_mm": 6.94
+  },
+  {
+   "step": 159,
+   "queue": 1,
+   "segment_id": "segment_04",
+   "object": "black bowl",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 60,
+   "measured_gap_mm": 5.82
+  },
+  {
+   "step": 159,
+   "queue": 2,
+   "segment_id": "segment_01",
+   "object": "black bowl",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "interrupted",
+   "reason": "no_path",
+   "actions": 0,
+   "measured_gap_mm": 5.82
+  },
+  {
+   "step": 159,
+   "queue": 3,
+   "segment_id": "segment_01",
+   "object": "black bowl",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "interrupted",
+   "reason": "no_path",
+   "actions": 0,
+   "measured_gap_mm": 5.82
+  },
+  {
+   "step": 159,
+   "queue": 4,
+   "segment_id": "segment_01",
+   "object": "black bowl",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "interrupted",
+   "reason": "no_path",
+   "actions": 0,
+   "measured_gap_mm": 5.82
+  },
+  {
+   "step": 216,
+   "queue": 5,
+   "segment_id": "segment_01",
+   "object": "black bowl",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 57,
+   "measured_gap_mm": 3.62
+  },
+  {
+   "step": 276,
+   "queue": 5,
+   "segment_id": "segment_02",
+   "object": "black bowl",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 60,
+   "measured_gap_mm": 3.6
+  },
+  {
+   "step": 332,
+   "queue": 5,
+   "segment_id": "segment_03",
+   "object": "black bowl",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 56,
+   "measured_gap_mm": 3.58
+  },
+  {
+   "step": 388,
+   "queue": 5,
+   "segment_id": "segment_04",
+   "object": "black bowl",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 56,
+   "measured_gap_mm": 3.57
+  },
+  {
+   "step": 450,
+   "queue": 5,
+   "segment_id": "segment_05",
+   "object": "black bowl",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 62,
+   "measured_gap_mm": 5.45
+  },
+  {
+   "step": 458,
+   "queue": 6,
+   "segment_id": "segment_01",
+   "object": "black bowl",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 8,
+   "measured_gap_mm": 4.05
+  },
+  {
+   "step": 475,
+   "queue": 6,
+   "segment_id": "segment_02",
+   "object": "black bowl",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 17,
+   "measured_gap_mm": 6.16
+  },
+  {
+   "step": 496,
+   "queue": 7,
+   "segment_id": "segment_01",
+   "object": "black bowl",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 21,
+   "measured_gap_mm": 5.94
+  },
+  {
+   "step": 502,
+   "queue": 7,
+   "segment_id": "segment_02",
+   "object": "black bowl",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 6,
+   "measured_gap_mm": 5.88
+  },
+  {
+   "step": 521,
+   "queue": 8,
+   "segment_id": "segment_01",
+   "object": "black bowl",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 19,
+   "measured_gap_mm": 77.08
+  },
+  {
+   "step": 584,
+   "queue": 8,
+   "segment_id": "segment_02",
+   "object": "black bowl",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 63,
+   "measured_gap_mm": 78.88
+  },
+  {
+   "step": 603,
+   "queue": 9,
+   "segment_id": "segment_01",
+   "object": null,
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 19,
+   "measured_gap_mm": 0.92
+  },
+  {
+   "step": 603,
+   "queue": 9,
+   "segment_id": "segment_02",
+   "object": "bottom drawer handle",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "interrupted",
+   "reason": "no_path",
+   "actions": 0,
+   "measured_gap_mm": 0.92
+  },
+  {
+   "step": 627,
+   "queue": 10,
+   "segment_id": "segment_01",
+   "object": "bottom drawer handle",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 24,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 663,
+   "queue": 10,
+   "segment_id": "segment_02",
+   "object": "bottom drawer handle",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 36,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 710,
+   "queue": 10,
+   "segment_id": "segment_03",
+   "object": "bottom drawer handle",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 47,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 724,
+   "queue": 10,
+   "segment_id": "segment_04",
+   "object": "bottom drawer handle",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 14,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 794,
+   "queue": 10,
+   "segment_id": "segment_05",
+   "object": "bottom drawer handle",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 70,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 811,
+   "queue": 10,
+   "segment_id": "segment_06",
+   "object": "bottom drawer handle",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "obstacle_clearance",
+   "actions": 17,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 851,
+   "queue": 11,
+   "segment_id": "segment_01",
+   "object": "bottom drawer handle",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 40,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 880,
+   "queue": 11,
+   "segment_id": "segment_02",
+   "object": "bottom drawer handle",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 29,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 908,
+   "queue": 11,
+   "segment_id": "segment_03",
+   "object": "bottom drawer handle",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 28,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 941,
+   "queue": 11,
+   "segment_id": "segment_04",
+   "object": "bottom drawer handle",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 33,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 983,
+   "queue": 12,
+   "segment_id": "segment_01",
+   "object": "bottom drawer handle",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 42,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1040,
+   "queue": 12,
+   "segment_id": "segment_02",
+   "object": "bottom drawer handle",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 57,
+   "measured_gap_mm": -0.0
+  },
+  {
+   "step": 1073,
+   "queue": 12,
+   "segment_id": "segment_03",
+   "object": "bottom drawer handle",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 33,
+   "measured_gap_mm": 1.44
+  }
+ ],
+ "repairs": 0,
+ "trace": {
+  "mode": "trace",
+  "requests": 7,
+  "results": {
+   "certified": 2,
+   "no_path": 5
+  },
+  "reactions": {
+   "next_candidate": 4
+  },
+  "executions": 2,
+  "fast_path_share": 0.286,
+  "solve_ms_p50": 149.0,
+  "solve_ms_p95": 1648.4,
+  "guard_stops": {}
+ }
+}

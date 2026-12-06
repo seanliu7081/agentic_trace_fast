@@ -1,0 +1,353 @@
+{
+ "task": "t06",
+ "episode": 4,
+ "language": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+ "language_original": "put the white mug on the plate and put the chocolate pudding to the right of the plate",
+ "build": "a16c8b25cc76001a",
+ "motion": "trace",
+ "placement": "v3_p22_gpu",
+ "safety": "default",
+ "safety_cfg": {
+  "mode": "default"
+ },
+ "lrl": null,
+ "in_release": "program",
+ "turbo_parts": [
+  "anchors",
+  "dedup_ends",
+  "dsl",
+  "gpu_esdf",
+  "gpu_trace",
+  "no_trace_io",
+  "p22_instructions"
+ ],
+ "service_tier": "default",
+ "trace_dump_snapshots": false,
+ "status": "finished",
+ "policy_finished": true,
+ "success": true,
+ "success_step": 738,
+ "first_libero_done_step": 738,
+ "settle_steps": 10,
+ "post_retreat_settled_goal": true,
+ "cap": {
+  "control_s": 600.0,
+  "calls": 50,
+  "reached": null,
+  "at_s": null,
+  "calls_at_stop": null
+ },
+ "scene_collision_free": true,
+ "added_obstacle_collision_free": true,
+ "collision_free_success": true,
+ "colliding_pairs": [],
+ "allowed_contacts_by_reason": {
+  "tabletop_support": {
+   "initial": 41,
+   "physics": 661418,
+   "endpoint": 26440
+  },
+  "target_finger_grasp": {
+   "initial": 0,
+   "physics": 92863,
+   "endpoint": 3712
+  },
+  "goal_destination_cavity": {
+   "initial": 0,
+   "physics": 6528,
+   "endpoint": 262
+  }
+ },
+ "wall_s_policy": 111.1,
+ "wall_s_total": 111.4,
+ "sim_steps": 826,
+ "sim_time_s": 41.3,
+ "model": {
+  "name": "gpt-6.2-astra",
+  "effort": "high",
+  "calls": 7,
+  "ok": 7,
+  "latency_s": [
+   9.45,
+   5.57,
+   5.31,
+   8.51,
+   7.85,
+   12.51,
+   3.58
+  ],
+  "kinds": [
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract"
+  ],
+  "output_tokens": 1219,
+  "reasoning_tokens": 384
+ },
+ "timing": {
+  "model": 52.985246007330716,
+  "measure": 0.014915667474269867,
+  "plan": 3.997,
+  "execute": 10.264
+ },
+ "segmenter": {
+  "calls": 10,
+  "s": 1.4
+ },
+ "program": {
+  "status": "finish",
+  "why": "The white mug is upright on the plate, the chocolate pudding rests on the tabletop to the plate\u2019s right, and the open gripper is clear of both.",
+  "obstacle_map": null,
+  "segments": [],
+  "measurements": []
+ },
+ "ledger": [
+  {
+   "step": 27,
+   "queue": 1,
+   "segment_id": "segment_01",
+   "object": "chocolate pudding",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 27,
+   "measured_gap_mm": 78.28
+  },
+  {
+   "step": 85,
+   "queue": 1,
+   "segment_id": "segment_02",
+   "object": "chocolate pudding",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 58,
+   "measured_gap_mm": 78.94
+  },
+  {
+   "step": 97,
+   "queue": 1,
+   "segment_id": "segment_03",
+   "object": "chocolate pudding",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 12,
+   "measured_gap_mm": 45.27
+  },
+  {
+   "step": 158,
+   "queue": 1,
+   "segment_id": "segment_04",
+   "object": "chocolate pudding",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 61,
+   "measured_gap_mm": 45.27
+  },
+  {
+   "step": 198,
+   "queue": 2,
+   "segment_id": "segment_01",
+   "object": "chocolate pudding",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 40,
+   "measured_gap_mm": 45.27
+  },
+  {
+   "step": 276,
+   "queue": 2,
+   "segment_id": "segment_02",
+   "object": "chocolate pudding",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 78,
+   "measured_gap_mm": 45.12
+  },
+  {
+   "step": 294,
+   "queue": 3,
+   "segment_id": "segment_01",
+   "object": "chocolate pudding",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 18,
+   "measured_gap_mm": 77.02
+  },
+  {
+   "step": 352,
+   "queue": 3,
+   "segment_id": "segment_02",
+   "object": "chocolate pudding",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 58,
+   "measured_gap_mm": 78.84
+  },
+  {
+   "step": 394,
+   "queue": 4,
+   "segment_id": "segment_01",
+   "object": "white mug",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 42,
+   "measured_gap_mm": 78.87
+  },
+  {
+   "step": 416,
+   "queue": 5,
+   "segment_id": "segment_01",
+   "object": "white mug",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 22,
+   "measured_gap_mm": 78.95
+  },
+  {
+   "step": 475,
+   "queue": 5,
+   "segment_id": "segment_02",
+   "object": "white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 59,
+   "measured_gap_mm": 79.0
+  },
+  {
+   "step": 490,
+   "queue": 5,
+   "segment_id": "segment_03",
+   "object": "white mug",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 15,
+   "measured_gap_mm": 4.7
+  },
+  {
+   "step": 552,
+   "queue": 5,
+   "segment_id": "segment_04",
+   "object": "white mug",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 62,
+   "measured_gap_mm": 4.7
+  },
+  {
+   "step": 601,
+   "queue": 6,
+   "segment_id": "segment_01",
+   "object": "white mug",
+   "skill": "move_relative",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 49,
+   "measured_gap_mm": 4.7
+  },
+  {
+   "step": 650,
+   "queue": 6,
+   "segment_id": "segment_02",
+   "object": "white mug",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 49,
+   "measured_gap_mm": 4.7
+  },
+  {
+   "step": 686,
+   "queue": 6,
+   "segment_id": "segment_03",
+   "object": "white mug",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 36,
+   "measured_gap_mm": 4.7
+  },
+  {
+   "step": 735,
+   "queue": 6,
+   "segment_id": "segment_04",
+   "object": "white mug",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 49,
+   "measured_gap_mm": 4.7
+  },
+  {
+   "step": 754,
+   "queue": 6,
+   "segment_id": "segment_05",
+   "object": "white mug",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 19,
+   "measured_gap_mm": 77.08
+  },
+  {
+   "step": 816,
+   "queue": 6,
+   "segment_id": "segment_06",
+   "object": "white mug",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 62,
+   "measured_gap_mm": 78.87
+  }
+ ],
+ "repairs": 0,
+ "trace": {
+  "mode": "trace",
+  "requests": 10,
+  "results": {
+   "no_path": 3,
+   "certified": 7
+  },
+  "reactions": {},
+  "executions": 7,
+  "fast_path_share": 0.4,
+  "solve_ms_p50": 265.0,
+  "solve_ms_p95": 762.9,
+  "guard_stops": {}
+ }
+}

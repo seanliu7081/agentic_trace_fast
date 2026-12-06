@@ -1,0 +1,1900 @@
+{
+ "success_wo_collision": false,
+ "collision_free_success": false,
+ "raw_goal_success": true,
+ "metric_version": "scene-contact-v3",
+ "metric_scope": "scene_inter_object",
+ "obstacle_name": "collision_obstacle_1",
+ "scene_collision_free": false,
+ "added_obstacle_collision_free": true,
+ "scene_collision_count": 90,
+ "added_obstacle_collision_count": 0,
+ "distinct_onset_events": 90,
+ "added_obstacle_distinct_onset_events": 0,
+ "physics_steps": 53900,
+ "inspections_by_phase": {
+  "initial": 1,
+  "physics": 53900,
+  "endpoint": 2156
+ },
+ "physics_contact_samples": 192,
+ "initial_contact_samples": 0,
+ "endpoint_contact_samples": 7,
+ "allowed_table_support_samples_by_phase": {
+  "initial": 48,
+  "physics": 1574683,
+  "endpoint": 62961
+ },
+ "allowed_contacts_by_reason": {
+  "tabletop_support": {
+   "initial": 48,
+   "physics": 1574683,
+   "endpoint": 62961
+  },
+  "target_finger_grasp": {
+   "initial": 0,
+   "physics": 155610,
+   "endpoint": 6217
+  },
+  "goal_destination_cavity": {
+   "initial": 0,
+   "physics": 256684,
+   "endpoint": 10343
+  },
+  "fixture_manipulation": {
+   "initial": 0,
+   "physics": 5033,
+   "endpoint": 200
+  }
+ },
+ "subthreshold_contact_samples_by_phase": {
+  "initial": 0,
+  "physics": 180,
+  "endpoint": 7
+ },
+ "ignored_same_owner_contact_samples_by_phase": {
+  "initial": 0,
+  "physics": 60293,
+  "endpoint": 2380
+ },
+ "colliding_pairs": [
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "physics_contact_samples": 192,
+   "initial_contact_samples": 0,
+   "endpoint_contact_samples": 7,
+   "distinct_onset_events": 90,
+   "max_penetration_m": 0.0,
+   "max_normal_force_n": 3.424288311863232,
+   "geom_pairs": [
+    [
+     "microwave_1_g17",
+     "white_yellow_mug_1_g3"
+    ]
+   ]
+  }
+ ],
+ "onset_events": [
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53165,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004981137386865821,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.4690023659986262,
+   "contact_position_m": [
+    0.008800210526930571,
+    0.2500245060090725,
+    1.023066083590964
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53167,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004995000541213549,
+   "includemargin_m": 0.001,
+   "normal_force_n": 3.4185406805925798,
+   "contact_position_m": [
+    0.008793553879083017,
+    0.25007173144821115,
+    1.0231122113630495
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53175,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004977643741920831,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.4824048153649199,
+   "contact_position_m": [
+    0.008795837389725884,
+    0.25036182189844863,
+    1.0231703543866655
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53187,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004931971065919444,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.394947400180146,
+   "contact_position_m": [
+    0.008778203571837617,
+    0.2507604250834329,
+    1.0232175420731933
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53197,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004976229746683682,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.4013156706365177,
+   "contact_position_m": [
+    0.008787810016605821,
+    0.25116430729853956,
+    1.0232989773240322
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53202,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004997052222105881,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.9517505358655107,
+   "contact_position_m": [
+    0.008802721306952636,
+    0.2512312733583957,
+    1.023335041082144
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53205,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004809765616873782,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.1710647036487138,
+   "contact_position_m": [
+    0.008800957671793001,
+    0.2513683644659743,
+    1.0232761170888403
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53208,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004794720512422898,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.2392266790947384,
+   "contact_position_m": [
+    0.008795818806664461,
+    0.2514646904084871,
+    1.0232421788450505
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53215,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004982468482441493,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.6056269579112907,
+   "contact_position_m": [
+    0.008795024945023572,
+    0.2516874751416853,
+    1.0231842986406814
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53222,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004911581765614757,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.702322522186494,
+   "contact_position_m": [
+    0.00879997774845629,
+    0.2518507637527999,
+    1.0231797221847663
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53230,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004915476858093782,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.939935646708372,
+   "contact_position_m": [
+    0.008784553681072484,
+    0.2520561193387078,
+    1.0231588404186838
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53236,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004991409539499333,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.730961087297469,
+   "contact_position_m": [
+    0.0087874681083926,
+    0.2522054801726382,
+    1.0231975860464864
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53243,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004986514337981945,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.0437155420512063,
+   "contact_position_m": [
+    0.008775227053543028,
+    0.2523138003659386,
+    1.023144549633054
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53248,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004988041774358961,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.1490325039252889,
+   "contact_position_m": [
+    0.008766375472358132,
+    0.2523551539719364,
+    1.0231658410897695
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53260,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004945933643469395,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.0839470180535635,
+   "contact_position_m": [
+    0.008758190317696368,
+    0.25239300890249206,
+    1.023125217564227
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53274,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004885758808321553,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.2459460353521212,
+   "contact_position_m": [
+    0.008791290258400454,
+    0.25240426474054384,
+    1.0230482394911007
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53287,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004897161279444895,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.0899562524285007,
+   "contact_position_m": [
+    0.008790037971162915,
+    0.25239655505947034,
+    1.0230906182813944
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53291,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.00047184482908850175,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.0750360691702434,
+   "contact_position_m": [
+    0.008789067925156026,
+    0.2523729845356346,
+    1.0230485419655087
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53302,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004937290947452169,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.1888283860410331,
+   "contact_position_m": [
+    0.008767047940851716,
+    0.25237726382450104,
+    1.023002776160535
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53313,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004898336218003303,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.460778978651118,
+   "contact_position_m": [
+    0.008766789065219445,
+    0.25235436678940776,
+    1.0229874109506634
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53327,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004864700115972207,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.2345693603385162,
+   "contact_position_m": [
+    0.008783319267952346,
+    0.2523519860155144,
+    1.0230271475980919
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53330,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.00048400075565458237,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.2747281155013144,
+   "contact_position_m": [
+    0.008787194570523182,
+    0.2523345170729,
+    1.0230266124806089
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53347,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004998149714117404,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.2408570175045344,
+   "contact_position_m": [
+    0.008895150480877925,
+    0.25237844496070394,
+    1.0229802901943308
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53352,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004979356653312828,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.2406953038647277,
+   "contact_position_m": [
+    0.008879308091200695,
+    0.2523817185319179,
+    1.022998107233267
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53367,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004983363998399253,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.5031696082521164,
+   "contact_position_m": [
+    0.008872193430015454,
+    0.25236457122167105,
+    1.022995664048344
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53390,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004902267828897963,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.1031482900946306,
+   "contact_position_m": [
+    0.008846621548075938,
+    0.2524217270204066,
+    1.0231471779152226
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53395,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004969233192089507,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.0087994009347685,
+   "contact_position_m": [
+    0.008845026340405446,
+    0.25242268521569744,
+    1.0231353514712134
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53399,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004966210384788668,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.7073900361157384,
+   "contact_position_m": [
+    0.00885756659261673,
+    0.2524046867803961,
+    1.0231259849685153
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53404,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004889348272704569,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.0486970599102836,
+   "contact_position_m": [
+    0.00884398152228838,
+    0.252384552694531,
+    1.0230665590735903
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53408,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004961899064952566,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.1824866067753972,
+   "contact_position_m": [
+    0.008836518639754466,
+    0.2524000098414606,
+    1.0230421683899655
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53415,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004859333913235144,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.3967411156693084,
+   "contact_position_m": [
+    0.008813673901873188,
+    0.25236794044623007,
+    1.023009167288772
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53424,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004972651601515901,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.2340494848784505,
+   "contact_position_m": [
+    0.008831425738402156,
+    0.25238679184016766,
+    1.0230685969675275
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53437,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004947482028284569,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.225868750399326,
+   "contact_position_m": [
+    0.008837943399335496,
+    0.2523421837666384,
+    1.0231149216821984
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "endpoint",
+   "physics_step": 53450,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004995186610620775,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.0048761720653634,
+   "contact_position_m": [
+    0.008845886539154364,
+    0.25234983301054825,
+    1.0231238554279898
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53453,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004965337477006795,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.0769930963549994,
+   "contact_position_m": [
+    0.008846855262237385,
+    0.2523280777300186,
+    1.0231146390556858
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53462,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004969167690889453,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.386791079545154,
+   "contact_position_m": [
+    0.008844993931646165,
+    0.2523362049659883,
+    1.0231122748809374
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53468,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.00048388034110444754,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.046562455602444,
+   "contact_position_m": [
+    0.008843813144668797,
+    0.25233126748024354,
+    1.023087237528667
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53473,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004919051246695741,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.5723347644008658,
+   "contact_position_m": [
+    0.008878055489935185,
+    0.25229999468421144,
+    1.0230730570478026
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53481,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004956387975431284,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.518625698228814,
+   "contact_position_m": [
+    0.008925423414685212,
+    0.2523023856716471,
+    1.022971940851706
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53488,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004993293255542083,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.1441639215174264,
+   "contact_position_m": [
+    0.008941204270595235,
+    0.252303098640854,
+    1.0230301311290941
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53494,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004943784010882184,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.199752706860129,
+   "contact_position_m": [
+    0.008909334152555244,
+    0.2522887569554872,
+    1.023034279616703
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53500,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004997766974495742,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.5121274671026113,
+   "contact_position_m": [
+    0.008917951623027581,
+    0.25225076680446135,
+    1.0229954329805149
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53529,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004950546485156596,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.250792327531526,
+   "contact_position_m": [
+    0.008907089352863239,
+    0.2522935300120867,
+    1.023063498782236
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53540,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.00048239823855950915,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.0597842748091284,
+   "contact_position_m": [
+    0.008905013412166637,
+    0.2523073987656329,
+    1.0231295815743169
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53545,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.00048297011492895794,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.0527139495262148,
+   "contact_position_m": [
+    0.00890866877072765,
+    0.25230396649107417,
+    1.0230967704730083
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53567,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004980828534614998,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.4516973628592078,
+   "contact_position_m": [
+    0.008889183645033646,
+    0.25232543290104653,
+    1.0232135726642044
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53575,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004983107077621944,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.5699650774733438,
+   "contact_position_m": [
+    0.008880633212693716,
+    0.2523440142850755,
+    1.0231589655731883
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53584,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004933226789258782,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.2102407938832656,
+   "contact_position_m": [
+    0.008899210198533937,
+    0.2523683135301956,
+    1.0230454140127754
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53590,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004956216583054621,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.1966895661113586,
+   "contact_position_m": [
+    0.008911752007495333,
+    0.2523748310777957,
+    1.0230618181168845
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53609,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.000499126597924851,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.0974353462960469,
+   "contact_position_m": [
+    0.008909677320959916,
+    0.25236582003044633,
+    1.023144077805009
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53622,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004950000372661995,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.193240594513378,
+   "contact_position_m": [
+    0.00892200053696783,
+    0.2523578024724829,
+    1.0230681855166752
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "endpoint",
+   "physics_step": 53625,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.00047581901448643694,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.0557047922232292,
+   "contact_position_m": [
+    0.008925175648960178,
+    0.2523477915993618,
+    1.0230742636911898
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53630,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004960039564240546,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.1885638260039035,
+   "contact_position_m": [
+    0.008924940247211792,
+    0.25235665131567614,
+    1.0230847995247314
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53638,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004900394633964664,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.204139097941574,
+   "contact_position_m": [
+    0.008944280286443881,
+    0.2523159506937331,
+    1.023092404843974
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53652,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.00047317556850461594,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.1871081112836475,
+   "contact_position_m": [
+    0.008919134486355486,
+    0.2523100959714561,
+    1.023006692382034
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53656,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004836943021175686,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.6212674868136743,
+   "contact_position_m": [
+    0.008925878697859546,
+    0.25230441089512057,
+    1.023024783244769
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53662,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004965794066077601,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.0211672231958469,
+   "contact_position_m": [
+    0.00892752766964889,
+    0.25231004953050074,
+    1.0230800783027594
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53665,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004918216774865859,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.4749523544664007,
+   "contact_position_m": [
+    0.008925892777378888,
+    0.25228592705855823,
+    1.02304942086555
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53674,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004982343677475531,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.2163272714539346,
+   "contact_position_m": [
+    0.00886744646913911,
+    0.2523105831958762,
+    1.0230015989712353
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53678,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004996758059503306,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.2072765714196347,
+   "contact_position_m": [
+    0.00885714998195341,
+    0.2522995169867185,
+    1.022994073539571
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53690,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.00049080984707503,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.2625401105808156,
+   "contact_position_m": [
+    0.008836254723989773,
+    0.2522898504360723,
+    1.0230028502559125
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53696,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004956308735653992,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.1533380421107,
+   "contact_position_m": [
+    0.008833938234448308,
+    0.252287577147328,
+    1.0230270087190534
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53703,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.000498943936625305,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.1776522459125423,
+   "contact_position_m": [
+    0.008842347499834875,
+    0.25228903853385953,
+    1.0230643558771229
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53715,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004746464292601574,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.1463498321293755,
+   "contact_position_m": [
+    0.00884632796976012,
+    0.25226418241688864,
+    1.0230853213215507
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53719,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.00045921428584654207,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.0255284226547017,
+   "contact_position_m": [
+    0.008845052748180392,
+    0.252245938493003,
+    1.0230744429364418
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53721,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.00047369969747703376,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.3933494073893775,
+   "contact_position_m": [
+    0.008844838582427739,
+    0.25224900691451063,
+    1.0230757665850418
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53725,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004765593123185856,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.76965702850724,
+   "contact_position_m": [
+    0.008847185804765435,
+    0.2522350998693171,
+    1.0231072502182155
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53735,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004988503004413284,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.0196334921454597,
+   "contact_position_m": [
+    0.008835940806888987,
+    0.25226531023091514,
+    1.0231509441777462
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53752,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004948023194190736,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.0838806650253845,
+   "contact_position_m": [
+    0.008872534681794463,
+    0.2523063985176636,
+    1.0230638933366398
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53754,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004930585819436627,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.4609691251870336,
+   "contact_position_m": [
+    0.008878607457036697,
+    0.25230020802093533,
+    1.0230377505394768
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53764,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004877717160443624,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.2738392595662504,
+   "contact_position_m": [
+    0.008884471533637167,
+    0.2522725154601668,
+    1.0230606170852456
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53767,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004898508035098594,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.4612601506331724,
+   "contact_position_m": [
+    0.00889681551938503,
+    0.25225828780243353,
+    1.0230650003507096
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53772,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004989208679719616,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.1298398703396775,
+   "contact_position_m": [
+    0.008902483998537866,
+    0.25226278406031194,
+    1.023091168704146
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53779,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.00047937103084489535,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.0920081848786647,
+   "contact_position_m": [
+    0.008896578374989077,
+    0.25222120170495815,
+    1.0230762698946954
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53784,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004828242725571693,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.279485475540043,
+   "contact_position_m": [
+    0.008895458822367246,
+    0.252214868646589,
+    1.0230746409417164
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53796,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004907310823734547,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.5230575323362117,
+   "contact_position_m": [
+    0.008898718291892461,
+    0.25219145726734826,
+    1.0230635961180825
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53806,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004962396309279166,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.6818665374669342,
+   "contact_position_m": [
+    0.008905603072079389,
+    0.25219109484956137,
+    1.023214403697174
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53816,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.000490334942969484,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.4875371542583844,
+   "contact_position_m": [
+    0.008900690407490884,
+    0.2522352203618715,
+    1.0230936497447831
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53822,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004868978065483906,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.0920112056842428,
+   "contact_position_m": [
+    0.008899718184152992,
+    0.25225252248988594,
+    1.0231258733021023
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53836,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004911772347730246,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.0527919352730029,
+   "contact_position_m": [
+    0.008917206514695124,
+    0.2522663885508961,
+    1.0231640486321933
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53841,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004889216296774471,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.1101405986849802,
+   "contact_position_m": [
+    0.008921622323353674,
+    0.2522749327698654,
+    1.0231419298508815
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53845,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004985055758123143,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.9498329688534344,
+   "contact_position_m": [
+    0.008919609549216626,
+    0.25225161537320745,
+    1.023133292371067
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53853,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004922122124677141,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.291391923574271,
+   "contact_position_m": [
+    0.008923057421075097,
+    0.2522383627764857,
+    1.0230968816444808
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53857,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004917255582566164,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.1737343202386852,
+   "contact_position_m": [
+    0.008926687287300554,
+    0.2522572568373345,
+    1.0230852814826323
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53866,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004943822486773702,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.021598098202834,
+   "contact_position_m": [
+    0.008901837277635959,
+    0.2522588448680711,
+    1.0231724792538128
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53878,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004972468252657826,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.3283904148964525,
+   "contact_position_m": [
+    0.008898500285177323,
+    0.2522723228860395,
+    1.023101510937875
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53882,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004748467207704738,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.2634323134634906,
+   "contact_position_m": [
+    0.008898386334208384,
+    0.2522526624908822,
+    1.0230589746767185
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53885,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004766685699326683,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.0594056229839683,
+   "contact_position_m": [
+    0.008898572352559232,
+    0.25224645230020265,
+    1.0230640387287562
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53887,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004848157153216053,
+   "includemargin_m": 0.001,
+   "normal_force_n": 1.1595699834424429,
+   "contact_position_m": [
+    0.008898880636143316,
+    0.25225338693354804,
+    1.023065810155344
+   ]
+  },
+  {
+   "owners": [
+    "microwave_1",
+    "white_yellow_mug_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 53898,
+   "geom1": "white_yellow_mug_1_g3",
+   "geom2": "microwave_1_g17",
+   "distance_m": 0.0004906659139177656,
+   "includemargin_m": 0.001,
+   "normal_force_n": 2.39905845366897,
+   "contact_position_m": [
+    0.008915468809925768,
+    0.25224378762483896,
+    1.0230705691471782
+   ]
+  }
+ ],
+ "max_penetration_m": 0.0,
+ "max_forbidden_force_n": 3.424288311863232,
+ "max_obstacle_force_n": 0.0,
+ "obstacle_max_displacement_m": 0.0,
+ "obstacle_max_rotation_deg": 0.0,
+ "distractor_max_displacement_m": 7.113057453604889e-13,
+ "distractor_max_rotation_deg": 2.4148365394514667e-06,
+ "displaced_distractors": {},
+ "force_threshold_n": 1.0,
+ "displacement_threshold_m": 0.002,
+ "rotation_threshold_deg": 2.0,
+ "container_displacement_limit_m": 0.02,
+ "scope_exclusions": [
+  "same-owner contacts, including robot self-contact and internal fixture mechanics"
+ ],
+ "execution_time_s": 405.09490847587585,
+ "model_queries": 22.0
+}

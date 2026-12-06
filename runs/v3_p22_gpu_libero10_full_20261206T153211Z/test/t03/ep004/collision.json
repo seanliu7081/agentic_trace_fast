@@ -1,0 +1,1484 @@
+{
+ "success_wo_collision": false,
+ "collision_free_success": false,
+ "raw_goal_success": true,
+ "metric_version": "scene-contact-v3",
+ "metric_scope": "scene_inter_object",
+ "obstacle_name": "collision_obstacle_1",
+ "scene_collision_free": false,
+ "added_obstacle_collision_free": true,
+ "scene_collision_count": 69,
+ "added_obstacle_collision_count": 0,
+ "distinct_onset_events": 69,
+ "added_obstacle_distinct_onset_events": 0,
+ "physics_steps": 23925,
+ "inspections_by_phase": {
+  "initial": 1,
+  "physics": 23925,
+  "endpoint": 957
+ },
+ "physics_contact_samples": 475,
+ "initial_contact_samples": 0,
+ "endpoint_contact_samples": 18,
+ "allowed_table_support_samples_by_phase": {
+  "initial": 28,
+  "physics": 240607,
+  "endpoint": 9608
+ },
+ "allowed_contacts_by_reason": {
+  "tabletop_support": {
+   "initial": 28,
+   "physics": 240607,
+   "endpoint": 9608
+  },
+  "target_finger_grasp": {
+   "initial": 0,
+   "physics": 64977,
+   "endpoint": 2598
+  },
+  "goal_destination_cavity": {
+   "initial": 0,
+   "physics": 35067,
+   "endpoint": 1407
+  },
+  "fixture_manipulation": {
+   "initial": 0,
+   "physics": 4459,
+   "endpoint": 174
+  }
+ },
+ "subthreshold_contact_samples_by_phase": {
+  "initial": 0,
+  "physics": 421,
+  "endpoint": 14
+ },
+ "ignored_same_owner_contact_samples_by_phase": {
+  "initial": 0,
+  "physics": 44529,
+  "endpoint": 1794
+ },
+ "colliding_pairs": [
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "physics_contact_samples": 475,
+   "initial_contact_samples": 0,
+   "endpoint_contact_samples": 18,
+   "distinct_onset_events": 69,
+   "max_penetration_m": 9.652642222882636e-05,
+   "max_normal_force_n": 14.068085641749063,
+   "geom_pairs": [
+    [
+     "akita_black_bowl_1_g28",
+     "white_cabinet_1_g18"
+    ],
+    [
+     "akita_black_bowl_1_g8",
+     "white_cabinet_1_g29"
+    ]
+   ]
+  }
+ ],
+ "onset_events": [
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11427,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -6.780241754061492e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0038533408290655,
+   "contact_position_m": [
+    -0.03859449098252564,
+    0.19072460963036658,
+    1.0807919308459055
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11431,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -6.73668706920356e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0100418861298817,
+   "contact_position_m": [
+    -0.03859453505257586,
+    0.19074170272586763,
+    1.0807917153382556
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11435,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -6.669416237875702e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0150657760290993,
+   "contact_position_m": [
+    -0.038594618532701616,
+    0.19075984037423427,
+    1.0807913879578575
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11439,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -6.693553184423043e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0194092233101337,
+   "contact_position_m": [
+    -0.03859454828710959,
+    0.19077800825075358,
+    1.0807914909564582
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11443,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -6.805916157379768e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0231206113962468,
+   "contact_position_m": [
+    -0.03859432870500017,
+    0.19079561348235402,
+    1.0807920090079242
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11447,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -6.984294261148493e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0264050740098691,
+   "contact_position_m": [
+    -0.03859399632134926,
+    0.19081227539038653,
+    1.0807928372331204
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "endpoint",
+   "physics_step": 11450,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -7.207825452541925e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0295546757448422,
+   "contact_position_m": [
+    -0.038593585684588566,
+    0.19082773638415546,
+    1.0807938772035734
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11455,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -7.25705832094154e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.041364225227855,
+   "contact_position_m": [
+    -0.03859346868956295,
+    0.19084380438182363,
+    1.080794096600205
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11459,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -7.197632058859026e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.04696618357795,
+   "contact_position_m": [
+    -0.038593535550760234,
+    0.19086119676382549,
+    1.080793804713566
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11463,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -7.207611919304188e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0518331479936653,
+   "contact_position_m": [
+    -0.038593483699855165,
+    0.19087881696011214,
+    1.0807938388810696
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11467,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -7.303975453229248e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.0560216256668036,
+   "contact_position_m": [
+    -0.03859328333115631,
+    0.19089599620069259,
+    1.080794278589543
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11472,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -9.652642222882636e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.1286035139132182,
+   "contact_position_m": [
+    -0.03858918397620225,
+    0.19086796602247247,
+    1.0808052832802926
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11474,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -2.7672565544724856e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.355730729953491,
+   "contact_position_m": [
+    -0.038601071259583425,
+    0.19088986552951479,
+    1.0807729737171274
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11479,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.0200844864599366e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.350139711589609,
+   "contact_position_m": [
+    -0.038605701768261565,
+    0.190864978329706,
+    1.080760477833245
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11483,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -4.959956681347491e-07,
+   "includemargin_m": 0.0,
+   "normal_force_n": 1.3837656571778956,
+   "contact_position_m": [
+    -0.038605793061138184,
+    0.19082127273693417,
+    1.0807602322051244
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11486,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.9529915903871255e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.8851028873432156,
+   "contact_position_m": [
+    -0.038602443331264905,
+    0.19076927132884688,
+    1.0807691401701807
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11489,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -7.613448948340503e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.3553605230954933,
+   "contact_position_m": [
+    -0.03860453637468236,
+    0.19076994314006335,
+    1.0807635616612565
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11491,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.008523924537316e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.414905903657834,
+   "contact_position_m": [
+    -0.038604097369421164,
+    0.19076122331626702,
+    1.0807647169610668
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11495,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -2.174055813677239e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.8079702763446845,
+   "contact_position_m": [
+    -0.0386020267112924,
+    0.19073148196865913,
+    1.0807701643500016
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11498,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -9.315723564014267e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.2127202875093315,
+   "contact_position_m": [
+    -0.038604224565291015,
+    0.19073284854626854,
+    1.0807643537030416
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11500,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.1001520606974255e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.2704299421397014,
+   "contact_position_m": [
+    -0.03860392225329228,
+    0.19072517360475652,
+    1.0807651405273633
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11503,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.0603811801894806e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.1170553530575758,
+   "contact_position_m": [
+    -0.03860569096197016,
+    0.19072950285386958,
+    1.0807604952894212
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11505,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -4.676074720653932e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.2593678817454577,
+   "contact_position_m": [
+    -0.038605044840052824,
+    0.19072327461083882,
+    1.0807621837315122
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11507,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -8.171977503741755e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.3398158551177395,
+   "contact_position_m": [
+    -0.038604418512100155,
+    0.1907167289862524,
+    1.0807638156167982
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11509,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.0774462767705675e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.38624192521432,
+   "contact_position_m": [
+    -0.03860395046756937,
+    0.190710604922933,
+    1.0807650297718265
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11513,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -2.0184541135782524e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.7918796548012255,
+   "contact_position_m": [
+    -0.03860225571983444,
+    0.1906900805189375,
+    1.080769418994797
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11516,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -7.820485752681454e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.245610739112215,
+   "contact_position_m": [
+    -0.03860447214725333,
+    0.1906948655690116,
+    1.080763647950105
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11518,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -9.080854865156437e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.3173639411546363,
+   "contact_position_m": [
+    -0.03860424290500578,
+    0.19069081935538232,
+    1.080764234964517
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11520,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.0848977504537424e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.352171622511935,
+   "contact_position_m": [
+    -0.03860392140799784,
+    0.19068626582532613,
+    1.080765058500289
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11523,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -8.775642512339562e-07,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.107795325920213,
+   "contact_position_m": [
+    -0.03860572129985302,
+    0.19069365078379982,
+    1.0807604090205105
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11525,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -4.34381574716212e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.2271091933179883,
+   "contact_position_m": [
+    -0.03860509288459175,
+    0.19068987468592716,
+    1.0807620242045088
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11527,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -8.475035545632262e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.3676100229604353,
+   "contact_position_m": [
+    -0.03860434224728802,
+    0.19068487872012413,
+    1.0807639485979301
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11530,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -7.262846592129981e-07,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.215913781355085,
+   "contact_position_m": [
+    -0.038605748025060053,
+    0.1906921994500907,
+    1.0807603382550972
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11532,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -4.656684962286353e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.355716468038981,
+   "contact_position_m": [
+    -0.03860503191878341,
+    0.19068928653887623,
+    1.0807621683380624
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11534,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -8.526794680463725e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.440609786411658,
+   "contact_position_m": [
+    -0.038604324889603886,
+    0.19068564456081963,
+    1.080763969601444
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11537,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -6.013382231991439e-07,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.245467807477618,
+   "contact_position_m": [
+    -0.03860577018048394,
+    0.19069409072308788,
+    1.0807602798384977
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11539,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -4.60570950840976e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.369493940572833,
+   "contact_position_m": [
+    -0.038605036776186055,
+    0.19069173717021032,
+    1.0807621428644443
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11541,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -8.73880350545892e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.4478241744069495,
+   "contact_position_m": [
+    -0.038604277793391886,
+    0.1906882759963728,
+    1.080764064989426
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11544,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.6729154311459536e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.2529081818398953,
+   "contact_position_m": [
+    -0.038605572614910516,
+    0.19069607214184428,
+    1.0807607778729822
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11546,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -6.050198242972333e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.3780662214498887,
+   "contact_position_m": [
+    -0.038604766455204324,
+    0.19069328160753796,
+    1.080762812635484
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11548,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.0531510998956592e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.4584677528473784,
+   "contact_position_m": [
+    -0.03860393896390708,
+    0.19068926428544725,
+    1.0807648948947446
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "endpoint",
+   "physics_step": 11550,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -5.1366966732540264e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.678956311851895,
+   "contact_position_m": [
+    -0.03860493099688791,
+    0.19069357217027239,
+    1.0807623865309288
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11553,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.1533719930643305e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.972011597875301,
+   "contact_position_m": [
+    -0.03860374627455631,
+    0.19068790302577196,
+    1.0807653575431093
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11556,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -8.816205887317283e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.8656349820463047,
+   "contact_position_m": [
+    -0.03860424520433027,
+    0.19069156516262414,
+    1.0807640936949765
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11559,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -6.091673417303739e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.791572902865073,
+   "contact_position_m": [
+    -0.038604747807052704,
+    0.1906968285221817,
+    1.0807628275308379
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11562,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -4.355639995599031e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.745061845051859,
+   "contact_position_m": [
+    -0.038605068669920126,
+    0.1907024049482366,
+    1.0807620209916233
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11564,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.0924612950190252e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.949395712802026,
+   "contact_position_m": [
+    -0.03860384232925217,
+    0.19069824364652257,
+    1.080765067947958
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11567,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -8.925154854202837e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.830462541336751,
+   "contact_position_m": [
+    -0.038604211478419644,
+    0.19070226921852867,
+    1.0807641388581866
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11570,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -7.08718383916826e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.7676427375712342,
+   "contact_position_m": [
+    -0.03860455208801811,
+    0.19070716734666446,
+    1.0807632853168363
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11573,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -6.2532071010479005e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.7386199461673506,
+   "contact_position_m": [
+    -0.03860470577737242,
+    0.19071191088020661,
+    1.0807628976730312
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "endpoint",
+   "physics_step": 11575,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -6.3204227313869256e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.74674297566368,
+   "contact_position_m": [
+    -0.03860469059759223,
+    0.19071620063331765,
+    1.080762927782673
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11579,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -6.7756498720594054e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.72835791132673,
+   "contact_position_m": [
+    -0.03860460220977061,
+    0.19072015163804185,
+    1.0807631375528326
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11582,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -6.676756280995619e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.8080950285423762,
+   "contact_position_m": [
+    -0.038604618132645284,
+    0.1907240115994857,
+    1.0807630906458672
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11585,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -6.123476728840692e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.7181236004465914,
+   "contact_position_m": [
+    -0.03860472014732028,
+    0.1907268029011639,
+    1.0807628334865045
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11588,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -6.789199232562793e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.6993510786304666,
+   "contact_position_m": [
+    -0.03860459124949649,
+    0.1907266633803708,
+    1.080763140390637
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11591,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -8.482906495874357e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.7171920243582153,
+   "contact_position_m": [
+    -0.038604266248386004,
+    0.19072323072408753,
+    1.080763922405052
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11595,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -6.2988210375029696e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.621835403155686,
+   "contact_position_m": [
+    -0.03860467815014384,
+    0.19072207946482084,
+    1.0807629110124537
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11598,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.0569984483682073e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.724613609321868,
+   "contact_position_m": [
+    -0.038603858882978924,
+    0.19071207723953154,
+    1.0807648831998071
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11602,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.0277587785397078e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.7115067663752925,
+   "contact_position_m": [
+    -0.03860390884181009,
+    0.19070414707656985,
+    1.0807647456468459
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11606,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.1393899169250456e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.75284838723413,
+   "contact_position_m": [
+    -0.03860368805508268,
+    0.19069323619227482,
+    1.0807652583242267
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11611,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -9.93438256743503e-06,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.7049360773388895,
+   "contact_position_m": [
+    -0.03860396132488745,
+    0.19068341414252607,
+    1.0807645816062978
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11616,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.1074925009074699e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.7138216265546355,
+   "contact_position_m": [
+    -0.03860373282062731,
+    0.1906692905600371,
+    1.0807651041636328
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11621,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.369348997008087e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.7802952125101172,
+   "contact_position_m": [
+    -0.038603215038873755,
+    0.19065129127023503,
+    1.0807663067521716
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11627,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.4388036838803631e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.859650262971546,
+   "contact_position_m": [
+    -0.038603067109910176,
+    0.19063221033697691,
+    1.0807666212333555
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11634,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.4679456527178314e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.8255722671893913,
+   "contact_position_m": [
+    -0.038602995374895456,
+    0.19061117579345702,
+    1.0807667490524435
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11642,
+   "geom1": "akita_black_bowl_1_g28",
+   "geom2": "white_cabinet_1_g18",
+   "distance_m": -1.5144455708201038e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 2.8058014898128825,
+   "contact_position_m": [
+    -0.03860288715198164,
+    0.1905878332612822,
+    1.0807669556181458
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 11862,
+   "geom1": "akita_black_bowl_1_g8",
+   "geom2": "white_cabinet_1_g29",
+   "distance_m": -6.481528807353635e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 8.450872166464368,
+   "contact_position_m": [
+    -0.009236168579081851,
+    0.1812003155698931,
+    1.0235500299523363
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 12018,
+   "geom1": "akita_black_bowl_1_g8",
+   "geom2": "white_cabinet_1_g29",
+   "distance_m": -3.983660475852541e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 14.068085641749063,
+   "contact_position_m": [
+    -0.009394324690967452,
+    0.18285453702019183,
+    1.023561224024709
+   ]
+  },
+  {
+   "owners": [
+    "akita_black_bowl_1",
+    "white_cabinet_1"
+   ],
+   "collision_kind": "fixture_object",
+   "trigger": "contact_force",
+   "phase": "physics",
+   "physics_step": 12022,
+   "geom1": "akita_black_bowl_1_g8",
+   "geom2": "white_cabinet_1_g29",
+   "distance_m": -1.470846077856422e-05,
+   "includemargin_m": 0.0,
+   "normal_force_n": 4.356898587849453,
+   "contact_position_m": [
+    -0.008735873937157199,
+    0.18285035269428407,
+    1.0235730733192052
+   ]
+  }
+ ],
+ "max_penetration_m": 9.652642222882636e-05,
+ "max_forbidden_force_n": 14.068085641749063,
+ "max_obstacle_force_n": 0.0,
+ "obstacle_max_displacement_m": 7.884763311595523e-13,
+ "obstacle_max_rotation_deg": 1.7075472925031877e-06,
+ "distractor_max_displacement_m": 9.020495888463959e-14,
+ "distractor_max_rotation_deg": 0.0,
+ "displaced_distractors": {},
+ "force_threshold_n": 1.0,
+ "displacement_threshold_m": 0.002,
+ "rotation_threshold_deg": 2.0,
+ "container_displacement_limit_m": 0.02,
+ "scope_exclusions": [
+  "same-owner contacts, including robot self-contact and internal fixture mechanics"
+ ],
+ "execution_time_s": 162.10205364227295,
+ "model_queries": 9.0
+}

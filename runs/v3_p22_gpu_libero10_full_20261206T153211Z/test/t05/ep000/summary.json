@@ -1,0 +1,250 @@
+{
+ "task": "t05",
+ "episode": 0,
+ "language": "pick up the book and place it in the back compartment of the caddy",
+ "language_original": "pick up the book and place it in the back compartment of the caddy",
+ "build": "a16c8b25cc76001a",
+ "motion": "trace",
+ "placement": "v3_p22_gpu",
+ "safety": "default",
+ "safety_cfg": {
+  "mode": "default"
+ },
+ "lrl": null,
+ "in_release": "program",
+ "turbo_parts": [
+  "anchors",
+  "dedup_ends",
+  "dsl",
+  "gpu_esdf",
+  "gpu_trace",
+  "no_trace_io",
+  "p22_instructions"
+ ],
+ "service_tier": "default",
+ "trace_dump_snapshots": false,
+ "status": "finished",
+ "policy_finished": true,
+ "success": true,
+ "success_step": 301,
+ "first_libero_done_step": 301,
+ "settle_steps": 10,
+ "post_retreat_settled_goal": false,
+ "cap": {
+  "control_s": 600.0,
+  "calls": 50,
+  "reached": null,
+  "at_s": null,
+  "calls_at_stop": null
+ },
+ "scene_collision_free": true,
+ "added_obstacle_collision_free": true,
+ "collision_free_success": true,
+ "colliding_pairs": [],
+ "allowed_contacts_by_reason": {
+  "tabletop_support": {
+   "initial": 20,
+   "physics": 192979,
+   "endpoint": 7717
+  },
+  "target_finger_grasp": {
+   "initial": 0,
+   "physics": 54326,
+   "endpoint": 2174
+  },
+  "container_gripper_insertion": {
+   "initial": 0,
+   "physics": 841,
+   "endpoint": 33
+  },
+  "goal_destination_cavity": {
+   "initial": 0,
+   "physics": 8569,
+   "endpoint": 341
+  }
+ },
+ "wall_s_policy": 86.1,
+ "wall_s_total": 86.4,
+ "sim_steps": 459,
+ "sim_time_s": 23.0,
+ "model": {
+  "name": "gpt-6.2-astra",
+  "effort": "high",
+  "calls": 7,
+  "ok": 7,
+  "latency_s": [
+   11.93,
+   6.68,
+   13.13,
+   9.93,
+   4.76,
+   4.29,
+   4.5
+  ],
+  "kinds": [
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract",
+   "foundation_vision_harness_V3_contract"
+  ],
+  "output_tokens": 1209,
+  "reasoning_tokens": 507
+ },
+ "timing": {
+  "model": 55.41591187007725,
+  "measure": 0.0196083290502429,
+  "plan": 2.299,
+  "execute": 4.425
+ },
+ "segmenter": {
+  "calls": 4,
+  "s": 0.7
+ },
+ "program": {
+  "status": "finish",
+  "why": "The book remains upright between the caddy\u2019s rear wall and divider after the open gripper lifted clear.",
+  "obstacle_map": null,
+  "segments": [],
+  "measurements": []
+ },
+ "ledger": [
+  {
+   "step": 32,
+   "queue": 2,
+   "segment_id": "segment_01",
+   "object": "book",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 32,
+   "measured_gap_mm": 78.42
+  },
+  {
+   "step": 87,
+   "queue": 2,
+   "segment_id": "segment_02",
+   "object": "book",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 55,
+   "measured_gap_mm": 78.95
+  },
+  {
+   "step": 99,
+   "queue": 2,
+   "segment_id": "segment_03",
+   "object": "book",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "stable_gap",
+   "actions": 12,
+   "measured_gap_mm": 28.67
+  },
+  {
+   "step": 162,
+   "queue": 2,
+   "segment_id": "segment_04",
+   "object": "book",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 63,
+   "measured_gap_mm": 28.36
+  },
+  {
+   "step": 193,
+   "queue": 4,
+   "segment_id": "segment_01",
+   "object": "book",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 31,
+   "measured_gap_mm": 28.36
+  },
+  {
+   "step": 256,
+   "queue": 4,
+   "segment_id": "segment_02",
+   "object": "book",
+   "skill": "move_to_pose",
+   "profile": "transit",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 63,
+   "measured_gap_mm": 28.36
+  },
+  {
+   "step": 311,
+   "queue": 4,
+   "segment_id": "segment_03",
+   "object": "book",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 55,
+   "measured_gap_mm": 28.36
+  },
+  {
+   "step": 368,
+   "queue": 4,
+   "segment_id": "segment_04",
+   "object": "book",
+   "skill": "move_to_pose",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 57,
+   "measured_gap_mm": 28.36
+  },
+  {
+   "step": 412,
+   "queue": 5,
+   "segment_id": "segment_01",
+   "object": "book",
+   "skill": "set_gripper",
+   "profile": "contact",
+   "status": "interrupted",
+   "reason": "segment_stall",
+   "actions": 44,
+   "measured_gap_mm": 75.22
+  },
+  {
+   "step": 449,
+   "queue": 6,
+   "segment_id": "segment_01",
+   "object": "book",
+   "skill": "move_relative",
+   "profile": "contact",
+   "status": "succeeded",
+   "reason": "arrived",
+   "actions": 37,
+   "measured_gap_mm": 78.66
+  }
+ ],
+ "repairs": 0,
+ "trace": {
+  "mode": "trace",
+  "requests": 5,
+  "results": {
+   "no_path": 2,
+   "certified": 3
+  },
+  "reactions": {},
+  "executions": 3,
+  "fast_path_share": 0.2,
+  "solve_ms_p50": 345.9,
+  "solve_ms_p95": 676.4,
+  "guard_stops": {}
+ }
+}

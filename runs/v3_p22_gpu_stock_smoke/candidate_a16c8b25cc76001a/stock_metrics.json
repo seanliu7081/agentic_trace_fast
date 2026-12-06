@@ -1,0 +1,2356 @@
+{
+  "P2.2": {
+    "episodes": {
+      "put_the_bowl_on_the_plate": {
+        "path": "/workspace/agentic_trace/runs/v3_trace_p2_2_compliant_contact_20261201T140930Z/dev3_final/put_the_bowl_on_the_plate",
+        "build": "581ed78daeb6111b",
+        "model": "gpt-6.2-astra",
+        "status": "finished",
+        "turbo_parts": null,
+        "gpu_warmup_s": null,
+        "exit_code": null,
+        "native": true,
+        "first_goal_step": 248,
+        "policy_finished": true,
+        "settle_steps": 10,
+        "settled": true,
+        "wall_s": 73.5,
+        "wall_total_s": 73.8,
+        "plan_s": 3.4,
+        "calls": [
+          {
+            "request": "01_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 3820,
+            "output": 214,
+            "reasoning": 33,
+            "total": 4034,
+            "visible": 181,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "02_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6137,
+            "output": 361,
+            "reasoning": 0,
+            "total": 6498,
+            "visible": 361,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "03_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6788,
+            "output": 425,
+            "reasoning": 30,
+            "total": 7213,
+            "visible": 395,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "04_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7084,
+            "output": 410,
+            "reasoning": 80,
+            "total": 7494,
+            "visible": 330,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "05_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7293,
+            "output": 67,
+            "reasoning": 0,
+            "total": 7360,
+            "visible": 67,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          }
+        ],
+        "model_ok": 5,
+        "model_latency_s": [
+          10.3,
+          10.16,
+          12.31,
+          11.92,
+          4.61
+        ],
+        "solver": [
+          {
+            "id": "0001_v3_transit",
+            "wall_ms": 686.8,
+            "solve_ms": 642.1848139725626,
+            "result": "no_path"
+          },
+          {
+            "id": "0002_v3_transit",
+            "wall_ms": 1483.6,
+            "solve_ms": 1434.7329246811569,
+            "result": "certified"
+          },
+          {
+            "id": "0003_v3_transit",
+            "wall_ms": 1229.3,
+            "solve_ms": 1185.4641237296164,
+            "result": "certified"
+          }
+        ],
+        "unmatched_trace_requests": [],
+        "seeds": [],
+        "blocked": false,
+        "protocol_repairs": [],
+        "repeated_protocol_errors": [],
+        "artifacts": {
+          "summary.json": true,
+          "contacts.json": true,
+          "events.jsonl": true,
+          "video.mp4": true,
+          "rec/telemetry.jsonl": true
+        },
+        "traceback_count": 0,
+        "stock_contacts": {
+          "onsets": [
+            {
+              "step": 248,
+              "kind": "object",
+              "pair": "akita_black_bowl_1_main|plate_1_main"
+            }
+          ],
+          "robot_max_depth": {},
+          "object_max_depth": {
+            "akita_black_bowl_1_main|plate_1_main": 3.2046913946359685e-05
+          }
+        }
+      },
+      "open_the_top_drawer_and_put_the_bowl_inside": {
+        "path": "/workspace/agentic_trace/runs/v3_trace_p2_2_compliant_contact_20261201T140930Z/dev3_final/open_the_top_drawer_and_put_the_bowl_inside",
+        "build": "581ed78daeb6111b",
+        "model": "gpt-6.2-astra",
+        "status": "finished",
+        "turbo_parts": null,
+        "gpu_warmup_s": null,
+        "exit_code": null,
+        "native": true,
+        "first_goal_step": 707,
+        "policy_finished": true,
+        "settle_steps": 10,
+        "settled": true,
+        "wall_s": 244.1,
+        "wall_total_s": 244.3,
+        "plan_s": 11.064,
+        "calls": [
+          {
+            "request": "01_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 3824,
+            "output": 151,
+            "reasoning": 0,
+            "total": 3975,
+            "visible": 151,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "02_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 5625,
+            "output": 219,
+            "reasoning": 89,
+            "total": 5844,
+            "visible": 130,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "03_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6795,
+            "output": 420,
+            "reasoning": 97,
+            "total": 7215,
+            "visible": 323,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "04_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7387,
+            "output": 109,
+            "reasoning": 0,
+            "total": 7496,
+            "visible": 109,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "05_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7481,
+            "output": 151,
+            "reasoning": 35,
+            "total": 7632,
+            "visible": 116,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "06_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7630,
+            "output": 410,
+            "reasoning": 150,
+            "total": 8040,
+            "visible": 260,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "07_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7864,
+            "output": 457,
+            "reasoning": 112,
+            "total": 8321,
+            "visible": 345,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "08_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8129,
+            "output": 687,
+            "reasoning": 217,
+            "total": 8816,
+            "visible": 470,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "09_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8249,
+            "output": 174,
+            "reasoning": 25,
+            "total": 8423,
+            "visible": 149,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "10_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8001,
+            "output": 221,
+            "reasoning": 23,
+            "total": 8222,
+            "visible": 198,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "11_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8275,
+            "output": 490,
+            "reasoning": 182,
+            "total": 8765,
+            "visible": 308,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "12_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8508,
+            "output": 468,
+            "reasoning": 134,
+            "total": 8976,
+            "visible": 334,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "13_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8780,
+            "output": 199,
+            "reasoning": 0,
+            "total": 8979,
+            "visible": 199,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "14_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8529,
+            "output": 158,
+            "reasoning": 0,
+            "total": 8687,
+            "visible": 158,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "15_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8286,
+            "output": 68,
+            "reasoning": 0,
+            "total": 8354,
+            "visible": 68,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          }
+        ],
+        "model_ok": 15,
+        "model_latency_s": [
+          9.19,
+          11.0,
+          17.86,
+          7.26,
+          7.9,
+          20.16,
+          16.84,
+          21.26,
+          9.45,
+          9.25,
+          17.52,
+          15.8,
+          8.13,
+          7.36,
+          5.76
+        ],
+        "solver": [
+          {
+            "id": "0001_v3_transit",
+            "wall_ms": 1298.3,
+            "solve_ms": 1253.347941674292,
+            "result": "certified"
+          },
+          {
+            "id": "0002_v3_transit",
+            "wall_ms": 1215.2,
+            "solve_ms": 1166.1461289040744,
+            "result": "certified"
+          },
+          {
+            "id": "0003_v3_transit",
+            "wall_ms": 629.0,
+            "solve_ms": 585.3983769193292,
+            "result": "no_path"
+          },
+          {
+            "id": "0004_v3_transit",
+            "wall_ms": 1473.6,
+            "solve_ms": 1430.016835220158,
+            "result": "certified"
+          },
+          {
+            "id": "0005_v3_transit",
+            "wall_ms": 827.0,
+            "solve_ms": 773.3332919888198,
+            "result": "no_path"
+          },
+          {
+            "id": "0006_v3_transit",
+            "wall_ms": 1895.9,
+            "solve_ms": 1894.624577369541,
+            "result": "certified"
+          },
+          {
+            "id": "0007_v3_transit",
+            "wall_ms": 1096.8,
+            "solve_ms": 1052.3867928422987,
+            "result": "certified"
+          }
+        ],
+        "unmatched_trace_requests": [],
+        "seeds": [
+          {
+            "how": "rrt",
+            "ok": true,
+            "seconds": 2.63
+          }
+        ],
+        "blocked": false,
+        "protocol_repairs": [],
+        "repeated_protocol_errors": [],
+        "artifacts": {
+          "summary.json": true,
+          "contacts.json": true,
+          "events.jsonl": true,
+          "video.mp4": true,
+          "rec/telemetry.jsonl": true
+        },
+        "traceback_count": 0,
+        "stock_contacts": {
+          "onsets": [
+            {
+              "step": 555,
+              "kind": "object",
+              "pair": "akita_black_bowl_1_main|wooden_cabinet_1_cabinet_top"
+            },
+            {
+              "step": 559,
+              "kind": "object",
+              "pair": "akita_black_bowl_1_main|wooden_cabinet_1_cabinet_top"
+            },
+            {
+              "step": 577,
+              "kind": "robot",
+              "pair": "gripper0_rightfinger|akita_black_bowl_1_main"
+            },
+            {
+              "step": 588,
+              "kind": "object",
+              "pair": "akita_black_bowl_1_main|wooden_cabinet_1_cabinet_top"
+            },
+            {
+              "step": 590,
+              "kind": "object",
+              "pair": "akita_black_bowl_1_main|wooden_cabinet_1_cabinet_top"
+            },
+            {
+              "step": 592,
+              "kind": "robot",
+              "pair": "gripper0_rightfinger|akita_black_bowl_1_main"
+            },
+            {
+              "step": 593,
+              "kind": "object",
+              "pair": "akita_black_bowl_1_main|wooden_cabinet_1_cabinet_top"
+            },
+            {
+              "step": 761,
+              "kind": "object",
+              "pair": "akita_black_bowl_1_main|wooden_cabinet_1_cabinet_top"
+            }
+          ],
+          "robot_max_depth": {
+            "gripper0_rightfinger|akita_black_bowl_1_main": 0.0012523768388837423
+          },
+          "object_max_depth": {
+            "akita_black_bowl_1_main|wooden_cabinet_1_cabinet_top": 0.00014851806785883573
+          }
+        }
+      },
+      "KITCHEN_SCENE7_open_the_microwave": {
+        "path": "/workspace/agentic_trace/runs/v3_trace_p2_2_compliant_contact_20261201T140930Z/dev3_final/KITCHEN_SCENE7_open_the_microwave",
+        "build": "581ed78daeb6111b",
+        "model": "gpt-6.2-astra",
+        "status": "finished",
+        "turbo_parts": null,
+        "gpu_warmup_s": null,
+        "exit_code": null,
+        "native": false,
+        "first_goal_step": null,
+        "policy_finished": true,
+        "settle_steps": 10,
+        "settled": false,
+        "wall_s": 84.0,
+        "wall_total_s": 84.3,
+        "plan_s": 1.403,
+        "calls": [
+          {
+            "request": "01_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 3805,
+            "output": 115,
+            "reasoning": 0,
+            "total": 3920,
+            "visible": 115,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "02_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 5062,
+            "output": 456,
+            "reasoning": 153,
+            "total": 5518,
+            "visible": 303,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "03_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 5545,
+            "output": 398,
+            "reasoning": 109,
+            "total": 5943,
+            "visible": 289,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "04_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 5812,
+            "output": 479,
+            "reasoning": 177,
+            "total": 6291,
+            "visible": 302,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "05_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6387,
+            "output": 144,
+            "reasoning": 20,
+            "total": 6531,
+            "visible": 124,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "06_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6124,
+            "output": 68,
+            "reasoning": 0,
+            "total": 6192,
+            "visible": 68,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          }
+        ],
+        "model_ok": 6,
+        "model_latency_s": [
+          8.11,
+          12.53,
+          15.08,
+          15.89,
+          7.19,
+          5.11
+        ],
+        "solver": [
+          {
+            "id": "0001_v3_transit",
+            "wall_ms": 1402.7,
+            "solve_ms": 1354.6370631083846,
+            "result": "certified"
+          }
+        ],
+        "unmatched_trace_requests": [],
+        "seeds": [],
+        "blocked": false,
+        "protocol_repairs": [],
+        "repeated_protocol_errors": [],
+        "artifacts": {
+          "summary.json": true,
+          "contacts.json": true,
+          "events.jsonl": true,
+          "video.mp4": true,
+          "rec/telemetry.jsonl": true
+        },
+        "traceback_count": 0,
+        "stock_contacts": {
+          "onsets": [],
+          "robot_max_depth": {},
+          "object_max_depth": {}
+        }
+      },
+      "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet": {
+        "path": "/workspace/agentic_trace/runs/v3_trace_p2_2_compliant_contact_20261201T140930Z/dev3_final/KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet",
+        "build": "581ed78daeb6111b",
+        "model": "gpt-6.2-astra",
+        "status": "cap_control_time",
+        "turbo_parts": null,
+        "gpu_warmup_s": null,
+        "exit_code": null,
+        "native": false,
+        "first_goal_step": null,
+        "policy_finished": false,
+        "settle_steps": 0,
+        "settled": false,
+        "wall_s": 600.0,
+        "wall_total_s": 600.2,
+        "plan_s": 33.959,
+        "calls": [
+          {
+            "request": "01_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 3821,
+            "output": 147,
+            "reasoning": 0,
+            "total": 3968,
+            "visible": 147,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "02_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 5554,
+            "output": 362,
+            "reasoning": 83,
+            "total": 5916,
+            "visible": 279,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "03_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6182,
+            "output": 531,
+            "reasoning": 117,
+            "total": 6713,
+            "visible": 414,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "04_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6376,
+            "output": 349,
+            "reasoning": 0,
+            "total": 6725,
+            "visible": 349,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "05_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6822,
+            "output": 459,
+            "reasoning": 83,
+            "total": 7281,
+            "visible": 376,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "06_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7282,
+            "output": 522,
+            "reasoning": 93,
+            "total": 7804,
+            "visible": 429,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "07_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7565,
+            "output": 734,
+            "reasoning": 287,
+            "total": 8299,
+            "visible": 447,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "08_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7632,
+            "output": 588,
+            "reasoning": 214,
+            "total": 8220,
+            "visible": 374,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "09_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7707,
+            "output": 560,
+            "reasoning": 149,
+            "total": 8267,
+            "visible": 411,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "10_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7752,
+            "output": 713,
+            "reasoning": 169,
+            "total": 8465,
+            "visible": 544,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "11_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7702,
+            "output": 418,
+            "reasoning": 75,
+            "total": 8120,
+            "visible": 343,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "12_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7712,
+            "output": 677,
+            "reasoning": 177,
+            "total": 8389,
+            "visible": 500,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "13_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7838,
+            "output": 531,
+            "reasoning": 129,
+            "total": 8369,
+            "visible": 402,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "14_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7627,
+            "output": 383,
+            "reasoning": 73,
+            "total": 8010,
+            "visible": 310,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "15_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7757,
+            "output": 543,
+            "reasoning": 158,
+            "total": 8300,
+            "visible": 385,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "16_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8001,
+            "output": 553,
+            "reasoning": 102,
+            "total": 8554,
+            "visible": 451,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "17_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7702,
+            "output": 794,
+            "reasoning": 239,
+            "total": 8496,
+            "visible": 555,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "18_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7744,
+            "output": 1057,
+            "reasoning": 444,
+            "total": 8801,
+            "visible": 613,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "19_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8193,
+            "output": 754,
+            "reasoning": 69,
+            "total": 8947,
+            "visible": 685,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "20_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8356,
+            "output": 787,
+            "reasoning": 127,
+            "total": 9143,
+            "visible": 660,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "21_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8466,
+            "output": 659,
+            "reasoning": 37,
+            "total": 9125,
+            "visible": 622,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "22_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8762,
+            "output": 790,
+            "reasoning": 43,
+            "total": 9552,
+            "visible": 747,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "23_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8943,
+            "output": 679,
+            "reasoning": 46,
+            "total": 9622,
+            "visible": 633,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "24_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 9026,
+            "output": 791,
+            "reasoning": 133,
+            "total": 9817,
+            "visible": 658,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "25_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8903,
+            "output": 742,
+            "reasoning": 115,
+            "total": 9645,
+            "visible": 627,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "26_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8806,
+            "output": 513,
+            "reasoning": 72,
+            "total": 9319,
+            "visible": 441,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          }
+        ],
+        "model_ok": 26,
+        "model_latency_s": [
+          8.38,
+          14.11,
+          15.22,
+          12.91,
+          16.93,
+          17.21,
+          25.51,
+          22.69,
+          19.05,
+          21.31,
+          11.7,
+          22.97,
+          19.51,
+          13.63,
+          19.08,
+          19.66,
+          28.28,
+          43.27,
+          18.13,
+          21.01,
+          17.42,
+          20.5,
+          16.42,
+          22.44,
+          18.84,
+          17.76
+        ],
+        "solver": [
+          {
+            "id": "0001_v3_transit",
+            "wall_ms": 607.4,
+            "solve_ms": 562.4167337082326,
+            "result": "no_path"
+          },
+          {
+            "id": "0002_v3_transit",
+            "wall_ms": 915.4,
+            "solve_ms": 864.7063211537898,
+            "result": "certified"
+          },
+          {
+            "id": "0003_v3_transit",
+            "wall_ms": 1528.2,
+            "solve_ms": 1483.8588288985193,
+            "result": "no_path"
+          },
+          {
+            "id": "0004_v3_transit",
+            "wall_ms": 3039.2,
+            "solve_ms": 2995.6586970947683,
+            "result": "no_path"
+          },
+          {
+            "id": "0005_v3_transit",
+            "wall_ms": 4734.3,
+            "solve_ms": 4732.587894424796,
+            "result": "no_path"
+          },
+          {
+            "id": "0006_v3_transit",
+            "wall_ms": 2940.6,
+            "solve_ms": 2897.768106777221,
+            "result": "no_path"
+          },
+          {
+            "id": "0007_v3_transit",
+            "wall_ms": 4792.0,
+            "solve_ms": 4790.194561239332,
+            "result": "certified"
+          },
+          {
+            "id": "0008_v3_transit",
+            "wall_ms": 1295.9,
+            "solve_ms": 1252.4236179888248,
+            "result": "no_path"
+          },
+          {
+            "id": "0009_v3_transit",
+            "wall_ms": 3493.4,
+            "solve_ms": 3491.8496226891875,
+            "result": "certified"
+          },
+          {
+            "id": "0010_v3_transit",
+            "wall_ms": 3145.4,
+            "solve_ms": 3101.828380022198,
+            "result": "no_path"
+          }
+        ],
+        "unmatched_trace_requests": [],
+        "seeds": [
+          {
+            "how": "lift",
+            "ok": true,
+            "seconds": 2.29
+          },
+          {
+            "how": "lift",
+            "ok": true,
+            "seconds": 2.1
+          },
+          {
+            "how": "lift",
+            "ok": true,
+            "seconds": 3.08
+          }
+        ],
+        "blocked": false,
+        "protocol_repairs": [],
+        "repeated_protocol_errors": [],
+        "artifacts": {
+          "summary.json": true,
+          "contacts.json": true,
+          "events.jsonl": true,
+          "video.mp4": true,
+          "rec/telemetry.jsonl": true
+        },
+        "traceback_count": 0,
+        "stock_contacts": {
+          "onsets": [
+            {
+              "step": 464,
+              "kind": "object",
+              "pair": "wooden_cabinet_1_base|wooden_cabinet_1_cabinet_middle"
+            },
+            {
+              "step": 539,
+              "kind": "object",
+              "pair": "wooden_cabinet_1_base|wooden_cabinet_1_cabinet_middle"
+            },
+            {
+              "step": 795,
+              "kind": "robot",
+              "pair": "robot0_link5|akita_black_bowl_1_main"
+            }
+          ],
+          "robot_max_depth": {
+            "robot0_link5|akita_black_bowl_1_main": 0.0014361351130899708
+          },
+          "object_max_depth": {
+            "wooden_cabinet_1_base|wooden_cabinet_1_cabinet_middle": 1.5129797205093178e-06
+          }
+        }
+      }
+    },
+    "totals": {
+      "calls": 52,
+      "tokens": {
+        "input": {
+          "n": 52,
+          "sum": 375451,
+          "mean": 7220.211538461538,
+          "p50": 7667.0,
+          "p95": 8849.65,
+          "max": 9026
+        },
+        "output": {
+          "n": 52,
+          "sum": 23155,
+          "mean": 445.28846153846155,
+          "p50": 456.5,
+          "p95": 790.45,
+          "max": 1057
+        },
+        "reasoning": {
+          "n": 52,
+          "sum": 4900,
+          "mean": 94.23076923076923,
+          "p50": 83.0,
+          "p95": 226.89999999999992,
+          "max": 444
+        },
+        "visible": {
+          "n": 52,
+          "sum": 18255,
+          "mean": 351.0576923076923,
+          "p50": 344.0,
+          "p95": 658.9,
+          "max": 747
+        },
+        "total": {
+          "n": 52,
+          "sum": 398606,
+          "mean": 7665.5,
+          "p50": 8221.0,
+          "p95": 9583.5,
+          "max": 9817
+        },
+        "cached": {
+          "n": 52,
+          "sum": 0,
+          "mean": 0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0
+        }
+      },
+      "complete_receipts": 52,
+      "missing_responses": 0,
+      "logged_errors": 0,
+      "solver_wall_ms": {
+        "n": 21,
+        "sum": 39730.0,
+        "mean": 1891.904761904762,
+        "p50": 1402.7,
+        "p95": 4734.3,
+        "max": 4792.0
+      },
+      "solver_over_1s": 16,
+      "solver_at_least_1s": 16,
+      "seeds_s": {
+        "n": 4,
+        "sum": 10.1,
+        "mean": 2.525,
+        "p50": 2.46,
+        "p95": 3.0124999999999997,
+        "max": 3.08
+      },
+      "seeds_over_1s": 4,
+      "plan_s": 49.82600000000001,
+      "unmatched_trace_requests": 0,
+      "stable": 2,
+      "native": 2
+    }
+  },
+  "v3_p22_gpu": {
+    "episodes": {
+      "put_the_bowl_on_the_plate": {
+        "path": "runs/v3_p22_gpu_stock_smoke/candidate_a16c8b25cc76001a/put_the_bowl_on_the_plate",
+        "build": "a16c8b25cc76001a",
+        "model": "gpt-6.2-astra",
+        "status": "finished",
+        "turbo_parts": [
+          "anchors",
+          "dedup_ends",
+          "dsl",
+          "gpu_esdf",
+          "gpu_trace",
+          "no_trace_io",
+          "p22_instructions"
+        ],
+        "gpu_warmup_s": 2.1883401051163673,
+        "exit_code": 0,
+        "native": true,
+        "first_goal_step": 279,
+        "policy_finished": true,
+        "settle_steps": 10,
+        "settled": true,
+        "wall_s": 46.4,
+        "wall_total_s": 46.7,
+        "plan_s": 0.462,
+        "calls": [
+          {
+            "request": "01_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 3846,
+            "output": 176,
+            "reasoning": 41,
+            "total": 4022,
+            "visible": 135,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "02_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 5865,
+            "output": 224,
+            "reasoning": 67,
+            "total": 6089,
+            "visible": 157,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "03_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6719,
+            "output": 232,
+            "reasoning": 108,
+            "total": 6951,
+            "visible": 124,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "04_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6904,
+            "output": 52,
+            "reasoning": 0,
+            "total": 6956,
+            "visible": 52,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          }
+        ],
+        "model_ok": 4,
+        "model_latency_s": [
+          6.72,
+          9.14,
+          8.29,
+          3.36
+        ],
+        "solver": [
+          {
+            "id": "0001_v3_transit",
+            "wall_ms": 140.1,
+            "solve_ms": 138.99384438991547,
+            "result": "no_path"
+          },
+          {
+            "id": "0002_v3_transit",
+            "wall_ms": 153.6,
+            "solve_ms": 153.19710969924927,
+            "result": "certified"
+          },
+          {
+            "id": "0003_v3_transit",
+            "wall_ms": 168.3,
+            "solve_ms": 167.85311698913574,
+            "result": "certified"
+          }
+        ],
+        "unmatched_trace_requests": [],
+        "seeds": [],
+        "blocked": false,
+        "protocol_repairs": [],
+        "repeated_protocol_errors": [],
+        "artifacts": {
+          "summary.json": true,
+          "contacts.json": true,
+          "events.jsonl": true,
+          "video.mp4": true,
+          "rec/telemetry.jsonl": true,
+          "planning_warmup.json": true
+        },
+        "traceback_count": 0,
+        "stock_contacts": {
+          "onsets": [
+            {
+              "step": 279,
+              "kind": "object",
+              "pair": "akita_black_bowl_1_main|plate_1_main"
+            }
+          ],
+          "robot_max_depth": {},
+          "object_max_depth": {
+            "akita_black_bowl_1_main|plate_1_main": 3.132716159836843e-05
+          }
+        }
+      },
+      "open_the_top_drawer_and_put_the_bowl_inside": {
+        "path": "runs/v3_p22_gpu_stock_smoke/candidate_a16c8b25cc76001a/open_the_top_drawer_and_put_the_bowl_inside",
+        "build": "a16c8b25cc76001a",
+        "model": "gpt-6.2-astra",
+        "status": "finished",
+        "turbo_parts": [
+          "anchors",
+          "dedup_ends",
+          "dsl",
+          "gpu_esdf",
+          "gpu_trace",
+          "no_trace_io",
+          "p22_instructions"
+        ],
+        "gpu_warmup_s": 2.1190725779160857,
+        "exit_code": 0,
+        "native": true,
+        "first_goal_step": 971,
+        "policy_finished": true,
+        "settle_steps": 10,
+        "settled": true,
+        "wall_s": 194.0,
+        "wall_total_s": 194.3,
+        "plan_s": 2.437,
+        "calls": [
+          {
+            "request": "01_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 3850,
+            "output": 167,
+            "reasoning": 34,
+            "total": 4017,
+            "visible": 133,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "02_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 5286,
+            "output": 665,
+            "reasoning": 501,
+            "total": 5951,
+            "visible": 164,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "03_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 5633,
+            "output": 119,
+            "reasoning": 0,
+            "total": 5752,
+            "visible": 119,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "04_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 5585,
+            "output": 131,
+            "reasoning": 32,
+            "total": 5716,
+            "visible": 99,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "05_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 5834,
+            "output": 151,
+            "reasoning": 38,
+            "total": 5985,
+            "visible": 113,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "06_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 5915,
+            "output": 670,
+            "reasoning": 485,
+            "total": 6585,
+            "visible": 185,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "07_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6825,
+            "output": 489,
+            "reasoning": 345,
+            "total": 7314,
+            "visible": 144,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "08_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7144,
+            "output": 215,
+            "reasoning": 57,
+            "total": 7359,
+            "visible": 158,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "09_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6945,
+            "output": 264,
+            "reasoning": 136,
+            "total": 7209,
+            "visible": 128,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "10_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7147,
+            "output": 94,
+            "reasoning": 0,
+            "total": 7241,
+            "visible": 94,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "11_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6979,
+            "output": 83,
+            "reasoning": 0,
+            "total": 7062,
+            "visible": 83,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "12_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6837,
+            "output": 54,
+            "reasoning": 0,
+            "total": 6891,
+            "visible": 54,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          }
+        ],
+        "model_ok": 12,
+        "model_latency_s": [
+          7.57,
+          29.41,
+          5.65,
+          5.58,
+          7.25,
+          28.04,
+          20.51,
+          8.63,
+          11.2,
+          5.02,
+          4.53,
+          3.54
+        ],
+        "solver": [
+          {
+            "id": "0001_v3_transit",
+            "wall_ms": 194.8,
+            "solve_ms": 193.92007403075695,
+            "result": "certified"
+          },
+          {
+            "id": "0002_v3_transit",
+            "wall_ms": 152.9,
+            "solve_ms": 152.37829834222794,
+            "result": "certified"
+          },
+          {
+            "id": "0003_v3_transit",
+            "wall_ms": 177.3,
+            "solve_ms": 176.77738796919584,
+            "result": "certified"
+          },
+          {
+            "id": "0004_v3_transit",
+            "wall_ms": 312.3,
+            "solve_ms": 311.810739338398,
+            "result": "no_path"
+          },
+          {
+            "id": "0005_v3_transit",
+            "wall_ms": 575.2,
+            "solve_ms": 574.6625838801265,
+            "result": "certified"
+          },
+          {
+            "id": "0006_v3_transit",
+            "wall_ms": 192.1,
+            "solve_ms": 191.5321834385395,
+            "result": "no_path"
+          },
+          {
+            "id": "0007_v3_transit",
+            "wall_ms": 554.7,
+            "solve_ms": 554.1824083775282,
+            "result": "certified"
+          }
+        ],
+        "unmatched_trace_requests": [],
+        "seeds": [
+          {
+            "how": "lift",
+            "ok": true,
+            "seconds": 0.1742
+          },
+          {
+            "how": "lift",
+            "ok": true,
+            "seconds": 0.1045
+          }
+        ],
+        "blocked": false,
+        "protocol_repairs": [],
+        "repeated_protocol_errors": [],
+        "artifacts": {
+          "summary.json": true,
+          "contacts.json": true,
+          "events.jsonl": true,
+          "video.mp4": true,
+          "rec/telemetry.jsonl": true,
+          "planning_warmup.json": true
+        },
+        "traceback_count": 0,
+        "stock_contacts": {
+          "onsets": [
+            {
+              "step": 620,
+              "kind": "object",
+              "pair": "akita_black_bowl_1_main|plate_1_main"
+            },
+            {
+              "step": 1005,
+              "kind": "object",
+              "pair": "akita_black_bowl_1_main|wooden_cabinet_1_cabinet_top"
+            }
+          ],
+          "robot_max_depth": {},
+          "object_max_depth": {
+            "akita_black_bowl_1_main|plate_1_main": 1.6345537340600573e-06,
+            "akita_black_bowl_1_main|wooden_cabinet_1_cabinet_top": 4.346945259468791e-05
+          }
+        }
+      },
+      "KITCHEN_SCENE7_open_the_microwave": {
+        "path": "runs/v3_p22_gpu_stock_smoke/candidate_a16c8b25cc76001a/KITCHEN_SCENE7_open_the_microwave",
+        "build": "a16c8b25cc76001a",
+        "model": "gpt-6.2-astra",
+        "status": "finished",
+        "turbo_parts": [
+          "anchors",
+          "dedup_ends",
+          "dsl",
+          "gpu_esdf",
+          "gpu_trace",
+          "no_trace_io",
+          "p22_instructions"
+        ],
+        "gpu_warmup_s": 2.026372372172773,
+        "exit_code": 0,
+        "native": false,
+        "first_goal_step": null,
+        "policy_finished": true,
+        "settle_steps": 10,
+        "settled": false,
+        "wall_s": 89.1,
+        "wall_total_s": 89.4,
+        "plan_s": 0.225,
+        "calls": [
+          {
+            "request": "01_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 3833,
+            "output": 160,
+            "reasoning": 66,
+            "total": 3993,
+            "visible": 94,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "02_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6296,
+            "output": 273,
+            "reasoning": 147,
+            "total": 6569,
+            "visible": 126,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "03_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6737,
+            "output": 320,
+            "reasoning": 163,
+            "total": 7057,
+            "visible": 157,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "04_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6999,
+            "output": 471,
+            "reasoning": 297,
+            "total": 7470,
+            "visible": 174,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "05_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7589,
+            "output": 410,
+            "reasoning": 317,
+            "total": 7999,
+            "visible": 93,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "06_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 7367,
+            "output": 50,
+            "reasoning": 0,
+            "total": 7417,
+            "visible": 50,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          }
+        ],
+        "model_ok": 6,
+        "model_latency_s": [
+          8.03,
+          10.38,
+          12.96,
+          18.97,
+          15.75,
+          3.89
+        ],
+        "solver": [
+          {
+            "id": "0001_v3_transit",
+            "wall_ms": 224.5,
+            "solve_ms": 223.61650969833136,
+            "result": "certified"
+          }
+        ],
+        "unmatched_trace_requests": [],
+        "seeds": [],
+        "blocked": false,
+        "protocol_repairs": [],
+        "repeated_protocol_errors": [],
+        "artifacts": {
+          "summary.json": true,
+          "contacts.json": true,
+          "events.jsonl": true,
+          "video.mp4": true,
+          "rec/telemetry.jsonl": true,
+          "planning_warmup.json": true
+        },
+        "traceback_count": 0,
+        "stock_contacts": {
+          "onsets": [],
+          "robot_max_depth": {},
+          "object_max_depth": {}
+        }
+      },
+      "KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet": {
+        "path": "runs/v3_p22_gpu_stock_smoke/candidate_a16c8b25cc76001a/KITCHEN_SCENE1_open_the_bottom_drawer_of_the_cabinet",
+        "build": "a16c8b25cc76001a",
+        "model": "gpt-6.2-astra",
+        "status": "cap_control_time",
+        "turbo_parts": [
+          "anchors",
+          "dedup_ends",
+          "dsl",
+          "gpu_esdf",
+          "gpu_trace",
+          "no_trace_io",
+          "p22_instructions"
+        ],
+        "gpu_warmup_s": 2.27755815256387,
+        "exit_code": 0,
+        "native": false,
+        "first_goal_step": null,
+        "policy_finished": false,
+        "settle_steps": 0,
+        "settled": false,
+        "wall_s": 600.0,
+        "wall_total_s": 600.5,
+        "plan_s": 1.841,
+        "calls": [
+          {
+            "request": "01_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 3848,
+            "output": 266,
+            "reasoning": 124,
+            "total": 4114,
+            "visible": 142,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "02_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 5180,
+            "output": 301,
+            "reasoning": 144,
+            "total": 5481,
+            "visible": 157,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "03_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 5317,
+            "output": 120,
+            "reasoning": 0,
+            "total": 5437,
+            "visible": 120,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "04_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 5720,
+            "output": 335,
+            "reasoning": 218,
+            "total": 6055,
+            "visible": 117,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "05_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 5958,
+            "output": 406,
+            "reasoning": 250,
+            "total": 6364,
+            "visible": 156,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "06_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6198,
+            "output": 628,
+            "reasoning": 460,
+            "total": 6826,
+            "visible": 168,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "07_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6496,
+            "output": 518,
+            "reasoning": 298,
+            "total": 7014,
+            "visible": 220,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "08_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6636,
+            "output": 788,
+            "reasoning": 605,
+            "total": 7424,
+            "visible": 183,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "09_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6623,
+            "output": 509,
+            "reasoning": 293,
+            "total": 7132,
+            "visible": 216,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "10_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6694,
+            "output": 429,
+            "reasoning": 265,
+            "total": 7123,
+            "visible": 164,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "11_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6850,
+            "output": 572,
+            "reasoning": 354,
+            "total": 7422,
+            "visible": 218,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "12_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 6853,
+            "output": 242,
+            "reasoning": 128,
+            "total": 7095,
+            "visible": 114,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "13_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8768,
+            "output": 356,
+            "reasoning": 155,
+            "total": 9124,
+            "visible": 201,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "14_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 9165,
+            "output": 286,
+            "reasoning": 132,
+            "total": 9451,
+            "visible": 154,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "15_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 9033,
+            "output": 457,
+            "reasoning": 251,
+            "total": 9490,
+            "visible": 206,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "16_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 9238,
+            "output": 420,
+            "reasoning": 234,
+            "total": 9658,
+            "visible": 186,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "17_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 9267,
+            "output": 437,
+            "reasoning": 290,
+            "total": 9704,
+            "visible": 147,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "18_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 9058,
+            "output": 395,
+            "reasoning": 170,
+            "total": 9453,
+            "visible": 225,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "19_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 9285,
+            "output": 926,
+            "reasoning": 727,
+            "total": 10211,
+            "visible": 199,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "20_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 9044,
+            "output": 1222,
+            "reasoning": 1029,
+            "total": 10266,
+            "visible": 193,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "21_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 9032,
+            "output": 973,
+            "reasoning": 808,
+            "total": 10005,
+            "visible": 165,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "22_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8943,
+            "output": 470,
+            "reasoning": 309,
+            "total": 9413,
+            "visible": 161,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "23_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8872,
+            "output": 424,
+            "reasoning": 302,
+            "total": 9296,
+            "visible": 122,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "24_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8751,
+            "output": 640,
+            "reasoning": 435,
+            "total": 9391,
+            "visible": 205,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "25_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8905,
+            "output": 212,
+            "reasoning": 88,
+            "total": 9117,
+            "visible": 124,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "26_foundation_vision_harness_V3_contract.request.json",
+            "response": true,
+            "status": "ok",
+            "input": 8603,
+            "output": 471,
+            "reasoning": 312,
+            "total": 9074,
+            "visible": 159,
+            "cached": 0,
+            "errors": [],
+            "attempts": 1
+          },
+          {
+            "request": "27_foundation_vision_harness_V3_contract.request.json",
+            "response": false,
+            "status": null,
+            "input": null,
+            "output": null,
+            "reasoning": null,
+            "total": null,
+            "visible": null,
+            "cached": null,
+            "errors": [],
+            "attempts": null
+          }
+        ],
+        "model_ok": 26,
+        "model_latency_s": [
+          12.58,
+          14.16,
+          5.66,
+          14.38,
+          20.33,
+          22.96,
+          19.53,
+          33.72,
+          19.43,
+          18.02,
+          23.53,
+          12.8,
+          13.17,
+          10.35,
+          18.73,
+          15.83,
+          17.09,
+          15.1,
+          35.75,
+          52.32,
+          39.96,
+          18.2,
+          18.47,
+          25.81,
+          9.36,
+          18.02,
+          null
+        ],
+        "solver": [
+          {
+            "id": "0001_v3_transit",
+            "wall_ms": 135.6,
+            "solve_ms": 134.78922471404076,
+            "result": "no_path"
+          },
+          {
+            "id": "0002_v3_transit",
+            "wall_ms": 237.4,
+            "solve_ms": 236.77743319422007,
+            "result": "certified"
+          },
+          {
+            "id": "0003_v3_transit",
+            "wall_ms": 80.4,
+            "solve_ms": 79.79827281087637,
+            "result": "no_path"
+          },
+          {
+            "id": "0004_v3_transit",
+            "wall_ms": 495.8,
+            "solve_ms": 495.00567466020584,
+            "result": "no_path"
+          },
+          {
+            "id": "0005_v3_transit",
+            "wall_ms": 119.3,
+            "solve_ms": 118.48756019026041,
+            "result": "no_path"
+          },
+          {
+            "id": "0006_v3_transit",
+            "wall_ms": 171.2,
+            "solve_ms": 170.62419652938843,
+            "result": "certified"
+          },
+          {
+            "id": "0007_v3_transit",
+            "wall_ms": 165.8,
+            "solve_ms": 165.37185199558735,
+            "result": "certified"
+          },
+          {
+            "id": "0008_v3_transit",
+            "wall_ms": 435.9,
+            "solve_ms": 435.30404940247536,
+            "result": "no_path"
+          }
+        ],
+        "unmatched_trace_requests": [],
+        "seeds": [],
+        "blocked": false,
+        "protocol_repairs": [],
+        "repeated_protocol_errors": [],
+        "artifacts": {
+          "summary.json": true,
+          "contacts.json": true,
+          "events.jsonl": true,
+          "video.mp4": true,
+          "rec/telemetry.jsonl": true,
+          "planning_warmup.json": true
+        },
+        "traceback_count": 0,
+        "stock_contacts": {
+          "onsets": [
+            {
+              "step": 136,
+              "kind": "object",
+              "pair": "wooden_cabinet_1_base|wooden_cabinet_1_cabinet_top"
+            },
+            {
+              "step": 193,
+              "kind": "object",
+              "pair": "wooden_cabinet_1_base|wooden_cabinet_1_cabinet_top"
+            },
+            {
+              "step": 197,
+              "kind": "object",
+              "pair": "wooden_cabinet_1_base|wooden_cabinet_1_cabinet_top"
+            },
+            {
+              "step": 213,
+              "kind": "object",
+              "pair": "wooden_cabinet_1_base|wooden_cabinet_1_cabinet_top"
+            },
+            {
+              "step": 366,
+              "kind": "object",
+              "pair": "wooden_cabinet_1_base|wooden_cabinet_1_cabinet_top"
+            },
+            {
+              "step": 662,
+              "kind": "object",
+              "pair": "wooden_cabinet_1_base|wooden_cabinet_1_cabinet_bottom"
+            }
+          ],
+          "robot_max_depth": {},
+          "object_max_depth": {
+            "wooden_cabinet_1_base|wooden_cabinet_1_cabinet_top": 7.5083800736047925e-06,
+            "wooden_cabinet_1_base|wooden_cabinet_1_cabinet_bottom": 8.993735335056924e-06
+          }
+        }
+      }
+    },
+    "totals": {
+      "calls": 49,
+      "tokens": {
+        "input": {
+          "n": 48,
+          "sum": 334472,
+          "mean": 6968.166666666667,
+          "p50": 6843.5,
+          "p95": 9212.45,
+          "max": 9285
+        },
+        "output": {
+          "n": 48,
+          "sum": 18273,
+          "mean": 380.6875,
+          "p50": 345.5,
+          "p95": 877.6999999999998,
+          "max": 1222
+        },
+        "reasoning": {
+          "n": 48,
+          "sum": 11215,
+          "mean": 233.64583333333334,
+          "p50": 166.5,
+          "p95": 684.2999999999998,
+          "max": 1029
+        },
+        "visible": {
+          "n": 48,
+          "sum": 7058,
+          "mean": 147.04166666666666,
+          "p50": 155.0,
+          "p95": 217.3,
+          "max": 225
+        },
+        "total": {
+          "n": 48,
+          "sum": 352745,
+          "mean": 7348.854166666667,
+          "p50": 7127.5,
+          "p95": 9899.65,
+          "max": 10266
+        },
+        "cached": {
+          "n": 48,
+          "sum": 0,
+          "mean": 0,
+          "p50": 0.0,
+          "p95": 0.0,
+          "max": 0
+        }
+      },
+      "complete_receipts": 48,
+      "missing_responses": 1,
+      "logged_errors": 0,
+      "solver_wall_ms": {
+        "n": 19,
+        "sum": 4687.2,
+        "mean": 246.69473684210527,
+        "p50": 177.3,
+        "p95": 556.75,
+        "max": 575.2
+      },
+      "solver_over_1s": 0,
+      "solver_at_least_1s": 0,
+      "seeds_s": {
+        "n": 2,
+        "sum": 0.2787,
+        "mean": 0.13935,
+        "p50": 0.13935,
+        "p95": 0.17071499999999998,
+        "max": 0.1742
+      },
+      "seeds_over_1s": 0,
+      "plan_s": 4.965,
+      "unmatched_trace_requests": 0,
+      "stable": 2,
+      "native": 2
+    }
+  }
+}

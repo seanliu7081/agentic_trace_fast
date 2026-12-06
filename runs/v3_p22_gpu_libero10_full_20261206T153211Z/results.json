@@ -1,0 +1,226 @@
+{
+  "metric_version": "scene-contact-v3",
+  "conditioning": "success_wo_collision",
+  "metrics": [
+    "success_wo_collision_rate",
+    "execution_time_s",
+    "model_queries"
+  ],
+  "suite": {
+    "episode_count": 100,
+    "success_wo_collision_count": 67,
+    "success_wo_collision_rate": 0.67,
+    "execution_time_s": {
+      "count": 67,
+      "mean": 187.8200390552407,
+      "median": 156.03161144256592,
+      "min": 79.03066444396973,
+      "max": 556.9428498744965
+    },
+    "model_queries": {
+      "count": 67,
+      "mean": 11.671641791044776,
+      "median": 10.0,
+      "min": 5.0,
+      "max": 34.0
+    }
+  },
+  "per_task": {
+    "t00": {
+      "episode_count": 10,
+      "success_wo_collision_count": 10,
+      "success_wo_collision_rate": 1.0,
+      "execution_time_s": {
+        "count": 10,
+        "mean": 167.30130698680878,
+        "median": 148.71070909500122,
+        "min": 126.36316657066345,
+        "max": 274.37053537368774
+      },
+      "model_queries": {
+        "count": 10,
+        "mean": 10.2,
+        "median": 9.5,
+        "min": 8.0,
+        "max": 16.0
+      }
+    },
+    "t01": {
+      "episode_count": 10,
+      "success_wo_collision_count": 8,
+      "success_wo_collision_rate": 0.8,
+      "execution_time_s": {
+        "count": 8,
+        "mean": 167.9977787733078,
+        "median": 161.1252018213272,
+        "min": 110.86224722862244,
+        "max": 219.91426348686218
+      },
+      "model_queries": {
+        "count": 8,
+        "mean": 9.5,
+        "median": 10.0,
+        "min": 6.0,
+        "max": 12.0
+      }
+    },
+    "t02": {
+      "episode_count": 10,
+      "success_wo_collision_count": 6,
+      "success_wo_collision_rate": 0.6,
+      "execution_time_s": {
+        "count": 6,
+        "mean": 321.15406088034314,
+        "median": 279.5200185775757,
+        "min": 165.67627382278442,
+        "max": 556.9428498744965
+      },
+      "model_queries": {
+        "count": 6,
+        "mean": 21.166666666666668,
+        "median": 20.0,
+        "min": 12.0,
+        "max": 34.0
+      }
+    },
+    "t03": {
+      "episode_count": 10,
+      "success_wo_collision_count": 0,
+      "success_wo_collision_rate": 0.0,
+      "execution_time_s": null,
+      "model_queries": null
+    },
+    "t04": {
+      "episode_count": 10,
+      "success_wo_collision_count": 8,
+      "success_wo_collision_rate": 0.8,
+      "execution_time_s": {
+        "count": 8,
+        "mean": 226.788696706295,
+        "median": 199.33364391326904,
+        "min": 135.08182501792908,
+        "max": 466.2819936275482
+      },
+      "model_queries": {
+        "count": 8,
+        "mean": 13.125,
+        "median": 12.0,
+        "min": 7.0,
+        "max": 24.0
+      }
+    },
+    "t05": {
+      "episode_count": 10,
+      "success_wo_collision_count": 8,
+      "success_wo_collision_rate": 0.8,
+      "execution_time_s": {
+        "count": 8,
+        "mean": 139.77191948890686,
+        "median": 94.6578426361084,
+        "min": 79.03066444396973,
+        "max": 413.7494180202484
+      },
+      "model_queries": {
+        "count": 8,
+        "mean": 8.375,
+        "median": 7.0,
+        "min": 5.0,
+        "max": 21.0
+      }
+    },
+    "t06": {
+      "episode_count": 10,
+      "success_wo_collision_count": 9,
+      "success_wo_collision_rate": 0.9,
+      "execution_time_s": {
+        "count": 9,
+        "mean": 159.9343560271793,
+        "median": 140.15691995620728,
+        "min": 111.1221010684967,
+        "max": 376.82988023757935
+      },
+      "model_queries": {
+        "count": 9,
+        "mean": 10.666666666666666,
+        "median": 9.0,
+        "min": 7.0,
+        "max": 25.0
+      }
+    },
+    "t07": {
+      "episode_count": 10,
+      "success_wo_collision_count": 10,
+      "success_wo_collision_rate": 1.0,
+      "execution_time_s": {
+        "count": 10,
+        "mean": 179.92486646175385,
+        "median": 149.21758770942688,
+        "min": 102.61737084388733,
+        "max": 383.2392625808716
+      },
+      "model_queries": {
+        "count": 10,
+        "mean": 12.0,
+        "median": 11.5,
+        "min": 5.0,
+        "max": 25.0
+      }
+    },
+    "t08": {
+      "episode_count": 10,
+      "success_wo_collision_count": 8,
+      "success_wo_collision_rate": 0.8,
+      "execution_time_s": {
+        "count": 8,
+        "mean": 183.61001911759377,
+        "median": 186.66495561599731,
+        "min": 142.57205414772034,
+        "max": 225.89840030670166
+      },
+      "model_queries": {
+        "count": 8,
+        "mean": 11.125,
+        "median": 10.5,
+        "min": 9.0,
+        "max": 14.0
+      }
+    },
+    "t09": {
+      "episode_count": 10,
+      "success_wo_collision_count": 0,
+      "success_wo_collision_rate": 0.0,
+      "execution_time_s": null,
+      "model_queries": null
+    }
+  },
+  "token_accounting": {
+    "all_episodes": {
+      "model_calls": 1476,
+      "request_files": 1476,
+      "response_files": 1471,
+      "complete_usage": 1471,
+      "missing_usage": 5,
+      "known_retry_attempts": 1,
+      "input_tokens": 10752422,
+      "output_tokens": 371743,
+      "reasoning_tokens": 169339,
+      "visible_tokens": 202404,
+      "recorded_total_tokens": 11124165,
+      "visible_tokens_per_complete_response": 137.59619306594155
+    },
+    "collision_free_successes": {
+      "model_calls": 782,
+      "request_files": 782,
+      "response_files": 782,
+      "complete_usage": 782,
+      "missing_usage": 0,
+      "known_retry_attempts": 0,
+      "input_tokens": 5485019,
+      "output_tokens": 180289,
+      "reasoning_tokens": 76649,
+      "visible_tokens": 103640,
+      "recorded_total_tokens": 5665308,
+      "visible_tokens_per_complete_response": 132.5319693094629
+    }
+  }
+}
