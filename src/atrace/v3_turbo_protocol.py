@@ -16,8 +16,14 @@ from .v3_fast_depth import render_aligned_depth_validity
 ProtocolRepairError = v3.ProtocolRepairError
 DEFAULT_TURBO_PARTS = "dsl,anchors,local_grasp,dedup_ends,seed_cap,no_trace_io,gpu_esdf,contact_fast,fast_grip"
 GPU_TURBO_PARTS = DEFAULT_TURBO_PARTS + ",tilt_dsl,gpu_trace"
+P22_GPU_PARTS = "p22_instructions,dsl,anchors,dedup_ends,no_trace_io,gpu_esdf,gpu_trace"
+TURBO_PRESETS = {
+    "v3_turbo": DEFAULT_TURBO_PARTS,
+    "v3_turbo_gpu": GPU_TURBO_PARTS,
+    "v3_p22_gpu": P22_GPU_PARTS,
+}
 _DEFAULTS = frozenset(DEFAULT_TURBO_PARTS.split(","))
-_PARTS = _DEFAULTS | {"depth_vis", "backoff", "gpu_trace", "tilt_dsl"}
+_PARTS = _DEFAULTS | {"depth_vis", "backoff", "gpu_trace", "tilt_dsl", "p22_instructions"}
 _STATUS = {"exec": "execute", "meas": "measure", "done": "finish", "block": "blocked"}
 _CHECKPOINT = {"@obs": "observe", "@held": "held", "@rel": "released"}
 _ID = r"[^\s:+@|,=\[\]]{1,64}"
@@ -40,6 +46,14 @@ _ANCHORS = """Prefer s=exec to measure 0..8 current image points and execute bou
 _LOCAL = """Stable close uses a local gap>2mm check (close gap>2 is explicit). Empty grasps interrupt immediately; a nonempty close can continue. Batch regular rigid transfers: pregrasp T, descend C, close gap>2, lift C, transfer T, lower C, open, retreat C @rel. Omit a routine @held after close; reserve @held/@obs for uncertain orientation or occlusion. Slip and obstacle guards still interrupt; review the release."""
 _JSON_LOCAL = """A settled close with a gap of at most 2mm interrupts as empty_grasp. A nonempty close can continue through lift, transfer, placement, open and retreat in the same batch. Reserve held/observe checkpoints for visual uncertainty."""
 
+_P22_DSL_ADDENDUM = """Compact wire format. Return a JSON object with all five keys {s, why, meas, ops, boxes} in place of {status, why, measurements, segments, obstacle_map}. Encode execute, measure, finish, blocked as s=exec, meas, done, block respectively. why is the same string. boxes is null or {"c": clearance_m, "b": [[x0,y0,z0,x1,y1,z1], ...]}, with each row giving the lower and upper WORLD corners of an avoid_box.
+
+Each meas string is "id: ext|wrist u,v" (short for a point) or "id: point|surface|segment ext|wrist [u,v] [box=x0,y0,x1,y1] [q=text]". Choose one kind and one view; ext means external. Brackets mark optional fields. box encodes region and q encodes query. Omitted fields are null.
+
+Each ops string encodes one segment. A motion candidate is "T|C [a|d] target [rot]". T is transit and C is contact. A bare x,y,z target is an absolute WORLD grip_site position. With d (move_relative) or a (approach, C only), the numbers are a WORLD displacement from segment entry. Omit rot or use keep to hold entry orientation. down0 is the exact vertical jaw heading in capabilities.down0_hand_wxyz. downYaw rotates that reference by +Yaw degrees about WORLD Z; replace Yaw with a number, as in down90. q=w,x,y,z gives the absolute unit right_hand quaternion. Other candidates are "open", "close", and "wait N" (1..120 steps). Separate 1..3 candidates for the same local action with " | ". Line-end obj=name sets the segment object. An optional line-end @obs, @held or @rel sets checkpoint.state to observe, held or released, with the same object (null if omitted). Without a checkpoint suffix, checkpoint is null.
+
+With inline anchors enabled, s=exec can supply 0..8 meas lines from the current RGB-D pair before 1..24 ops lines execute in the same turn. For an absolute move, "T @id+dx,dy,dz" or "C @id+dx,dy,dz" sets the WORLD grip_site target to point_world_m + [dx,dy,dz], with each offset axis within 0.50 m. Reference a point in this response or reuse a static point in capabilities.active_anchors. Anchors near nonempty closures expire at handoff. A separate s=meas turn is only needed when the measurement results change which action to take."""
+
 
 def parse_turbo_parts(value=None):
     if value is None:
@@ -54,12 +68,13 @@ def parse_turbo_parts(value=None):
     return parts | {"dsl"} if "tilt_dsl" in parts else parts
 
 
-def harness_schema():
+def harness_schema(*, p22=False):
     obj, nullable, vec = fast._wire._object, fast._wire._nullable, fast._wire._vector
     line = {"type": "string", "minLength": 1}
     boxes = obj({"c": {"type": "number", "minimum": 0, "maximum": .2},
                  "b": {"type": "array", "items": vec(6), "maxItems": 4}})
-    return obj({"s": {"type": "string", "enum": list(_STATUS)}, "why": fast._wire._string(140),
+    why = v3.harness_schema()["properties"]["why"] if p22 else fast._wire._string(140)
+    return obj({"s": {"type": "string", "enum": list(_STATUS)}, "why": why,
                 "meas": {"type": "array", "items": line, "maxItems": 8},
                 "ops": {"type": "array", "items": line, "maxItems": 24}, "boxes": nullable(boxes)})
 
@@ -181,8 +196,9 @@ def _candidate(text, parts, down0):
         offset = _vector(delta, 3)
     else:
         xyz = _vector(target, 3)
+    allow_tilt = "dsl" in parts and "p22_instructions" not in parts
     candidate = dict(skill=skill, profile="transit" if cmd == "T" else "contact", xyz_m=xyz,
-                     quaternion_wxyz=_rotation(rot[0], down0, allow_tilt="dsl" in parts) if rot else None)
+                     quaternion_wxyz=_rotation(rot[0], down0, allow_tilt=allow_tilt) if rot else None)
     if "anchors" in parts:
         candidate.update(anchor_id=anchor, offset_xyz_m=offset)
     return candidate
@@ -226,8 +242,8 @@ def compile_dsl(raw, *, frame_id, image_shape=(512, 512), active_anchors=None, p
                 down0_hand_wxyz=(0., 1., 0., 0.)):
     """Resolve syntax and validate all semantics before any measurement or action can execute."""
     try:
-        fast._wire._conform(raw, harness_schema())
         parts = parse_turbo_parts(parts)
+        fast._wire._conform(raw, harness_schema(p22="p22_instructions" in parts))
         measurements = _rows("meas", raw["meas"], _measurement)
         segments = _rows("ops", raw["ops"], lambda line: _segment(line, parts, down0_hand_wxyz))
         box = raw["boxes"]
@@ -271,6 +287,9 @@ class V3TurboProtocol(v3.V3Protocol):
     def _instructions(self):
         anchors = "anchors" in self.parts
         if "dsl" in self.parts:
+            if "p22_instructions" in self.parts:
+                text = v3.INSTRUCTIONS + "\n" + _P22_DSL_ADDENDUM
+                return text if anchors else text + "\nWith anchors disabled, use s=meas for all measurements and use metric motion targets."
             text = _DSL + ("\n" + _ANCHORS if anchors else "\nWith anchors disabled use s=meas for all measurements.")
             if "tilt_dsl" in self.parts:
                 text = text.replace(" Transit envelope", " " + _TILT + " Transit envelope")
@@ -282,7 +301,7 @@ class V3TurboProtocol(v3.V3Protocol):
             text = text.replace("Nearby anchors expire after gripper changes or contact.",
                 "Static targets in capabilities.active_anchors must be reused without remeasurement. "
                 "Anchors stay valid throughout a batch; at handoff only points near a successful nonempty close expire.")
-        return text + ("\n" + _JSON_LOCAL if "local_grasp" in self.parts else "")
+        return text + ("\n" + _JSON_LOCAL if "local_grasp" in self.parts and "p22_instructions" not in self.parts else "")
 
     def request(self, head, wrist, context):
         if head.step != wrist.step or head.step != self.rb.steps or not np.array_equal(head.q, wrist.q):
@@ -315,11 +334,16 @@ class V3TurboProtocol(v3.V3Protocol):
                     "black invalid; dark gray robot/held; select colored pixels)"), image_part(img)))
         self.h.log("v3_request", frame_id=step, history_contracts=len(self.history), calibration=v3.geometry.GEOMETRY_VERSION,
                    wrist_pose_source=fields["geometry"]["cameras"]["wrist"]["pose_source"], robot_pose_wxyz=fields["robot_pose_wxyz"])
-        raw, _ = self.h.astra.call(v3.FORMAT_NAME, self._instructions(), content,
-            harness_schema() if dsl else fast.harness_schema(anchors=anchors), effort="high", history=list(self.history))
+        p22 = "p22_instructions" in self.parts
+        schema = harness_schema(p22=p22) if dsl else fast.harness_schema(anchors=anchors)
+        raw, _ = self.h.astra.call(v3.FORMAT_NAME, self._instructions(), content, schema,
+                                   effort="high", history=list(self.history))
         kw = dict(frame_id=step, image_shape=head.rgb.shape[:2], active_anchors=self.active_anchors)
         answer = (compile_dsl(raw, parts=self.parts, down0_hand_wxyz=self.down0, **kw) if dsl
                   else fast.validate_contract(raw, anchors=anchors, **kw))
+        if p22:
+            self._remember_contract(step, answer)
+            return answer
         ids = ",".join(m["id"] for m in answer["measurements"])
         why = " ".join(answer["why"].split())[:140]
         self.history.append({"role": "assistant", "content":

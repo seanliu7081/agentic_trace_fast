@@ -58,6 +58,7 @@ class Bare(Harness):
     def __init__(self, placement, parts):
         self.placement, self.calls, self.max_wall_s, self.t0 = placement, [], 1e9, 0.0
         self.lrl_setup(placement, parts)
+        self.ucs_setup(placement)
         self.checker = SimpleNamespace(free_near=None)
 
     log = lambda self, *a, **k: None
@@ -115,7 +116,7 @@ def test_pull_goes_through_the_skill_under_lrl():
 
 def test_put_down_of_lrl_is_v2s():
     seen = []
-    h = SimpleNamespace(placement="lrl", place_object_v2=lambda *a: seen.append(a) or "v2")
+    h = SimpleNamespace(placement="lrl", ucs_r1=False, place_object_v2=lambda *a: seen.append(a) or "v2")
     assert Harness.place_object(h, "obj", "dest", {}, None, {}) == "v2" and len(seen) == 1
 
 

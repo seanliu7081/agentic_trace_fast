@@ -32,6 +32,7 @@ class Stage(Harness):
     def __init__(self, faces, labels, closed=(True,)):
         self.placement, self.max_wall_s, self.t0 = "lrl", 1e9, 0.0
         self.lrl_setup("lrl", ("skill",))
+        self.ucs_setup(self.placement)
         self.checker = SimpleNamespace(free_near=None)
         self.faces, self.labels, self.closed = faces, list(labels), list(closed)
         self.used, self.observed, self.events, self.effect_checks = [], 0, [], 0

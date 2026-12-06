@@ -161,6 +161,10 @@ class V3Protocol:
         raw, _ = self.h.astra.call(FORMAT_NAME, INSTRUCTIONS, content, harness_schema(), effort="high",
                                    history=list(self.history))
         answer = validate_contract(raw, frame_id=step, image_shape=head.rgb.shape[:2])
+        self._remember_contract(step, answer)
+        return answer
+
+    def _remember_contract(self, step, answer):
         summary = {"historical_contract_frame": step, "status": answer["status"], "why": answer["why"][:240],
             "segments": [{k: s[k] for k in ("id", "object", "checkpoint")} |
                          {"skill": s["candidates"][0]["skill"], "candidate_count": len(s["candidates"])}
@@ -168,4 +172,3 @@ class V3Protocol:
             "measurement_intents": [{k: m[k] for k in ("id", "kind", "query", "view", "frame_id")}
                                     for m in answer["measurements"]]}
         self.history.append({"role": "assistant", "content": json.dumps(summary, ensure_ascii=False)})
-        return answer

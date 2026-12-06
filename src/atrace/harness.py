@@ -46,6 +46,7 @@ from .program import (EFFECT_INSTRUCTIONS, EFFECT_SCHEMA, IMG, PLACE_LOOK_INSTRU
                       merge_compiles, validate_program)
 from .sim_iface import HEAD_CAMERA, WRIST_CAMERA
 
+TURBO_PLACEMENTS = ("v3_turbo", "v3_turbo_gpu", "v3_p22_gpu")
 TRANSIT = {"arm": 0.02, "palm": 0.02, "finger": 0.015, "payload": 0.015,
            "plane_arm": 0.03, "plane_palm": 0.02, "plane_finger": 0.015, "plane_payload": 0.012}
 NEAR = {"arm": 0.008, "palm": 0.008, "finger": 0.004, "payload": 0.004,
@@ -96,13 +97,13 @@ class Harness(ContactMixin, LrlMixin, UCSMixin):
         #             (contact.py); System 1 judges the result.
         #   "lrl":    v2, with the learned contact layer of LRL_PLAN.md (lrl.py): each part named in lrl_parts takes
         #             the place of v2's code for its step; with no part it is v2.
-        assert placement in ("ladder", "v1", "v2", "unified", "lrl", "ucs", "ucs_r1", "portal", "v3_trace", "v3_fast", "v3_turbo", "v3_turbo_gpu"), placement
+        assert placement in ("ladder", "v1", "v2", "unified", "lrl", "ucs", "ucs_r1", "portal", "v3_trace", "v3_fast", *TURBO_PLACEMENTS), placement
         assert in_release in (None, "drop", "place"), in_release
         self.placement = placement
-        if placement in ("v3_turbo", "v3_turbo_gpu"):
-            from .v3_turbo_protocol import GPU_TURBO_PARTS, parse_turbo_parts
-            if turbo_parts is None and placement == "v3_turbo_gpu":
-                turbo_parts = GPU_TURBO_PARTS
+        if placement in TURBO_PLACEMENTS:
+            from .v3_turbo_protocol import TURBO_PRESETS, parse_turbo_parts
+            if turbo_parts is None:
+                turbo_parts = TURBO_PRESETS[placement]
             self.turbo_parts = parse_turbo_parts(turbo_parts)
             self.trace_dump_snapshots = trace_dump_snapshots
         if placement == "v3_fast":
@@ -4906,7 +4907,7 @@ class Harness(ContactMixin, LrlMixin, UCSMixin):
         self.save_img("head0", head.rgb)
         self.build_scene(head)
         self.frames = [head, wrist]
-        if self.placement in ("v3_turbo", "v3_turbo_gpu"):
+        if self.placement in TURBO_PLACEMENTS:
             from .v3_turbo_trace import run_v3_turbo
             return run_v3_turbo(self, head, wrist)
         if self.placement == "v3_fast":

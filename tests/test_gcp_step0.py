@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import os
+from pathlib import Path
 
 import numpy as np
 import pytest
@@ -1000,12 +1001,25 @@ def test_invisible_handoff_cannot_acquire_or_reacquire_a_grasp():
     assert not sensor.update(0., .014, np.zeros(3), False)
 
 
+def _released_turn_actions(seed):
+    """Replay the original controls so these depth regressions keep their release timing.
+
+    Generated with agentic_trace 08e41502bd6186cb2249e9c9dfc3e118124d0b7a
+    using the reset calls below, recording expert_action() before each of 130
+    steps. The current simulator generates all measurements and contact states.
+    """
+    with np.load(Path(__file__).parent / "fixtures" / "gcp_released_turn_actions.npz") as traces:
+        actions = traces[f"seed_{seed}"]
+    assert actions.shape == (130, 8)
+    return actions
+
+
 def test_released_turn_seed418205_holds_measured_angle(env):
     _, info = env.reset(seed=418205, kind="turn", staged=False)
     assert info["entry_ok"]
     errors = []
-    for _ in range(130):
-        _, _, _, info = env.step(env.expert_action())
+    for action in _released_turn_actions(418205):
+        _, _, _, info = env.step(action)
         true = env.progress()[1]
         if not env.facts["left_target"] and not env.facts["right_target"] and abs(true) > np.deg2rad(25.):
             errors.append(abs(np.rad2deg(env.tracker.progress_value - true)))
@@ -1534,8 +1548,8 @@ def test_opening_pads_do_not_move_a_stationary_shaft_estimate(env):
                         initial_fraction=.9485332967846805, target_deg=np.rad2deg(-.65))
     assert info["entry_ok"]
     released = []
-    for tick in range(130):
-        _, _, _, info = env.step(env.expert_action())
+    for tick, action in enumerate(_released_turn_actions(713218)):
+        _, _, _, info = env.step(action)
         if tick >= 60:
             assert not env.sensed_hold
             released.append(np.rad2deg([env.progress()[1], env.tracker.progress_value]))

@@ -18,12 +18,15 @@ from .motion import Planner, densify
 SEED_BUDGET_S = 1.2
 
 
-def deduplicate_goals(goals):
-    """Preserve the model's first candidate index and its exact absolute pose."""
+def deduplicate_goals(goals, *, exact=False):
+    """Keep the first occurrence, preserving all distinct P2.2 target poses."""
     unique = []
     for index, rotation, position in goals:
-        duplicate = any(np.linalg.norm(position - p) < .002 and np.linalg.norm(rot_err(rotation, R)) < .02
-                        for _, R, p in unique)
+        if exact:
+            duplicate = any(np.array_equal(position, p) and np.array_equal(rotation, R) for _, R, p in unique)
+        else:
+            duplicate = any(np.linalg.norm(position - p) < .002 and np.linalg.norm(rot_err(rotation, R)) < .02
+                            for _, R, p in unique)
         if not duplicate:
             unique.append((index, rotation, position))
     return unique
@@ -218,8 +221,13 @@ class SeedPlanner(Planner):
 def _bounded_add_seeds(tm, ends, finger, seed_goal, goal_near):
     """Apply one deadline to setup, all routes, RRT and post-processing combined."""
     started = time.perf_counter()
-    deadline = started + SEED_BUDGET_S
     h = tm.h
+    parts = getattr(h, "turbo_parts", ())
+    # A standalone legacy planner without either configuration uses the original turbo cap.
+    legacy = not hasattr(h, "turbo_parts") and not hasattr(tm, "cfg")
+    budget_s = (SEED_BUDGET_S if "seed_cap" in parts or legacy
+                else float(getattr(tm, "cfg", {}).get("seed_budget_s", 2.0)))
+    deadline = started + budget_s
     pairs = ([(ends[0], np.asarray(seed_goal, float))] if seed_goal is not None else
              [(e, np.asarray(e.q, float)) for e in ends if e.q is not None])
     if not pairs:
@@ -227,7 +235,7 @@ def _bounded_add_seeds(tm, ends, finger, seed_goal, goal_near):
     goals = [g for _, g in pairs]
     q0 = h.rb.q()[:7]
     # Reserve a small tail for turning any checked joint path into a TRACE seed.
-    planner = SeedPlanner(h.planner, deadline - .025, gpu_trace="gpu_trace" in getattr(h, "turbo_parts", ()))
+    planner = SeedPlanner(h.planner, deadline - .025, gpu_trace="gpu_trace" in parts)
     path, how, prepared = None, "seed_deadline", None
     try:
         with _seed_watchdog(deadline):
@@ -235,7 +243,7 @@ def _bounded_add_seeds(tm, ends, finger, seed_goal, goal_near):
                 planner.set_relax(q0, finger=finger)
                 planner.goal_relax = (goals, NEAR) if goal_near else None
                 path, how = planner.plan(q0, goals, TRANSIT, finger=finger,
-                                         lift_z=h._lift_heights(q0, goals, finger), time_budget=SEED_BUDGET_S)
+                                         lift_z=h._lift_heights(q0, goals, finger), time_budget=budget_s)
             except _SeedExpired:
                 _check(deadline)
                 path = planner.checked_path
@@ -262,8 +270,11 @@ def _bounded_add_seeds(tm, ends, finger, seed_goal, goal_near):
 def setup_turbo_planning(harness, motion):
     """Configure one episode after V3Motion has installed its checker and transit adapter."""
     parts, tm = harness.turbo_parts, harness.tm
+    p22 = "p22_instructions" in parts
     if "dedup_ends" in parts:
-        tm.adapt_ik_check = _reuse_ik
+        if not p22:
+            # The turbo shortcut can return a different joint solution from native multi-seed IK.
+            tm.adapt_ik_check = _reuse_ik
         tm.svc_cfg["lazy_first_end"] = True
     if "gpu_trace" in parts:
         from .v3_turbo_kinematics import CollisionSamples
@@ -272,7 +283,8 @@ def setup_turbo_planning(harness, motion):
         install_fused_rollout(harness.cm)
     if "seed_cap" in parts or "gpu_trace" in parts:
         tm.add_seeds = MethodType(_bounded_add_seeds, tm)
-        tm.svc_cfg["certify_seed_first"] = True
+        # P2.2 ranks searched paths before the supplied seed for each candidate.
+        tm.svc_cfg["certify_seed_first"] = not p22
     if "no_trace_io" in parts:
         tm.svc_cfg["dump_replay"] = bool(getattr(harness, "trace_dump_snapshots", False))
     if "gpu_trace" in parts:

@@ -28,7 +28,7 @@ class V3TurboMotion(TurboContactMixin, V3FastMotion):
     def _transit(self, goals, name):
         if "dedup_ends" in self.h.turbo_parts:
             from .v3_turbo_planning import deduplicate_goals
-            goals = deduplicate_goals(goals)
+            goals = deduplicate_goals(goals, exact="p22_instructions" in self.h.turbo_parts)
         if "backoff" in self.h.turbo_parts:
             return super()._transit(goals, name)
         return V3Motion._transit(self, goals, name)
