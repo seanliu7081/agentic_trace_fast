@@ -1,4 +1,16 @@
 {
+  "monitor_sha256": "db18ae8ed93bdefb14ec067ee4e1ec2362eaade37edc4a39163adc3656890b00",
+  "benchmark_commit": "337099c362ae88a94a0eca9155f03ecf3b65a4d4",
+  "score_basis": "offline_estimate",
+  "protocol": {
+    "force_threshold_n": 1.0,
+    "fixture_impact_threshold_n": 15.0,
+    "min_physics_substeps": 5,
+    "displacement_threshold_m": 0.002,
+    "rotation_threshold_deg": 2.0,
+    "container_displacement_limit_m": 0.02
+  },
+  "limitations": "Archived summaries lack continuous substep forces. Unresolved contacts count as collisions. Times and queries cover the full recorded episodes.",
   "metric_version": "scene-contact-v3",
   "conditioning": "success_wo_collision",
   "metrics": [
@@ -8,19 +20,19 @@
   ],
   "suite": {
     "episode_count": 100,
-    "success_wo_collision_count": 67,
-    "success_wo_collision_rate": 0.67,
+    "success_wo_collision_count": 80,
+    "success_wo_collision_rate": 0.8,
     "execution_time_s": {
-      "count": 67,
-      "mean": 187.8200390552407,
-      "median": 156.03161144256592,
+      "count": 80,
+      "mean": 200.06684072315693,
+      "median": 164.27423703670502,
       "min": 79.03066444396973,
-      "max": 556.9428498744965
+      "max": 560.8863348960876
     },
     "model_queries": {
-      "count": 67,
-      "mean": 11.671641791044776,
-      "median": 10.0,
+      "count": 80,
+      "mean": 12.3125,
+      "median": 10.5,
       "min": 5.0,
       "max": 34.0
     }
@@ -66,29 +78,41 @@
     },
     "t02": {
       "episode_count": 10,
-      "success_wo_collision_count": 6,
-      "success_wo_collision_rate": 0.6,
+      "success_wo_collision_count": 7,
+      "success_wo_collision_rate": 0.7,
       "execution_time_s": {
-        "count": 6,
-        "mean": 321.15406088034314,
-        "median": 279.5200185775757,
+        "count": 7,
+        "mean": 299.33014025006975,
+        "median": 224.01339101791382,
         "min": 165.67627382278442,
         "max": 556.9428498744965
       },
       "model_queries": {
-        "count": 6,
-        "mean": 21.166666666666668,
-        "median": 20.0,
+        "count": 7,
+        "mean": 19.857142857142858,
+        "median": 15.0,
         "min": 12.0,
         "max": 34.0
       }
     },
     "t03": {
       "episode_count": 10,
-      "success_wo_collision_count": 0,
-      "success_wo_collision_rate": 0.0,
-      "execution_time_s": null,
-      "model_queries": null
+      "success_wo_collision_count": 7,
+      "success_wo_collision_rate": 0.7,
+      "execution_time_s": {
+        "count": 7,
+        "mean": 217.32771018573217,
+        "median": 206.55644273757935,
+        "min": 162.10205364227295,
+        "max": 308.0639717578888
+      },
+      "model_queries": {
+        "count": 7,
+        "mean": 13.571428571428571,
+        "median": 13.0,
+        "min": 9.0,
+        "max": 18.0
+      }
     },
     "t04": {
       "episode_count": 10,
@@ -111,18 +135,18 @@
     },
     "t05": {
       "episode_count": 10,
-      "success_wo_collision_count": 8,
-      "success_wo_collision_rate": 0.8,
+      "success_wo_collision_count": 9,
+      "success_wo_collision_rate": 0.9,
       "execution_time_s": {
-        "count": 8,
-        "mean": 139.77191948890686,
-        "median": 94.6578426361084,
+        "count": 9,
+        "mean": 138.40394287639194,
+        "median": 95.39980888366699,
         "min": 79.03066444396973,
         "max": 413.7494180202484
       },
       "model_queries": {
-        "count": 8,
-        "mean": 8.375,
+        "count": 9,
+        "mean": 8.666666666666666,
         "median": 7.0,
         "min": 5.0,
         "max": 21.0
@@ -168,29 +192,41 @@
     },
     "t08": {
       "episode_count": 10,
-      "success_wo_collision_count": 8,
-      "success_wo_collision_rate": 0.8,
+      "success_wo_collision_count": 9,
+      "success_wo_collision_rate": 0.9,
       "execution_time_s": {
-        "count": 8,
-        "mean": 183.61001911759377,
-        "median": 186.66495561599731,
+        "count": 9,
+        "mean": 185.12579928504096,
+        "median": 197.22104334831238,
         "min": 142.57205414772034,
         "max": 225.89840030670166
       },
       "model_queries": {
-        "count": 8,
-        "mean": 11.125,
-        "median": 10.5,
+        "count": 9,
+        "mean": 11.0,
+        "median": 10.0,
         "min": 9.0,
         "max": 14.0
       }
     },
     "t09": {
       "episode_count": 10,
-      "success_wo_collision_count": 0,
-      "success_wo_collision_rate": 0.0,
-      "execution_time_s": null,
-      "model_queries": null
+      "success_wo_collision_count": 3,
+      "success_wo_collision_rate": 0.3,
+      "execution_time_s": {
+        "count": 3,
+        "mean": 469.00396092732746,
+        "median": 441.0306394100189,
+        "min": 405.09490847587585,
+        "max": 560.8863348960876
+      },
+      "model_queries": {
+        "count": 3,
+        "mean": 25.0,
+        "median": 25.0,
+        "min": 22.0,
+        "max": 28.0
+      }
     }
   },
   "token_accounting": {
@@ -209,18 +245,18 @@
       "visible_tokens_per_complete_response": 137.59619306594155
     },
     "collision_free_successes": {
-      "model_calls": 782,
-      "request_files": 782,
-      "response_files": 782,
-      "complete_usage": 782,
+      "model_calls": 985,
+      "request_files": 985,
+      "response_files": 985,
+      "complete_usage": 985,
       "missing_usage": 0,
-      "known_retry_attempts": 0,
-      "input_tokens": 5485019,
-      "output_tokens": 180289,
-      "reasoning_tokens": 76649,
-      "visible_tokens": 103640,
-      "recorded_total_tokens": 5665308,
-      "visible_tokens_per_complete_response": 132.5319693094629
+      "known_retry_attempts": 1,
+      "input_tokens": 6974579,
+      "output_tokens": 233954,
+      "reasoning_tokens": 101133,
+      "visible_tokens": 132821,
+      "recorded_total_tokens": 7208533,
+      "visible_tokens_per_complete_response": 134.84365482233503
     }
   }
 }

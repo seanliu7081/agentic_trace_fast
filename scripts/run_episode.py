@@ -24,10 +24,33 @@ ROOT = Path(__file__).resolve().parents[1]
 # the source tree: a frozen build is builds/<hash>/ inside it (third_party is a link to another checkout, so the tree
 # cannot be found through it); weights/ and suites/ are not frozen and live only there
 TREE = ROOT.parents[1] if ROOT.parent.name == "builds" else ROOT
+BENCH = TREE.parent / "Libero10-Collision"
 # the held-out scenes of LRL_PLAN.md 7.1: their truth is read only to score the evaluation (--heldout-eval)
 HELDOUT_SCENES = ("KITCHEN_SCENE2_", "KITCHEN_SCENE5_", "KITCHEN_SCENE7_", "KITCHEN_SCENE9_", "LIVING_ROOM_SCENE4_",
                   "STUDY_SCENE3_", "STUDY_SCENE4_")
 GPU_MINOR = {0: 3, 1: 2, 2: 1, 3: 0, 4: 7, 5: 6, 6: 5, 7: 4}   # nvidia-smi index -> /dev/nvidia minor (EGL)
+
+
+def benchmark_protocol():
+    """Identify the loaded monitor. Several incompatible releases share the v3 name."""
+    import hashlib
+    import inspect
+    import subprocess
+    from libero10_collision import collision
+
+    params = inspect.signature(collision.SceneCollisionMonitor).parameters
+    fields = ("force_threshold_n", "fixture_impact_threshold_n", "min_physics_substeps",
+              "displacement_threshold_m", "rotation_threshold_deg", "container_displacement_limit_m")
+    if not all(key in params for key in fields):
+        raise RuntimeError("Update Libero10-Collision to 337099c or newer for two-tier, sustained contacts")
+    protocol = {key: params[key].default for key in fields}
+    source = Path(collision.__file__).resolve()
+    repo = source.parents[1]
+    commit = None
+    if (repo / ".git").exists():
+        commit = subprocess.check_output(["git", "-C", str(repo), "rev-parse", "HEAD"], text=True).strip()
+    return dict(benchmark_commit=commit, monitor_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
+                metric_version=collision.METRIC_VERSION, protocol=protocol)
 
 
 class CapReached(BaseException):
@@ -237,11 +260,12 @@ def main():
             ap.error(str(exc))
     os.environ.setdefault("LIBERO_ROOT", str(ROOT / "third_party" / "LIBERO"))
     os.environ.setdefault("OMP_NUM_THREADS", "4")
-    sys.path.insert(0, "/workspace/Libero10-Collision")
+    sys.path.insert(0, str(BENCH))
 
     import numpy as np
     import cv2
     from libero10_collision import load_episode, SceneCollisionMonitor
+    benchmark = benchmark_protocol() if args.suite is None else None
     from atrace.safety import apply_safety_mode
     safety_cfg = apply_safety_mode(args.safety)
     from atrace.harness import Harness, _jsonable
@@ -404,10 +428,15 @@ def main():
             success = success_step is not None
             col = (monitor.result(raw_goal_success=success, execution_time_s=t_policy, model_queries=len(astra.calls))
                    if args.suite is None else monitor.result(raw_goal_success=success))
+            if benchmark:
+                if any(col.get(k) != v for k, v in benchmark["protocol"].items()):
+                    raise RuntimeError("Collision monitor settings differ from the loaded protocol")
+                col.update(benchmark_commit=benchmark["benchmark_commit"],
+                           monitor_sha256=benchmark["monitor_sha256"], score_basis="measured")
     wall = time.time() - t_start
     summary = {
         "task": args.task, "episode": args.episode, "language": language, "language_original": manifest["language"],
-        **({} if args.suite is None else {"suite": args.suite, "init": args.init, "goal": manifest["goal"],
+        **(benchmark if args.suite is None else {"suite": args.suite, "init": args.init, "goal": manifest["goal"],
                                           "robot_contacts_over_1mm": col["robot_max_depth"],
                                           "new_object_contacts": col["object_max_depth"]}),
         "build": build + (f"+safety_{args.safety}" if args.safety != "default" else ""),

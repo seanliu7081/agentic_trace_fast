@@ -1,5 +1,31 @@
 # agentic_trace: the integrated harness (CP-5 + TRACE)
 
+## v3_p22_gpu on LIBERO10-Collision
+
+The [100-episode report](runs/v3_p22_gpu_libero10_full_20261206T153211Z/REPORT.md)
+estimates **80/100 collision-free successes** under
+[revision `337099c`](https://github.com/seanliu7081/Libero10-Collision/blob/337099c362ae88a94a0eca9155f03ecf3b65a4d4/docs/EVALUATION.md).
+The estimate uses archived contact summaries. The [episode scores](runs/v3_p22_gpu_libero10_full_20261206T153211Z/episodes.csv)
+identify the protocol revision and scoring basis.
+
+For new evaluations, use the current `../Libero10-Collision` checkout with two force
+thresholds and sustained contacts. Both single episodes and full runs record the
+monitor's settings and source hash. Prepare each full run with the active template
+below. It freezes the local benchmark commit for all 100 episodes. The run's own
+aggregator accepts only measurements from that monitor.
+
+```bash
+# Prepare a new cohort without starting any model calls.
+run="runs/v3_p22_gpu_libero10_full_$(date -u +%Y%m%dT%H%M%SZ)"
+.venv/bin/python -B scripts/p22_eval/schedule.py prepare --commit "$(git rev-parse HEAD)" --run "$run"
+
+# Run the cohort with live Astra calls, then aggregate its measurements.
+.venv/bin/python -B "$run/schedule.py" run --run "$run"
+.venv/bin/python -B "$run/aggregate.py" --run "$run"
+```
+
+## Harness overview
+
 This repository implements the combined loop of `TRACE integration.md`: TRACE as a numeric trajectory service
 behind the harness's middle layer. The build follows its three rules:
 
